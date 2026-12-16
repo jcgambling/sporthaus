@@ -156,7 +156,7 @@ nav button[aria-selected=true]{color:var(--tiza)}nav button[aria-selected=true]:
 </style></head><body>
 <div id="raiz"></div>
 <div class="hoja" id="hoja"><div id="hoja-c"></div></div>
-<div class="chat" id="chat"><header><button class="ico" onclick="cerrarChat()" aria-label="Regresar">←</button><div><b id="chat-t"></b><small id="chat-s"></small></div></header>
+<div class="chat" id="chat"><header><button class="ico" onclick="cerrarChat()" aria-label="Regresar">←</button><div><b id="chat-t"></b><small id="chat-s"></small></div><button class="ico" id="chat-box" style="margin-left:auto" hidden>📊 Box score</button></header>
 <div class="msgs" id="msgs"></div><form class="escribir" id="chat-f"><input id="chat-i" maxlength="300" placeholder="Escribe algo…" autocomplete="off"><button>Enviar</button></form></div>
 <div class="box" id="box"><header><button class="ico" onclick="cerrarBox()" aria-label="Regresar">←</button><div><b id="box-t">Box score</b><small id="box-s"></small></div></header><div class="box-c" id="box-c"></div></div>
 <div class="toast" id="toast"></div>
@@ -214,7 +214,7 @@ const horaMX=t=>new Date(t).toLocaleTimeString('es-MX',{timeZone:'America/Mexico
 const inicial=n=>esc((n||'?').trim().charAt(0).toUpperCase());
 const avatar=(n,url,st)=>'<span class="av"'+(st?' style="'+st+'"':'')+'>'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':inicial(n))+'</span>';
 function aviso(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(()=>el.style.display='none',2400);}
-const S={yo:null,perfil:null,vista:'hoy',feed:'todos',mios:'seguidos',sh:[],analisis:[],reac:{},sigoSh:{},sigoPick:{},siguiendo:new Set(),vivo:{},juegosHoy:[],logos:{},hoyTab:'picks'};
+const S={yo:null,perfil:null,vista:'hoy',feed:'todos',mios:'seguidos',sh:[],analisis:[],reac:{},sigoSh:{},sigoPick:{},siguiendo:new Set(),vivo:{},juegosHoy:[],logos:{},hoyTab:'picks',diaJ:0,juegoX:{}};
 
 /* ================= ENTRAR ================= */
 function pantallaEntrar(crear,msg){
@@ -292,7 +292,7 @@ async function marcadores(silencio){
       const v={id:e.id,liga,ico,ruta,futbol,dep:futbol?'Fútbol':liga,estado:c.status.type.state,det:c.status.type.shortDetail,fin:c.status.type.completed,local:h.team.displayName,visita:a.team.displayName,la:h.team.abbreviation,va:a.team.abbreviation,ls:h.score,vs:a.score,inicio:e.date,logoL:h.team.logo,logoV:a.team.logo};
       S.vivo[e.id]=v; juegos.push(v); } }catch(_){} }));
   S.juegosHoy=juegos.sort((x,y)=>(x.estado==='in'?0:x.estado==='pre'?1:2)-(y.estado==='in'?0:y.estado==='pre'?1:2)||x.inicio.localeCompare(y.inicio));
-  if(!silencio && S.vista==='hoy' && S.hoyTab==='juegos') pintarJuegos();
+  if(!silencio && S.vista==='hoy' && S.hoyTab==='juegos' && !S.diaJ) pintarJuegos();
   if(!silencio){ document.querySelectorAll('[data-vivo]').forEach(el=>{ const v=S.vivo[el.dataset.vivo]; if(v) el.outerHTML=badge(v); });
     if(S.vista==='chat') vistaChat(); if(S.sala && S.sala.startsWith('juego:')) subChat(); }
 }
@@ -314,7 +314,11 @@ function pintar(){
 async function vistaHoy(){
   const tabs='<div class="seg" style="margin-top:18px">'+[['picks','Picks de SportHaus'],['juegos','Todos los juegos'+(S.juegosHoy.length?' ('+S.juegosHoy.length+')':'')]].map(([k,t])=>'<button aria-pressed="'+(S.hoyTab===k)+'" data-ht="'+k+'">'+t+'</button>').join('')+'</div>';
   const pestanas=()=>$('#vista').querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{S.hoyTab=b.dataset.ht;vistaHoy();});
-  if(S.hoyTab==='juegos'){ $('#vista').innerHTML=tabs+'<div id="jl"></div>'; pestanas(); return pintarJuegos(); }
+  if(S.hoyTab==='juegos'){
+    const dias=[0,1,2,3].map(o=>{ const t=new Date(diaMX(o)+'T12:00:00'); const n=o===0?'Hoy':o===1?'Mañana':t.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}); return '<button aria-pressed="'+(S.diaJ===o)+'" data-dj="'+o+'">'+esc(n.charAt(0).toUpperCase()+n.slice(1))+'</button>'; }).join('');
+    $('#vista').innerHTML=tabs+'<div class="seg">'+dias+'</div><div id="jl"></div>'; pestanas();
+    $('#vista').querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.diaJ=+b.dataset.dj;vistaHoy();});
+    return pintarJuegos(); }
   const hoy=hoyMX(); const shHoy=S.sh.filter(p=>p.fecha===hoy);
   await cargarReac('sh',shHoy.map(p=>p.id));
   const orden={'🔒':0,'✅':1,'⚠️':2};
@@ -331,20 +335,24 @@ async function vistaHoy(){
   const ayer=S.sh.filter(p=>p.fecha!==hoy&&p.resultado&&p.final); if(ayer.length){ await cargarReac('sh',ayer.map(p=>p.id)); h+='<h2>Resultados de ayer</h2>'+ayer.map(p=>tarjetaSH({a:null,p})).join(''); }
   $('#vista').innerHTML=tabs+h; pestanas(); enganchar($('#vista'));
 }
-function pintarJuegos(){
-  const jl=$('#jl'); if(!jl) return;
-  if(!S.juegosHoy.length){ jl.innerHTML='<div class="vacio">Hoy no hay juegos de NBA, NFL ni de las ligas grandes de futbol.</div>'; return; }
-  const conPick=new Set(S.sh.filter(p=>p.fecha===hoyMX()&&p.nivel!=='⚠️').map(p=>p.juego));
+async function pintarJuegos(){
+  const jl=$('#jl'); if(!jl) return; const off=S.diaJ||0;
+  let lista=S.juegosHoy;
+  if(off){ jl.innerHTML='<div class="vacio">Cargando juegos…</div>'; lista=await juegosDia(off); if(S.diaJ!==off||!$('#jl')) return; }
+  if(!lista.length){ jl.innerHTML='<div class="vacio">'+(off?'Ese día':'Hoy')+' no hay juegos de NBA, NFL ni de las ligas grandes de futbol.</div>'; return; }
+  const conPick=new Set(S.sh.filter(p=>p.fecha===diaMX(off)&&p.nivel!=='⚠️').map(p=>p.juego));
   let h='';
-  for(const liga of Object.keys(LIGAS)){ const js=S.juegosHoy.filter(j=>j.liga===liga); if(!js.length) continue;
+  for(const liga of Object.keys(LIGAS)){ const js=lista.filter(j=>j.liga===liga); if(!js.length) continue;
     h+='<div class="liga">'+LIGAS[liga][1]+' '+esc(liga.toUpperCase())+'</div>'+js.map(j=>{
       const fin=j.estado==='post', gL=fin&&+j.ls>+j.vs, gV=fin&&+j.vs>+j.ls;
-      const est=j.estado==='in'?'<div class="est en">● '+esc(j.det)+'</div>':fin?'<div class="est">Final</div>':'<div class="est">'+horaMX(j.inicio)+'</div>';
+      const est=j.estado==='in'?'<div class="est en">● '+esc(j.det)+'</div>':fin?'<div class="est">Final</div>':/postp|cancel|susp/i.test(j.det||'')?'<div class="est">Pospuesto</div>':'<div class="est">'+horaMX(j.inicio)+'</div>';
       const eq=(n,logo,sc,pierde)=>'<div class="eq'+(pierde?' pierde':'')+'">'+(logo?'<img class="logo" src="'+esc(logo)+'" alt="" loading="lazy">':'')+'<span>'+esc(n)+'</span>'+(j.estado==='pre'?'':'<b>'+esc(sc)+'</b>')+'</div>';
       return '<button class="partido" data-box="'+j.id+'">'+eq(j.visita,j.logoV,j.vs,gL)+est+eq(j.local,j.logoL,j.ls,gV)+(conPick.has(j.visita+' @ '+j.local)?'<div class="tag">● Hay pick de SportHaus</div>':'')+'</button>'; }).join('');
   }
   jl.innerHTML=h; jl.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>abrirBox(b.dataset.box));
 }
+function idJuegoSH(x){ const [vis,loc]=(x.juego||'').split(' @ ');
+  return x.espn_id||[...S.juegosHoy,...Object.values(S.juegoX)].find(j=>j.visita+' @ '+j.local===x.juego||(normEq(j.visita)===normEq(vis)&&normEq(j.local)===normEq(loc)))?.id||null; }
 function tarjetaSH({a,p}){
   const d=a?.datos||{}, x=p||a, nivel=x.nivel, [nom,cls,chip]=NIV[nivel]||NIV['⚠️'];
   const [vis,loc]=(x.juego||'').split(' @ ');
@@ -355,7 +363,7 @@ function tarjetaSH({a,p}){
   const rango=nivel!=='⚠️'&&momio!=null?'<div class="r">Métela de <b>'+fm(momio)+'</b> a <b>'+fm(limite)+'</b>. Peor que '+fm(limite)+', no.</div>':'';
   const res=p?.resultado?'<span class="estado e-'+p.resultado+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[p.resultado]+' '+sU(p.unidades)+'</span>':'<span class="nivel '+chip+'"><span>'+nom+'</span></span>';
   const v=p?.espn_id&&S.vivo[p.espn_id];
-  const idBox=p?.espn_id||S.juegosHoy.find(j=>j.visita+' @ '+j.local===x.juego||(normEq(j.visita)===normEq(vis)&&normEq(j.local)===normEq(loc)))?.id;
+  const idBox=idJuegoSH(x);
   const les=[...(d.fuera||[]).map(z=>esc(z.nombre)+' ('+esc(z.eq)+') fuera'),...(d.dudas||[]).map(z=>esc(z.nombre)+' ('+esc(z.eq)+') en duda')];
   const filas=a?[['Línea',(d.movs||[]).length?d.movs.map(esc).join('<br>'):'Sin movimiento'],['Dinero sharp',d.sharp?'Hacia '+esc(d.sharp):'Sin movimiento fuerte'],['Lesiones',les.length?les.join('<br>'):'Sin reportes'],d.clima?['Clima',esc(d.clima)]:null,(d.h2h||[]).length?['Head to head',d.h2h.map(esc).join('<br>')]:null,['Por qué',esc(d.porque)],['Riesgo',(d.riesgos||[]).map(esc).join('<br>')]].filter(Boolean):[];
   return '<article class="card '+cls+estadoCls+'"><div class="cab"><span>'+esc(x.hora||'')+' · '+esc(x.deporte)+'</span>'+res+'</div>'+
@@ -383,6 +391,7 @@ function enganchar(el){
   el.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const [id,r]=b.dataset.cal.split(':');calificar(+id,r);});
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>borrar(+b.dataset.del));
   el.querySelectorAll('.duelo[data-box]').forEach(b=>b.onclick=()=>abrirBox(b.dataset.box));
+  el.querySelectorAll('[data-verjuego]').forEach(b=>b.onclick=()=>{ const [id,liga]=b.dataset.verjuego.split('|'); abrirBox(id,liga||null); });
 }
 
 /* ================= FEED Y RANKING ================= */
@@ -409,7 +418,7 @@ function tarjetaUsuario(p,mio){
   const origen=p.origen==='sh'?'Siguió a SportHaus':p.origen==='usuario'?'Siguió un pick':'';
   return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'">'+avatar(p.nombre,p.avatar_url)+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
   '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div></div>'+
-  '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span></div>'+
+  '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span>'+(p.espn_id?'<button class="chip" style="margin-left:auto" data-verjuego="'+esc(p.espn_id)+'|'+esc(p.liga||'')+'">📊 Ver juego</button>':'')+'</div>'+
   (mio&&p.pick_cambio&&!p.resultado_final?'<div class="no" style="padding:8px 14px 8px;color:var(--oro)">SportHaus cambió su pick final después de que lo seguiste. Este califícalo tú.</div><div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'</div>':'')+
   (mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
    mio?'<div class="calif">'+(p.origen==='propio'&&p.resultado?'<button data-cal="'+p.id+':">Corregir resultado</button>':'')+'<button class="del" data-del="'+p.id+'">'+(p.origen==='propio'?'Borrar':'Dejar de seguir')+'</button></div>':'')+
@@ -498,29 +507,37 @@ async function seguirPick(tipo,id){
   $('#ok').onclick=async()=>{ const m=leerMomio('sm'), st=leerStake(); if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const fila={deporte:base.deporte,juego:base.juego,pick:base.pick,momio:m,stake:st,publico:$('#pub').checked,origen:tipo==='sh'?'sh':'usuario'};
     if(tipo==='sh') fila.ref_sh=id; else fila.ref_pick=id;
+    const gid=base.espn_id||(tipo==='sh'?idJuegoSH(base):null); if(gid){ fila.espn_id=String(gid); fila.liga=base.liga||S.vivo[gid]?.liga||S.juegoX[gid]?.liga||null; }
     const {error}=await sb.from('picks_usuario').insert(fila); if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso('Listo, sigues '+base.pick); cargar(); };
 }
 /* juegos de los próximos días para el creador de picks */
 const diaMX=(off)=>{ const d=new Date(Date.now()+off*864e5); return d.toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); };
 const numMomio=x=>{ const n=parseInt(String(x??'').replace('EVEN','100'),10); return isFinite(n)&&Math.abs(n)>=100?n:null; };
-async function juegosProximos(){
-  if(S.prox && Date.now()-S.prox.t<5*60e3) return S.prox.l;
-  const dias=[0,1,2].map(diaMX), l=[];
-  await Promise.all(Object.entries(LIGAS).flatMap(([liga,[ruta,ico]])=>dias.map(async d=>{ try{
+S.dias={};
+async function juegosDia(off){
+  const d=diaMX(off); if(S.dias[d] && Date.now()-S.dias[d].t<(off?10:2)*60e3) return S.dias[d].l;
+  const l=[];
+  await Promise.all(Object.entries(LIGAS).map(async([liga,[ruta,ico]])=>{ try{
     const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+d.replace(/-/g,'')).then(r=>r.json()),8000);
-    for(const e of j.events||[]){ const c=e.competitions[0]; if(c.status.type.state==='post') continue;
+    for(const e of j.events||[]){ const c=e.competitions[0];
       const h=c.competitors.find(x=>x.homeAway==='home'), a=c.competitors.find(x=>x.homeAway==='away'), o=(c.odds||[])[0]||{}; guardarLogo(h.team); guardarLogo(a.team);
-      const cl=(z)=>z?.close||z?.open||{};
-      const futbol=ruta.startsWith('soccer');
-      l.push({id:e.id,liga,ico,futbol,ruta,dep:futbol?'Fútbol':liga,estado:c.status.type.state,inicio:e.date,
-        local:h.team.displayName,visita:a.team.displayName,
+      const cl=(z)=>z?.close||z?.open||{}, futbol=ruta.startsWith('soccer');
+      const g={id:e.id,liga,ico,futbol,ruta,dep:futbol?'Fútbol':liga,estado:c.status.type.state,det:c.status.type.shortDetail,fin:c.status.type.completed,inicio:e.date,
+        local:h.team.displayName,visita:a.team.displayName,la:h.team.abbreviation,va:a.team.abbreviation,ls:h.score,vs:a.score,logoL:h.team.logo,logoV:a.team.logo,
         mlL:numMomio(cl(o.moneyline?.home).odds), mlV:numMomio(cl(o.moneyline?.away).odds), mlE:numMomio(cl(o.moneyline?.draw).odds??o.drawOdds?.moneyLine),
         spL:cl(o.pointSpread?.home).line, spLm:numMomio(cl(o.pointSpread?.home).odds), spV:cl(o.pointSpread?.away).line, spVm:numMomio(cl(o.pointSpread?.away).odds),
-        tot:o.total?String(cl(o.total.over).line||'').replace(/^o/,''):(o.overUnder??null), ovm:numMomio(cl(o.total?.over).odds), unm:numMomio(cl(o.total?.under).odds)});
-    } }catch(_){} })));
+        tot:o.total?String(cl(o.total.over).line||'').replace(/^o/,''):(o.overUnder??null), ovm:numMomio(cl(o.total?.over).odds), unm:numMomio(cl(o.total?.under).odds)};
+      // solo los que caen en ese día en hora de México
+      if(new Date(e.date).toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'})!==d) continue;
+      l.push(g); if(!S.vivo[e.id]||off) S.juegoX[e.id]=g; }
+    }catch(_){} }));
   const vistos=new Set(), lista=l.filter(x=>!vistos.has(x.id)&&vistos.add(x.id)).sort((x,y)=>x.inicio.localeCompare(y.inicio));
-  S.prox={t:Date.now(),l:lista}; return lista;
+  S.dias[d]={t:Date.now(),l:lista}; return lista;
+}
+async function juegosProximos(){
+  const ls=await Promise.all([0,1,2,3].map(juegosDia));
+  const lista=ls.flat().filter(g=>g.estado!=='post'); S.prox={l:lista}; return lista;
 }
 const etiquetaDia=t=>{ const d=new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
   return d===diaMX(0)?'Hoy':d===diaMX(1)?'Mañana':new Date(t).toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric'}); };
@@ -562,7 +579,7 @@ async function nuevoPick(pre){
     const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), dep=sel?sel.dep:$('#nd').value, pk=$('#np').value.trim(), m=leerMomio('nm'), st=leerStake();
     if(!j||!pk) return $('#er').textContent=v?'Elige o escribe tu pick.':'Elige el juego y tu pick.'; if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const pub=$('#pub').checked;
-    const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio'});
+    const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio',espn_id:sel?.id||null,liga:sel?.liga||null});
     if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso(pub?'Pick publicado 🔥':'Pick guardado (privado)'); S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); };
 }
@@ -609,9 +626,11 @@ const EQ_STATS={
   futbol:[['Possession','Posesión','%'],['SHOTS','Tiros'],['ON GOAL','Tiros a gol'],['Corner Kicks','Tiros de esquina'],['Saves','Atajadas'],['Fouls','Faltas',null,true],['Yellow Cards','Amarillas',null,true],['Red Cards','Rojas',null,true],['Offsides','Fueras de lugar',null,true],['Passes','Pases'],['Pass Completion %','Pases completos','%']]};
 const FUT_COLS=[['G','G'],['A','A'],['SHOT','TIR'],['SOG','A GOL'],['SV','ATJ'],['FC','FALT'],['YC','🟨'],['RC','🟥']];
 function cerrarBox(){ $('#box').classList.remove('ver'); clearInterval(S.boxT); S.boxId=null; }
-async function abrirBox(id){
-  const g=S.vivo[id]||(S.prox?.l||[]).find(x=>x.id===id); if(!g) return aviso('No encontré ese juego.');
-  S.boxId=id; S.boxTab=S.boxTab||'v'; $('#box').classList.add('ver'); $('#box-t').textContent=g.visita+' @ '+g.local; $('#box-s').textContent=g.liga||g.dep;
+async function abrirBox(id,liga){
+  id=String(id); let g=S.vivo[id]||S.juegoX[id];
+  if(!g&&liga&&LIGAS[liga]) g={id,liga,ruta:LIGAS[liga][0],ico:LIGAS[liga][1],futbol:LIGAS[liga][0].startsWith('soccer'),visita:'',local:'',dep:liga};
+  if(!g) return aviso('No encontré ese juego.');
+  S.boxId=id; S.boxTab=S.boxTab||'v'; $('#box').classList.add('ver'); $('#box-t').textContent=g.visita?g.visita+' @ '+g.local:'Box score'; $('#box-s').textContent=g.liga||g.dep;
   $('#box-c').innerHTML='<div class="vacio" style="margin-top:18px">Cargando box score…</div>'; $('#box-c').scrollTop=0;
   clearInterval(S.boxT); await pintarBox(g);
   S.boxT=setInterval(()=>{ if(!document.hidden&&S.boxId===id&&S.vivo[id]?.estado==='in') pintarBox(g,true); },30000);
@@ -624,6 +643,7 @@ async function pintarBox(g,silencio){
   const comp=s.header.competitions[0], st=comp.status.type, cs=comp.competitors;
   const H=cs.find(c=>c.homeAway==='home'), A=cs.find(c=>c.homeAway==='away'); [H,A].forEach(c=>guardarLogo(c.team));
   const fin=st.state==='post', en=st.state==='in', pre=st.state==='pre';
+  $('#box-t').textContent=A.team.displayName+' @ '+H.team.displayName;
   const lg=c=>c.team.logos?.[0]?.href||c.team.logo||logoDe(c.team.displayName);
   const rec=c=>(c.record||[]).find(r=>r.type==='total')?.summary||c.record?.[0]?.summary||'';
   const pierde=(c,o)=>fin&&+c.score<+o.score;
@@ -642,7 +662,7 @@ async function pintarBox(g,silencio){
   if(pre&&!s.boxscore?.players?.length&&!s.rosters?.some(r=>r.roster?.length)) h+='<div class="vacio">Todavía no empieza. El box score con todos los jugadores aparece en cuanto arranque.</div>';
   const y=$('#box-c').scrollTop; $('#box-c').innerHTML=h; if(silencio) $('#box-c').scrollTop=y;
   $('#box-c').querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{ S.boxTab=b.dataset.bt; pintarBox(g,true); });
-  $('[data-chatjuego]')?.addEventListener('click',()=>{ cerrarBox(); abrirChat('juego:'+g.id); });
+  $('[data-chatjuego]')?.addEventListener('click',()=>{ cerrarBox(); if(S.sala!=='juego:'+g.id) abrirChat('juego:'+g.id); });
   $('[data-pickjuego]')?.addEventListener('click',()=>{ cerrarBox(); nuevoPick(g.id); });
 }
 const tabsEquipos=(A,H)=>'<div class="seg">'+[['v',A],['l',H]].map(([k,c])=>'<button aria-pressed="'+(S.boxTab===k)+'" data-bt="'+k+'">'+esc(c.team.shortDisplayName||c.team.displayName)+'</button>').join('')+'</div>';
@@ -710,6 +730,7 @@ async function abrirChat(sala){
     if(m.usuario_id===S.yo) return; const {data:pf}=await sb.from('perfiles').select('nombre,avatar_url').eq('id',m.usuario_id).single(); ponerMsg({...m,perfiles:pf}); }).subscribe();
 }
 function subChat(){ const s=S.sala; if(!s) return;
+  const bx=$('#chat-box'); bx.hidden=s==='general'; bx.onclick=()=>abrirBox(s.split(':')[1]);
   if(s==='general'){ $('#chat-t').textContent='Chat general'; $('#chat-s').textContent='La sesión de la banda'; return; }
   const v=S.vivo[s.split(':')[1]]; if(v){ $('#chat-t').textContent=v.va+' '+v.vs+' – '+v.ls+' '+v.la; $('#chat-s').textContent=v.estado==='in'?'🔴 EN VIVO · '+v.det:v.fin?'Final':'Empieza '+horaMX(v.inicio); } }
 function ponerMsg(m){ const el=document.createElement('div'); el.className='msg'+(m.usuario_id===S.yo?' yo':'');
