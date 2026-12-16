@@ -111,9 +111,10 @@ label{display:block;font-size:14px;color:var(--humo);margin:12px 0 6px}
 .entrar{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:380px;margin:0 auto;padding:24px}
 .entrar img{width:104px;margin-bottom:16px}.entrar h1{font:800 36px/1 var(--cond);margin:0 0 6px}.entrar p{color:var(--humo);margin:0 0 16px}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 nav button{background:none;border:0;padding:12px 0 14px;font:700 17px/1 var(--cond);color:var(--humo);cursor:pointer;position:relative}
-nav button[aria-selected=true]{color:var(--tiza)}nav button[aria-selected=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;background:var(--tiza);transform:skewX(-24deg)}
+nav button[aria-selected=true]{color:var(--tiza)}.yo-btn{background:none;border:0;padding:0;cursor:pointer}.yo-btn[aria-current=page] .av{outline:2px solid var(--tiza);outline-offset:2px}
+nav button[aria-selected=true]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--tiza);transform:skewX(-24deg)}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--tiza);color:var(--asfalto);padding:10px 16px;font-weight:600;display:none;z-index:20;max-width:90vw}
 .legal{color:var(--acero);font-size:12px;text-align:center;margin:26px 0 0}
 .logo{width:26px;height:26px;object-fit:contain;flex:none}
@@ -151,6 +152,19 @@ nav button[aria-selected=true]{color:var(--tiza)}nav button[aria-selected=true]:
 .eventos{border:1px solid var(--linea);margin-bottom:14px}.eventos div{display:grid;grid-template-columns:58px 22px 1fr;gap:6px;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:14px}
 .eventos div:last-child{border-bottom:0}.eventos b{font:700 15px/1.3 var(--cond);color:var(--humo)}
 .box-acc{display:flex;gap:8px;margin:4px 0 16px}.box-acc button{flex:1}
+button.jug{background:none;border:0;padding:0;color:var(--tiza);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--acero);text-underline-offset:3px}
+.buscar{position:relative}.buscar input{padding-left:40px}.buscar::before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-52%);font-size:20px;color:var(--humo)}
+.res-j{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--grafito);border:1px solid var(--linea);padding:10px 12px;margin-bottom:6px;cursor:pointer;color:var(--tiza)}
+.res-j img{width:46px;height:46px;object-fit:cover;background:var(--grafito2);flex:none}.res-j b{display:block;font:700 18px/1.1 var(--cond)}.res-j small{color:var(--humo)}
+.ficha{display:flex;gap:14px;align-items:center;padding:20px 0 8px}.ficha img{width:92px;height:92px;object-fit:cover;background:var(--grafito2);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.ficha h1{margin:0;font:800 30px/1 var(--cond)}.ficha p{margin:4px 0 0;color:var(--humo);font-size:14px}
+.prom{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);margin:12px 0}
+.prom div{background:var(--grafito);padding:10px 8px;text-align:center}.prom b{display:block;font:800 26px/1 var(--cond)}.prom span{font-size:12px;color:var(--humo)}
+.linea-prop{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:end}.linea-prop select,.linea-prop input{width:100%}
+.prop-res{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.prop-res div{background:var(--grafito);border:1px solid var(--linea);padding:10px;text-align:center}
+.prop-res b{display:block;font:800 22px/1 var(--cond)}.prop-res span{font-size:12px;color:var(--humo)}
+.tabla td.over{color:var(--pasto);font-weight:700}.tabla td.under{color:var(--humo)}
+.stand-eq{display:flex;align-items:center;gap:8px}.stand-eq img{width:20px;height:20px;object-fit:contain}
 .patas{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .pata{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 10px;background:var(--asfalto);border:1px solid var(--linea);font-size:14px}
 .pata b{display:block;font:700 16px/1.15 var(--cond)}.pata small{color:var(--humo)}.pata .ic{font-size:15px;text-align:center}
@@ -168,6 +182,7 @@ nav button[aria-selected=true]{color:var(--tiza)}nav button[aria-selected=true]:
 <div class="chat" id="chat"><header><button class="ico" onclick="cerrarChat()" aria-label="Regresar">←</button><div><b id="chat-t"></b><small id="chat-s"></small></div><button class="ico" id="chat-box" style="margin-left:auto" hidden>📊 Box score</button></header>
 <div class="msgs" id="msgs"></div><form class="escribir" id="chat-f"><button type="button" class="mipick" id="chat-pick" hidden aria-label="Compartir mi pick">🎯</button><input id="chat-i" maxlength="300" placeholder="Escribe algo…" autocomplete="off"><button>Enviar</button></form></div>
 <div class="box" id="box"><header><button class="ico" onclick="cerrarBox()" aria-label="Regresar">←</button><div><b id="box-t">Box score</b><small id="box-s"></small></div></header><div class="box-c" id="box-c"></div></div>
+<div class="box" id="jug"><header><button class="ico" onclick="cerrarJugador()" aria-label="Regresar">←</button><div><b id="jug-t">Jugador</b><small id="jug-s"></small></div></header><div class="box-c" id="jug-c"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const SUPABASE_URL='https://puente-supabase-production.up.railway.app' /* puente en Railway hacia tdtjvnhsyzaccsggmlfn.supabase.co */, SUPABASE_KEY='sb_publishable_ly6KLntGMyD36h_TdTQ0Bw_gz_XT5u7';
@@ -178,7 +193,7 @@ const DIAS_SESION=14; // después de 14 días te vuelve a pedir el PIN
 const mem={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
 const EMOJIS=['💩','🍑','🍆','❤️','💸','💰','🤑','💵','✅','🍀','🖕','🔥','🤮'];
 const NIV={'🔒':['Super Lock','lock','n-lock'],'✅':['Recomendado','ok','n-ok'],'⚠️':['Pa’ las cocas','warn','n-warn'],'🎯':['Pick propio','','n-prop']};
-const LIGAS={NBA:['basketball/nba','🏀'],NFL:['football/nfl','🏈'],'Premier':['soccer/eng.1','⚽'],'LaLiga':['soccer/esp.1','⚽'],'Serie A':['soccer/ita.1','⚽'],'Bundesliga':['soccer/ger.1','⚽'],'Ligue 1':['soccer/fra.1','⚽'],'Champions':['soccer/uefa.champions','⚽']};
+const LIGAS={NBA:['basketball/nba','🏀'],NFL:['football/nfl','🏈'],NHL:['hockey/nhl','🏒'],NCAAF:['football/college-football','🏈','groups=80&limit=300'],'Premier':['soccer/eng.1','⚽'],'LaLiga':['soccer/esp.1','⚽'],'Serie A':['soccer/ita.1','⚽'],'Bundesliga':['soccer/ger.1','⚽'],'Ligue 1':['soccer/fra.1','⚽'],'Champions':['soccer/uefa.champions','⚽']};
 const normEq=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|ssc|as|rc|cd|ud|sl)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const logoDe=n=>S.logos[normEq(n)]||null;
 const imgLogo=(n,cls)=>{ const u=logoDe(n); return u?'<img class="'+(cls||'logo')+'" src="'+esc(u)+'" alt="" loading="lazy">':''; };
@@ -270,7 +285,7 @@ async function iniciar(){
   esqueleto(); await cargar();
   const q=new URLSearchParams(location.search).get('p'); if(q){ const [t,id]=q.split(':'); abrirPick(t,+id); history.replaceState(null,'',location.pathname); }
   setInterval(()=>{ if(!document.hidden) cargar(); },120000);
-  setInterval(()=>{ if(!document.hidden && (S.vista==='hoy'||$('#chat').classList.contains('ver'))) marcadores(); },30000);
+  setInterval(()=>{ if(!document.hidden && (S.vista==='hoy'||S.vista==='juegos'||$('#chat').classList.contains('ver'))) marcadores(); },30000);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) cargar(); });
 }
 async function cargar(){
@@ -295,13 +310,13 @@ async function cargarReac(tipo,ids){
 async function marcadores(silencio){
   const hoy=hoyMX().replace(/-/g,''); const juegos=[];
   await Promise.all(Object.entries(LIGAS).map(async([liga,[ruta,ico]])=>{ try{
-    const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+hoy).then(r=>r.json()),9000);
+    const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+hoy+(LIGAS[liga][2]?'&'+LIGAS[liga][2]:'')).then(r=>r.json()),9000);
     for(const e of j.events||[]){ const c=e.competitions[0], h=c.competitors.find(x=>x.homeAway==='home'), a=c.competitors.find(x=>x.homeAway==='away');
       guardarLogo(h.team); guardarLogo(a.team); const futbol=ruta.startsWith('soccer');
       const v={id:e.id,liga,ico,ruta,futbol,dep:futbol?'Fútbol':liga,estado:c.status.type.state,det:c.status.type.shortDetail,fin:c.status.type.completed,local:h.team.displayName,visita:a.team.displayName,la:h.team.abbreviation,va:a.team.abbreviation,ls:h.score,vs:a.score,inicio:e.date,logoL:h.team.logo,logoV:a.team.logo};
       S.vivo[e.id]=v; juegos.push(v); } }catch(_){} }));
   S.juegosHoy=juegos.sort((x,y)=>(x.estado==='in'?0:x.estado==='pre'?1:2)-(y.estado==='in'?0:y.estado==='pre'?1:2)||x.inicio.localeCompare(y.inicio));
-  if(!silencio && S.vista==='hoy' && S.hoyTab==='juegos' && !S.diaJ) pintarJuegos();
+  if(!silencio && S.vista==='juegos' && !S.diaJ) pintarJuegos();
   if(!silencio){ document.querySelectorAll('[data-vivo]').forEach(el=>{ const v=S.vivo[el.dataset.vivo]; if(v) el.outerHTML=badge(v); });
     if(S.vista==='chat') vistaChat(); if(S.sala && S.sala.startsWith('juego:')) subChat(); }
 }
@@ -309,50 +324,57 @@ const badge=v=>!v||v.estado==='pre'?'':'<div class="vivo'+(v.fin?' fin':'')+'" d
 
 /* ================= ARMAZÓN ================= */
 function esqueleto(){
-  $('#raiz').innerHTML='<div class="app"><header class="top"><img src="'+LOGO+'" alt="SportHaus"><div class="marca">SportHaus Betting<small>Hola, '+esc(S.perfil?.nombre||'')+'</small></div><div class="der"><button class="ico" onclick="cargar()" aria-label="Actualizar">↻</button></div></header><main id="vista"></main><p class="legal">Solo para mayores de 18 · Apuesta con responsabilidad</p></div>'+
+  $('#raiz').innerHTML='<div class="app"><header class="top"><img src="'+LOGO+'" alt="SportHaus"><div class="marca">SportHaus Betting<small>Hola, '+esc(S.perfil?.nombre||'')+'</small></div><div class="der"><button class="ico" onclick="cargar()" aria-label="Actualizar">↻</button><button class="yo-btn" id="yo-btn" aria-label="Mi perfil">'+avatar(S.perfil?.nombre,S.perfil?.avatar_url,'width:34px;height:34px;font-size:16px')+'</button></div></header><main id="vista"></main><p class="legal">Solo para mayores de 18 · Apuesta con responsabilidad</p></div>'+
   '<button class="fab" onclick="nuevoPick()"><span>＋ Pick</span></button>'+
-  '<nav><div role="tablist">'+[['hoy','Hoy'],['feed','Feed'],['chat','Chat'],['yo','Perfil']].map(([k,t])=>'<button role="tab" data-v="'+k+'">'+t+'</button>').join('')+'</div></nav>';
+  '<nav><div role="tablist">'+[['hoy','Hoy'],['juegos','Juegos'],['stats','Stats'],['feed','Feed'],['chat','Chat']].map(([k,t])=>'<button role="tab" data-v="'+k+'">'+t+'</button>').join('')+'</div></nav>';
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{S.vista=b.dataset.v;S.otro=null;pintar();window.scrollTo(0,0);});
+  $('#yo-btn').onclick=()=>{S.vista='yo';S.otro=null;pintar();window.scrollTo(0,0);};
 }
 function pintar(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.vista));
-  ({hoy:vistaHoy,feed:vistaFeed,chat:vistaChat,yo:()=>vistaPerfil(S.otro||S.yo)})[S.vista]();
+  $('#yo-btn')?.setAttribute('aria-current',S.vista==='yo'&&!S.otro?'page':'false');
+  ({hoy:vistaHoy,juegos:vistaJuegos,stats:vistaStats,feed:vistaFeed,chat:vistaChat,yo:()=>vistaPerfil(S.otro||S.yo)})[S.vista]();
 }
 
 /* ================= HOY ================= */
 async function vistaHoy(){
-  const tabs='<div class="seg" style="margin-top:18px">'+[['picks','Picks de SportHaus'],['juegos','Todos los juegos'+(S.juegosHoy.length?' ('+S.juegosHoy.length+')':'')]].map(([k,t])=>'<button aria-pressed="'+(S.hoyTab===k)+'" data-ht="'+k+'">'+t+'</button>').join('')+'</div>';
-  const pestanas=()=>$('#vista').querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{S.hoyTab=b.dataset.ht;vistaHoy();});
-  if(S.hoyTab==='juegos'){
-    const dias=[0,1,2,3].map(o=>{ const t=new Date(diaMX(o)+'T12:00:00'); const n=o===0?'Hoy':o===1?'Mañana':t.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}); return '<button aria-pressed="'+(S.diaJ===o)+'" data-dj="'+o+'">'+esc(n.charAt(0).toUpperCase()+n.slice(1))+'</button>'; }).join('');
-    $('#vista').innerHTML=tabs+'<div class="seg">'+dias+'</div><div id="jl"></div>'; pestanas();
-    $('#vista').querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.diaJ=+b.dataset.dj;vistaHoy();});
-    return pintarJuegos(); }
   const hoy=hoyMX(); const shHoy=S.sh.filter(p=>p.fecha===hoy);
   await cargarReac('sh',shHoy.map(p=>p.id));
   const orden={'🔒':0,'✅':1,'⚠️':2};
   // une el análisis con los picks finales
+  const parlaysHoy=shHoy.filter(p=>p.patas);
   const items=S.analisis.map(a=>({a, p:shHoy.find(p=>p.juego===a.juego&&p.deporte===a.deporte)}));
-  for(const p of shHoy) if(!items.some(i=>i.p===p)) items.push({a:null,p});
+  for(const p of shHoy) if(!p.patas&&!items.some(i=>i.p===p)) items.push({a:null,p});
   items.sort((x,y)=>orden[(x.p||x.a).nivel]-orden[(y.p||y.a).nivel]);
   const locks=items.filter(i=>(i.p||i.a).nivel==='🔒').length, recs=items.filter(i=>(i.p||i.a).nivel==='✅').length;
   const f=new Date().toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric',month:'long'});
   let h='<div class="portada"><h1>'+esc(f.charAt(0).toUpperCase()+f.slice(1))+'</h1><p>'+(items.length?items.length+' juegos analizados. El pick final sale 40 min antes de cada uno.':'El análisis del día llega a las 8:20 AM.')+'</p><div class="conteo"><div class="c-oro"><b>'+locks+'</b><span>Super locks</span></div><div class="c-pasto"><b>'+recs+'</b><span>Recomendados</span></div><div><b>'+(items.length-locks-recs)+'</b><span>Sin valor</span></div></div></div>';
   const buenos=items.filter(i=>(i.p||i.a).nivel!=='⚠️'), malos=items.filter(i=>(i.p||i.a).nivel==='⚠️');
   h+='<h2>Picks de SportHaus</h2>'+(buenos.length?buenos.map(tarjetaSH).join(''):'<div class="vacio">Hoy ningún juego pasa el filtro. No apostar también es jugada.</div>');
+  if(parlaysHoy.length) h+='<h2>Parlays del día</h2>'+parlaysHoy.map(p=>tarjetaSH({a:null,p})).join('');
   if(malos.length) h+='<h2>Métele nomás pa’ las cocas</h2>'+malos.map(tarjetaSH).join('');
   const ayer=S.sh.filter(p=>p.fecha!==hoy&&p.resultado&&p.final); if(ayer.length){ await cargarReac('sh',ayer.map(p=>p.id)); h+='<h2>Resultados de ayer</h2>'+ayer.map(p=>tarjetaSH({a:null,p})).join(''); }
-  $('#vista').innerHTML=tabs+h; pestanas(); enganchar($('#vista'));
+  $('#vista').innerHTML=h; enganchar($('#vista'));
 }
+function vistaJuegos(){
+  const dias=[0,1,2,3,4,5,6,7].map(o=>{ const t=new Date(diaMX(o)+'T12:00:00'); const n=o===0?'Hoy':o===1?'Mañana':t.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}); return '<button aria-pressed="'+(S.diaJ===o)+'" data-dj="'+o+'">'+esc(n.charAt(0).toUpperCase()+n.slice(1))+'</button>'; }).join('');
+  $('#vista').innerHTML='<h2>Juegos</h2><div class="seg">'+dias+'</div><div class="seg" id="fl"></div><div id="jl"></div>';
+  $('#vista').querySelectorAll('[data-dj]').forEach(b=>b.onclick=()=>{S.diaJ=+b.dataset.dj;vistaJuegos();});
+  return pintarJuegos();
+}
+const grupoLiga=l=>LIGAS[l]?.[0].startsWith('soccer')?'Fútbol':l;
 async function pintarJuegos(){
   const jl=$('#jl'); if(!jl) return; const off=S.diaJ||0;
   let lista=S.juegosHoy;
   if(off){ jl.innerHTML='<div class="vacio">Cargando juegos…</div>'; lista=await juegosDia(off); if(S.diaJ!==off||!$('#jl')) return; }
-  if(!lista.length){ jl.innerHTML='<div class="vacio">'+(off?'Ese día':'Hoy')+' no hay juegos de NBA, NFL ni de las ligas grandes de futbol.</div>'; return; }
+  const grupos=[...new Set(lista.map(j=>grupoLiga(j.liga)))]; if(S.ligaJ&&!grupos.includes(S.ligaJ)) S.ligaJ=null;
+  const fl=$('#fl'); if(fl){ fl.innerHTML=grupos.length>1?['Todas',...grupos].map(g=>'<button aria-pressed="'+((S.ligaJ||'Todas')===g)+'" data-lj="'+esc(g)+'">'+esc(g)+'</button>').join(''):''; fl.querySelectorAll('[data-lj]').forEach(b=>b.onclick=()=>{S.ligaJ=b.dataset.lj==='Todas'?null:b.dataset.lj;pintarJuegos();}); }
+  if(S.ligaJ) lista=lista.filter(j=>grupoLiga(j.liga)===S.ligaJ);
+  if(!lista.length){ jl.innerHTML='<div class="vacio">'+(off?'Ese día':'Hoy')+' no hay juegos de tus ligas.</div>'; return; }
   const conPick=new Set(S.sh.filter(p=>p.fecha===diaMX(off)&&p.nivel!=='⚠️').map(p=>p.juego));
   let h='';
   for(const liga of Object.keys(LIGAS)){ const js=lista.filter(j=>j.liga===liga); if(!js.length) continue;
-    h+='<div class="liga">'+LIGAS[liga][1]+' '+esc(liga.toUpperCase())+'</div>'+js.map(j=>{
+    h+='<div class="liga">'+LIGAS[liga][1]+' '+esc(liga==='NCAAF'?'COLEGIAL':liga.toUpperCase())+'</div>'+js.map(j=>{
       const fin=j.estado==='post', gL=fin&&+j.ls>+j.vs, gV=fin&&+j.vs>+j.ls;
       const est=j.estado==='in'?'<div class="est en">● '+esc(j.det)+'</div>':fin?'<div class="est">Final</div>':/postp|cancel|susp/i.test(j.det||'')?'<div class="est">Pospuesto</div>':'<div class="est">'+horaMX(j.inicio)+'</div>';
       const eq=(n,logo,sc,pierde)=>'<div class="eq'+(pierde?' pierde':'')+'">'+(logo?'<img class="logo" src="'+esc(logo)+'" alt="" loading="lazy">':'')+'<span>'+esc(n)+'</span>'+(j.estado==='pre'?'':'<b>'+esc(sc)+'</b>')+'</div>';
@@ -362,7 +384,18 @@ async function pintarJuegos(){
 }
 function idJuegoSH(x){ const [vis,loc]=(x.juego||'').split(' @ ');
   return x.espn_id||[...S.juegosHoy,...Object.values(S.juegoX)].find(j=>j.visita+' @ '+j.local===x.juego||(normEq(j.visita)===normEq(vis)&&normEq(j.local)===normEq(loc)))?.id||null; }
+function tarjetaParlaySH(p){
+  const [nom,cls,chip]=NIV[p.nivel]||NIV['⚠️'], yoSigo=S.sigoSh[p.id];
+  const estadoCls=p.resultado==='G'?' gano':p.resultado==='P'?' perdio':yoSigo?' sigo':'';
+  const res=p.resultado?'<span class="estado e-'+p.resultado+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[p.resultado]+' '+sU(p.unidades)+'</span>':'<span class="nivel '+chip+'"><span>'+(p.nivel==='⚠️'?'Pa’ las cocas':'Con valor')+'</span></span>';
+  return '<article class="card '+cls+estadoCls+'"><div class="cab"><span>🎟️ '+esc(p.juego)+'</span>'+res+'</div>'+
+    '<div class="pick"><div class="q">'+(p.nivel==='⚠️'?'Las inclinaciones del modelo en cada juego · pega poco, paga mucho':'Los mejores picks del día juntos')+'</div><div class="s">'+esc(p.pick)+' · '+fm(p.momio_ref)+'</div>'+htmlPatas(p,false)+'</div>'+
+    (p.prob!=null?'<div class="barra"><div class="t"><i style="width:'+Math.max(2,Math.round(p.prob*100))+'%"></i></div><b>'+pct(p.prob)+'</b></div>':'')+
+    '<div class="meta"><span>Stake '+nU(p.stake)+(enPesos()?' ('+pesos(p.stake*VU())+')':'')+'</span>'+(p.edge!=null?'<span>Valor '+(p.edge>0?'+':'')+(p.edge*100).toFixed(1)+'%</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span></div>'+
+    acciones('sh',p.id,yoSigo,p.num_comentarios)+'</article>';
+}
 function tarjetaSH({a,p}){
+  if(p?.patas) return tarjetaParlaySH(p);
   const d=a?.datos||{}, x=p||a, nivel=x.nivel, [nom,cls,chip]=NIV[nivel]||NIV['⚠️'];
   const [vis,loc]=(x.juego||'').split(' @ ');
   const corto=n=>{n=String(n||''); if(x.deporte==='NBA'||x.deporte==='NFL') return esc(n.endsWith('Trail Blazers')?'Trail Blazers':n.split(' ').pop()); return esc(n.replace(/ (FC|CF|AFC)$/,''));};
@@ -511,7 +544,8 @@ async function seguirPick(tipo,id){
   if(!base) return aviso('No encontré ese pick.');
   const st0=base.stake>0?base.stake:1;
   hoja('<h3>Seguir: '+esc(base.pick)+'</h3><div class="sub">'+esc(base.juego)+(tipo==='sh'&&base.momio_ref!=null&&base.limite!=null?' · métela de '+fm(base.momio_ref)+' a '+fm(base.limite):'')+'</div>'+
-    '<label for="sm">Momio que agarraste</label>'+campoMomio('sm',tipo==='sh'?base.momio_ref:base.momio)+
+    (base.patas?'<div class="patas">'+base.patas.map(x=>'<div class="pata"><span class="ic">·</span><span><b>'+esc(x.pick)+'</b><small>'+esc(x.juego)+' · '+fm(x.momio)+'</small></span><span></span></div>').join('')+'</div>':'')+
+    '<label for="sm">'+(base.patas?'Momio total que te dio tu casa':'Momio que agarraste')+'</label>'+campoMomio('sm',tipo==='sh'?base.momio_ref:base.momio)+
     campoStake(st0)+
     '<label class="publico"><input type="checkbox" id="pub" checked><span><b>Público</b><small>Así la banda ve que lo seguiste y suma a tu récord en el ranking.</small></span></label>'+
     '<button class="btn" id="ok">Seguir pick</button><button class="link" onclick="cerrarHoja()">Cancelar</button><div class="error" id="er"></div>');
@@ -526,6 +560,7 @@ async function seguirPick(tipo,id){
 }
 /* ---------- parlays ---------- */
 const momioParlay=ms=>{ const d=ms.reduce((x,m)=>x*aDec(m),1); return d>1?decA(d):null; };
+const esAmericano=l=>l==='NFL'||l==='NCAAF';
 const ICO_RES={G:'✅',P:'❌',E:'➖'};
 function resParlay(patas){ // resultado y momio efectivo (los empates se quitan)
   if(patas.some(x=>x.resultado==='P')) return {r:'P'};
@@ -555,7 +590,7 @@ async function juegosDia(off){
   const d=diaMX(off); if(S.dias[d] && Date.now()-S.dias[d].t<(off?10:2)*60e3) return S.dias[d].l;
   const l=[];
   await Promise.all(Object.entries(LIGAS).map(async([liga,[ruta,ico]])=>{ try{
-    const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+d.replace(/-/g,'')).then(r=>r.json()),8000);
+    const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+d.replace(/-/g,'')+(LIGAS[liga][2]?'&'+LIGAS[liga][2]:'')).then(r=>r.json()),8000);
     for(const e of j.events||[]){ const c=e.competitions[0];
       const h=c.competitors.find(x=>x.homeAway==='home'), a=c.competitors.find(x=>x.homeAway==='away'), o=(c.odds||[])[0]||{}; guardarLogo(h.team); guardarLogo(a.team);
       const cl=(z)=>z?.close||z?.open||{}, futbol=ruta.startsWith('soccer');
@@ -679,10 +714,13 @@ async function abrirPick(tipo,id){
 }
 
 /* ================= BOX SCORE ================= */
+const CAT_NHL={forwards:'Delanteros',defenses:'Defensas',goalies:'Porteros'};
+const COL_NHL={forwards:['G','A','+/-','SOG','TOI','PPTOI','HT','BS','PIM','FO%'],defenses:['G','A','+/-','SOG','TOI','PPTOI','HT','BS','PIM'],goalies:['SA','GA','SV','SV%','TOI']};
 const CAT_NFL={passing:'Pases',rushing:'Acarreos',receiving:'Recepciones',fumbles:'Balones sueltos',defensive:'Defensa',interceptions:'Intercepciones',kickReturns:'Regreso de patadas',puntReturns:'Regreso de despejes',kicking:'Pateo',punting:'Despejes'};
 const EQ_STATS={
   basket:[['Field Goal %','Tiros de campo %','%'],['Three Point %','Triples %','%'],['Free Throw %','Tiros libres %','%'],['Rebounds','Rebotes'],['Offensive Rebounds','Rebotes ofensivos'],['Assists','Asistencias'],['Steals','Robos'],['Blocks','Tapones'],['Total Turnovers','Pérdidas',null,true],['Points in Paint','Puntos en la pintura'],['Fast Break Points','Contraataque'],['Largest Lead','Mayor ventaja']],
   nfl:[['1st Downs','Primeros downs'],['Total Yards','Yardas totales'],['Passing','Yardas por pase'],['Rushing','Yardas por tierra'],['3rd down efficiency','Tercera oportunidad'],['4th down efficiency','Cuarta oportunidad'],['Red Zone (Made-Att)','Zona roja'],['Turnovers','Pérdidas',null,true],['Penalties','Castigos',null,true],['Sacks-Yards Lost','Capturas recibidas',null,true],['Possession','Posesión']],
+  nhl:[['Shots','Tiros'],['Power Play Goals','Goles en power play'],['Power Play Opportunities','Oportunidades de power play'],['Faceoff Win Percent','Faceoffs ganados %','%'],['Hits','Golpes'],['Blocked Shots','Tiros bloqueados'],['Takeaways','Robos'],['Giveaways','Pérdidas',null,true],['Penalty Minutes','Minutos de castigo',null,true]],
   futbol:[['Possession','Posesión','%'],['SHOTS','Tiros'],['ON GOAL','Tiros a gol'],['Corner Kicks','Tiros de esquina'],['Saves','Atajadas'],['Fouls','Faltas',null,true],['Yellow Cards','Amarillas',null,true],['Red Cards','Rojas',null,true],['Offsides','Fueras de lugar',null,true],['Passes','Pases'],['Pass Completion %','Pases completos','%']]};
 const FUT_COLS=[['G','G'],['A','A'],['SHOT','TIR'],['SOG','A GOL'],['SV','ATJ'],['FC','FALT'],['YC','🟨'],['RC','🟥']];
 function cerrarBox(){ $('#box').classList.remove('ver'); clearInterval(S.boxT); S.boxId=null; }
@@ -696,7 +734,7 @@ async function abrirBox(id,liga){
   S.boxT=setInterval(()=>{ if(!document.hidden&&S.boxId===id&&S.vivo[id]?.estado==='in') pintarBox(g,true); },30000);
 }
 async function pintarBox(g,silencio){
-  const ruta=g.ruta||LIGAS[g.liga]?.[0]; let s;
+  const ruta=g.ruta||LIGAS[g.liga]?.[0]; S.boxRuta=ruta; let s;
   try{ s=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/summary?event='+g.id).then(r=>r.json()),12000); }catch(_){}
   if(S.boxId!==g.id) return;
   if(!s||s.error||!s.header){ if(!silencio) $('#box-c').innerHTML='<div class="vacio" style="margin-top:18px">No se pudo cargar el box score. Revisa tu conexión y vuelve a abrirlo.</div>'; return; }
@@ -714,14 +752,15 @@ async function pintarBox(g,silencio){
   h+='<div class="box-acc"><button class="btn-s" data-chatjuego><span>💬 Chat del juego</span></button>'+(pre||en?'<button class="btn-s" data-pickjuego style="background:var(--grafito2);color:var(--tiza);border:1px solid var(--linea)"><span>＋ Pick de este juego</span></button>':'')+'</div>';
   // marcador por periodo
   const nper=Math.max(A.linescores?.length||0,H.linescores?.length||0);
-  if(nper){ const etq=i=>g.futbol?(i<2?(i+1)+'T':'TE'):(i<4?(g.liga==='NFL'||g.liga==='NBA'?'Q':'')+(i+1):'OT'+(nper>5?(i-3):''));
+  if(nper){ const etq=i=>g.futbol?(i<2?(i+1)+'T':'TE'):g.liga==='NHL'?(i<3?'P'+(i+1):i===3?'OT':'SO'):(i<4?'Q'+(i+1):'OT'+(nper>5?(i-3):''));
     h+='<div class="tabla"><table><tr><th>Equipo</th>'+Array.from({length:nper},(_,i)=>'<th>'+etq(i)+'</th>').join('')+'<th>T</th></tr>'+
       [A,H].map(c=>'<tr><td>'+esc(c.team.abbreviation)+'</td>'+Array.from({length:nper},(_,i)=>'<td>'+esc(c.linescores?.[i]?.displayValue??'')+'</td>').join('')+'<td><b>'+esc(c.score??'')+'</b></td></tr>').join('')+'</table></div>'; }
   if(g.futbol) h+=boxFutbol(s,A,H); else h+=boxJugadores(s,A,H,g.liga);
-  h+=boxEquipos(s,A,H,g.futbol?'futbol':g.liga==='NFL'?'nfl':'basket');
+  h+=boxEquipos(s,A,H,g.futbol?'futbol':esAmericano(g.liga)?'nfl':g.liga==='NHL'?'nhl':'basket');
   if(pre&&!s.boxscore?.players?.length&&!s.rosters?.some(r=>r.roster?.length)) h+='<div class="vacio">Todavía no empieza. El box score con todos los jugadores aparece en cuanto arranque.</div>';
   const y=$('#box-c').scrollTop; $('#box-c').innerHTML=h; if(silencio) $('#box-c').scrollTop=y;
   $('#box-c').querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{ S.boxTab=b.dataset.bt; pintarBox(g,true); });
+  $('#box-c').querySelectorAll('[data-jug]').forEach(b=>b.onclick=()=>{ const [r,id]=b.dataset.jug.split('|'); abrirJugador(r,id); });
   $('[data-chatjuego]')?.addEventListener('click',()=>{ cerrarBox(); if(S.sala!=='juego:'+g.id) abrirChat('juego:'+g.id); });
   $('[data-pickjuego]')?.addEventListener('click',()=>{ cerrarBox(); nuevoPick(g.id); });
 }
@@ -731,14 +770,19 @@ function boxJugadores(s,A,H,liga){
   const ps=s.boxscore?.players||[]; if(!ps.length) return '';
   const c=S.boxTab==='l'?H:A, eq=ps.find(t=>t.team.id===c.team.id)||ps[S.boxTab==='l'?1:0]; if(!eq) return '';
   let h='<div class="cat">Jugadores</div>'+tabsEquipos(A,H);
+  const ruta=LIGAS[liga]?.[0]||'';
   for(const cat of eq.statistics){ const ath=cat.athletes||[]; if(!ath.length) continue;
-    const lab=cat.labels||[], titulo=liga==='NFL'?(CAT_NFL[cat.name]||cat.text||cat.name):'';
-    const fila=a=>a.didNotPlay?'<tr class="dnp"><td>'+esc(nomJ(a.athlete))+'<small>'+esc(a.athlete.position?.abbreviation||'')+'</small></td><td colspan="'+lab.length+'" style="text-align:left">No jugó'+(a.reason?' · '+esc(a.reason):'')+'</td></tr>':
-      '<tr><td>'+esc(nomJ(a.athlete))+'<small>'+esc(a.athlete.position?.abbreviation||'')+'</small></td>'+(a.stats||[]).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+    let lab=cat.labels||[], idx=lab.map((_,i)=>i);
+    if(liga==='NHL'&&COL_NHL[cat.name]){ idx=COL_NHL[cat.name].map(l=>lab.indexOf(l)).filter(i=>i>=0); lab=idx.map(i=>cat.labels[i]); }
+    const vals=a=>idx.map(i=>(a.stats||[])[i]);
+    const titulo=esAmericano(liga)?(CAT_NFL[cat.name]||cat.text||cat.name):liga==='NHL'?(CAT_NHL[cat.name]||cat.name):'';
+    const nomBtn=a=>a.athlete.id?'<button class="jug" data-jug="'+esc(ruta)+'|'+esc(a.athlete.id)+'">'+esc(nomJ(a.athlete))+'</button>':esc(nomJ(a.athlete));
+    const fila=a=>a.didNotPlay?'<tr class="dnp"><td>'+nomBtn(a)+'<small>'+esc(a.athlete.position?.abbreviation||'')+'</small></td><td colspan="'+lab.length+'" style="text-align:left">No jugó'+(a.reason?' · '+esc(a.reason):'')+'</td></tr>':
+      '<tr><td>'+nomBtn(a)+'<small>'+esc(a.athlete.position?.abbreviation||'')+'</small></td>'+vals(a).map(v=>'<td>'+esc(v??'')+'</td>').join('')+'</tr>';
     const tit=ath.filter(a=>a.starter), banca=ath.filter(a=>!a.starter);
     h+=(titulo?'<div class="cat" style="font-size:16px">'+esc(titulo)+'</div>':'')+'<div class="tabla"><table><tr><th>'+(titulo?'Jugador':'Jugador')+'</th>'+lab.map(l=>'<th>'+esc(l)+'</th>').join('')+'</tr>'+
-      (liga!=='NFL'&&tit.length?'<tr class="grupo"><td colspan="'+(lab.length+1)+'">TITULARES</td></tr>'+tit.map(fila).join('')+(banca.length?'<tr class="grupo"><td colspan="'+(lab.length+1)+'">BANCA</td></tr>'+banca.map(fila).join(''):''):ath.map(fila).join(''))+
-      ((cat.totals||[]).some(Boolean)?'<tr class="tot"><td>Total</td>'+cat.totals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>':'')+'</table></div>';
+      (!esAmericano(liga)&&liga!=='NHL'&&tit.length?'<tr class="grupo"><td colspan="'+(lab.length+1)+'">TITULARES</td></tr>'+tit.map(fila).join('')+(banca.length?'<tr class="grupo"><td colspan="'+(lab.length+1)+'">BANCA</td></tr>'+banca.map(fila).join(''):''):ath.map(fila).join(''))+
+      ((cat.totals||[]).some(Boolean)?'<tr class="tot"><td>Total</td>'+idx.map(i=>'<td>'+esc(cat.totals[i]??'')+'</td>').join('')+'</tr>':'')+'</table></div>';
   }
   return h;
 }
@@ -750,7 +794,8 @@ function boxFutbol(s,A,H){
   const rs=s.rosters||[]; if(!rs.some(r=>r.roster?.length)) return h;
   const c=S.boxTab==='l'?H:A, r=rs.find(x=>x.team?.id===c.team.id)||rs[S.boxTab==='l'?1:0]; if(!r) return h;
   const val=(p,k)=>{ const z=(p.stats||[]).find(x=>x.abbreviation===k); return z?z.displayValue:'0'; };
-  const fila=p=>'<tr><td>'+esc(p.jersey?p.jersey+' ':'')+esc(p.athlete.shortName||p.athlete.displayName)+'<small>'+esc(p.position?.abbreviation||'')+(p.subbedIn?' ↑':'')+(p.subbedOut?' ↓':'')+'</small></td>'+FUT_COLS.map(([k])=>{ const v=val(p,k); return '<td>'+(v==='0'?'<span style="color:var(--acero)">0</span>':'<b>'+esc(v)+'</b>')+'</td>'; }).join('')+'</tr>';
+  const rutaF=LIGAS[Object.keys(LIGAS).find(k=>s.header?.league?.slug&&LIGAS[k][0].endsWith('/'+s.header.league.slug))]?.[0]||S.boxRuta||'';
+  const fila=p=>'<tr><td>'+esc(p.jersey?p.jersey+' ':'')+(p.athlete.id&&rutaF?'<button class="jug" data-jug="'+esc(rutaF)+'|'+esc(p.athlete.id)+'">'+esc(p.athlete.shortName||p.athlete.displayName)+'</button>':esc(p.athlete.shortName||p.athlete.displayName))+'<small>'+esc(p.position?.abbreviation||'')+(p.subbedIn?' ↑':'')+(p.subbedOut?' ↓':'')+'</small></td>'+FUT_COLS.map(([k])=>{ const v=val(p,k); return '<td>'+(v==='0'?'<span style="color:var(--acero)">0</span>':'<b>'+esc(v)+'</b>')+'</td>'; }).join('')+'</tr>';
   const tit=r.roster.filter(p=>p.starter), ent=r.roster.filter(p=>!p.starter&&p.subbedIn), banca=r.roster.filter(p=>!p.starter&&!p.subbedIn);
   h+='<div class="cat">Jugadores'+(r.formation?' <small style="color:var(--humo);font:500 14px var(--body)">· '+esc(r.formation)+'</small>':'')+'</div>'+tabsEquipos(A,H)+
     '<div class="tabla"><table><tr><th>Jugador</th>'+FUT_COLS.map(([,t])=>'<th>'+t+'</th>').join('')+'</tr>'+
@@ -772,6 +817,117 @@ function boxEquipos(s,A,H,tipo){
     return '<div><b class="'+(ga?'gana':'')+'">'+esc(va)+'</b><span>'+esc(t)+'</span><b class="'+(gb?'gana':'')+'">'+esc(vb)+'</b></div>'; });
   if(!filas.length) return '';
   return '<div class="cat">Equipos</div><div class="comp"><div><b class="gana">'+esc(A.team.abbreviation)+'</b><span></span><b class="gana">'+esc(H.team.abbreviation)+'</b></div>'+filas.join('')+'</div>';
+}
+
+/* ================= STATS ================= */
+const RUTA_SLUG={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl','college-football':'football/college-football'};
+const rutaDe=(sport,slug)=>RUTA_SLUG[slug]||(sport==='soccer'?'soccer/'+slug:null);
+const COL_STAND={
+  basket:[['wins','G'],['losses','P'],['winPercent','PCT'],['gamesBehind','JD'],['streak','RACHA'],['Last Ten Games','ÚLT 10']],
+  nfl:[['wins','G'],['losses','P'],['ties','E'],['winPercent','PCT'],['pointDifferential','DIF'],['streak','RACHA']],
+  nhl:[['gamesPlayed','JJ'],['wins','G'],['losses','P'],['otLosses','PT'],['points','PTS'],['streak','RACHA']],
+  futbol:[['gamesPlayed','PJ'],['wins','G'],['ties','E'],['losses','P'],['pointDifferential','DIF'],['points','PTS']]};
+function vistaStats(){
+  S.statsTab=S.statsTab||'jug';
+  $('#vista').innerHTML='<h2>Stats</h2><div class="seg">'+[['jug','Jugadores'],['pos','Posiciones']].map(([k,t])=>'<button aria-pressed="'+(S.statsTab===k)+'" data-st2="'+k+'">'+t+'</button>').join('')+'</div><div id="sc"></div>';
+  $('#vista').querySelectorAll('[data-st2]').forEach(b=>b.onclick=()=>{S.statsTab=b.dataset.st2;vistaStats();});
+  if(S.statsTab==='pos') return vistaPosiciones();
+  $('#sc').innerHTML='<div class="buscar"><input class="campo" id="bq" placeholder="Busca un jugador: Jokic, Mahomes, McDavid…" autocomplete="off" autocapitalize="none" value="'+esc(S.bq||'')+'"></div><div id="br" style="margin-top:10px"></div>';
+  const recientes=()=>{ let r=[]; try{ r=JSON.parse(mem.get('sh_recientes')||'[]'); }catch(_){}
+    $('#br').innerHTML=r.length?'<div class="liga">VISTOS RECIENTEMENTE</div>'+r.map(filaJugador).join(''):'<div class="vacio">Busca cualquier jugador de NBA, NFL, NHL, colegial o futbol para ver sus promedios, su game log y sus stats por año.</div>'; enganchaJug($('#br')); };
+  let t; $('#bq').oninput=()=>{ clearTimeout(t); S.bq=$('#bq').value; t=setTimeout(()=>buscarJugador(S.bq.trim()),350); };
+  if(S.bq) buscarJugador(S.bq.trim()); else recientes();
+  S.recientes=recientes;
+}
+const filaJugador=j=>'<button class="res-j" data-ab="'+esc(j.ruta)+'|'+esc(j.id)+'"><img src="'+esc(j.foto||'')+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(j.nombre)+'</b><small>'+esc([j.equipo,j.liga].filter(Boolean).join(' · '))+'</small></span></button>';
+const enganchaJug=el=>el.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{ const [r,id]=b.dataset.ab.split('|'); abrirJugador(r,id); });
+async function buscarJugador(q){
+  const br=$('#br'); if(!br) return; if(q.length<2){ S.recientes?.(); return; }
+  br.innerHTML='<div class="sub">Buscando…</div>';
+  let j; try{ j=await conTiempo(fetch('https://site.web.api.espn.com/apis/search/v2?limit=15&query='+encodeURIComponent(q)).then(r=>r.json()),8000); }catch(_){}
+  if(S.bq.trim()!==q||!$('#br')) return;
+  const l=((j?.results||[]).find(r=>r.type==='player')?.contents||[]).map(c=>({id:(c.uid||'').match(/a:(\d+)/)?.[1],nombre:c.displayName,equipo:c.subtitle,liga:c.description,foto:c.image?.default,ruta:rutaDe(c.sport,c.defaultLeagueSlug)})).filter(x=>x.id&&x.ruta);
+  br.innerHTML=l.length?l.map(filaJugador).join(''):'<div class="vacio">No encontré a nadie con "'+esc(q)+'". Prueba con el apellido.</div>'; enganchaJug(br);
+}
+function cerrarJugador(){ $('#jug').classList.remove('ver'); S.jugId=null; }
+const ESPN_W='https://site.web.api.espn.com/apis/common/v3/sports/';
+async function abrirJugador(ruta,id,temporada){
+  S.jugId=id; $('#jug').classList.add('ver'); if(!temporada){ $('#jug-c').innerHTML='<div class="vacio" style="margin-top:18px">Cargando jugador…</div>'; $('#jug-c').scrollTop=0; }
+  const J=u=>conTiempo(fetch(u).then(r=>r.ok?r.json():null).catch(()=>null),10000);
+  const [ov,gl,st]=await Promise.all([J(ESPN_W+ruta+'/athletes/'+id),J(ESPN_W+ruta+'/athletes/'+id+'/gamelog'+(temporada?'?season='+temporada:'')),J(ESPN_W+ruta+'/athletes/'+id+'/stats')]);
+  if(S.jugId!==id) return;
+  const a=ov?.athlete; if(!a){ $('#jug-c').innerHTML='<div class="vacio" style="margin-top:18px">No se pudo cargar este jugador. Revisa tu conexión.</div>'; return; }
+  const liga=Object.keys(LIGAS).find(k=>LIGAS[k][0]===ruta)||ruta.split('/')[1].toUpperCase();
+  $('#jug-t').textContent=a.displayName; $('#jug-s').textContent=[a.team?.displayName,liga].filter(Boolean).join(' · ');
+  // recientes
+  try{ let r=JSON.parse(mem.get('sh_recientes')||'[]').filter(x=>x.id!==id); r.unshift({id,ruta,nombre:a.displayName,equipo:a.team?.displayName,liga,foto:a.headshot?.href}); mem.set('sh_recientes',JSON.stringify(r.slice(0,8))); }catch(_){}
+  let h='<div class="ficha">'+(a.headshot?.href?'<img src="'+esc(a.headshot.href)+'" alt="">':'')+'<div><h1>'+esc(a.displayName)+'</h1><p>'+esc([a.team?.displayName,a.position?.displayName||a.position?.abbreviation,a.displayJersey||(a.jersey?'#'+a.jersey:'')].filter(Boolean).join(' · '))+'</p>'+
+    '<p>'+esc([a.age?a.age+' años':'',a.displayHeight,a.displayWeight].filter(Boolean).join(' · '))+'</p>'+(a.injuries?.[0]?.status?'<p style="color:var(--rojo)">'+esc(a.injuries[0].status)+'</p>':'')+'</div></div>';
+  // ---- game log ----
+  const temps=(gl?.filters||[]).find(f=>f.name==='season'); const tAct=temps?.value;
+  if(temps?.options?.length>1) h+='<label for="temp">Temporada</label><select class="campo" id="temp">'+temps.options.map(o=>'<option value="'+esc(o.value)+'"'+(o.value===tAct?' selected':'')+'>'+esc(o.displayValue)+'</option>').join('')+'</select>';
+  const labels=gl?.labels||[], evs=gl?.events||{};
+  const juegos=[]; for(const t of gl?.seasonTypes||[]) for(const c of t.categories||[]) for(const e of c.events||[]) if(evs[e.eventId]) juegos.push({...evs[e.eventId],stats:e.stats,tipo:t.displayName});
+  juegos.sort((x,y)=>String(y.gameDate).localeCompare(String(x.gameDate)));
+  if(juegos.length&&labels.length){
+    const num=v=>{ const n=parseFloat(String(v).replace(',','')); return isFinite(n)?n:null; };
+    const prom=(js,i)=>{ const vs=js.map(j=>j.stats[i]); if(vs.some(v=>/^\d+[-/]\d+$/.test(String(v)))){ const pr=vs.map(v=>String(v).split(/[-/]/).map(Number)).filter(x=>x.length===2&&x.every(isFinite)); if(!pr.length) return '—'; const a=pr.reduce((s,x)=>s+x[0],0)/pr.length,b=pr.reduce((s,x)=>s+x[1],0)/pr.length; return a.toFixed(1)+'-'+b.toFixed(1); }
+      if(/:/.test(String(vs[0]))) return '—'; const ns=vs.map(num).filter(v=>v!=null); return ns.length?(ns.reduce((s,x)=>s+x,0)/ns.length).toFixed(1):'—'; };
+    const reg=juegos.filter(j=>!/pre/i.test(j.tipo));
+    const base=reg.length?reg:juegos;
+    // tarjetas con lo más importante
+    const clave={'basketball/nba':['PTS','REB','AST','3PT'],'hockey/nhl':['G','A','PTS','S'],'football/nfl':['YDS','TD','REC','CAR'],'football/college-football':['YDS','TD','REC','CAR']}[ruta]||labels.slice(0,4);
+    const ci=clave.map(l=>[l,labels.indexOf(l)]).filter(([,i])=>i>=0).slice(0,4);
+    if(ci.length) h+='<div class="prom">'+ci.map(([l,i])=>'<div><b>'+esc(prom(base,i).split('-')[0])+'</b><span>'+esc(l)+' por juego</span></div>').join('')+'</div>';
+    h+='<div class="cat">Promedios</div><div class="tabla"><table><tr><th></th>'+labels.map(l=>'<th>'+esc(l)+'</th>').join('')+'</tr>'+
+      [['Últimos 5',base.slice(0,5)],['Últimos 10',base.slice(0,10)],['Temporada ('+base.length+')',base]].filter(([,js])=>js.length).map(([t,js])=>'<tr><td>'+esc(t)+'</td>'+labels.map((_,i)=>'<td>'+esc(prom(js,i))+'</td>').join('')+'</tr>').join('')+'</table></div>';
+    // contra la línea (props)
+    const numCols=labels.map((l,i)=>[l,i]).filter(([,i])=>base.some(j=>num(j.stats[i])!=null)&&!base.some(j=>/[-/:]/.test(String(j.stats[i]).replace(/^-/,''))));
+    if(numCols.length){ const def=numCols.find(([l])=>l===(clave[0]||''))||numCols[0];
+      h+='<div class="cat">Contra la línea</div><div class="sub" style="margin-top:-4px">Pon la línea de un prop y te digo cuántas veces la pasó.</div><div class="linea-prop"><div><label for="pc">Estadística</label><select class="campo" id="pc">'+numCols.map(([l,i])=>'<option value="'+i+'"'+(i===def[1]?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div><div><label for="pl">Línea</label><input class="campo" id="pl" inputmode="decimal" placeholder="24.5"></div></div><div class="prop-res" id="pr"></div>'; }
+    // game log
+    h+='<div class="cat">Game log</div><div class="tabla"><table id="gl"><tr><th>Fecha</th><th>Rival</th><th>Res</th><th id="ph" style="display:none"></th>'+labels.map(l=>'<th>'+esc(l)+'</th>').join('')+'</tr>'+
+      juegos.map(j=>{ const f=new Date(j.gameDate).toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'short'});
+        return '<tr data-tipo="'+esc(j.tipo)+'"><td>'+esc(f)+(/pre/i.test(j.tipo)?' <small>pre</small>':/post|playoff/i.test(j.tipo)?' <small>PO</small>':'')+'</td><td>'+esc((j.atVs||'')+' '+(j.opponent?.abbreviation||''))+'</td><td style="color:'+(j.gameResult==='W'?'var(--pasto)':j.gameResult==='L'?'var(--rojo)':'var(--humo)')+'">'+esc((j.gameResult||'')+' '+(j.score||''))+'</td><td class="pv" style="display:none"></td>'+
+          j.stats.map((v,i)=>'<td data-c="'+i+'">'+esc(v)+'</td>').join('')+'</tr>'; }).join('')+'</table></div>';
+    S.jugBase=base; S.jugJuegos=juegos;
+  } else h+='<div class="vacio">'+(temporada?'No hay juegos en esa temporada.':'Todavía no hay game log para este jugador.')+'</div>';
+  // ---- stats por año ----
+  const cats=(st?.categories||[]).filter(c=>c.statistics?.length&&c.labels?.length);
+  for(const c of cats.slice(0,3)){
+    h+='<div class="cat">'+esc(({averages:'Promedios por temporada',totals:'Totales por temporada',miscellaneous:'Otros por temporada'})[c.name]||c.displayName||c.name)+'</div><div class="tabla"><table><tr><th>Temporada</th>'+c.labels.map(l=>'<th>'+esc(l)+'</th>').join('')+'</tr>'+
+      c.statistics.slice().reverse().map(r=>'<tr><td>'+esc(r.season?.displayName||'')+'</td>'+r.stats.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+
+      (c.totals?'<tr class="tot"><td>Carrera</td>'+c.totals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>':'')+'</table></div>';
+  }
+  const y=$('#jug-c').scrollTop; $('#jug-c').innerHTML=h; if(temporada) $('#jug-c').scrollTop=y;
+  $('#temp')?.addEventListener('change',e=>abrirJugador(ruta,id,e.target.value));
+  const calc=()=>{ const i=+$('#pc').value, ln=parseFloat(($('#pl').value||'').replace(',','.')), base=S.jugBase||[];
+    document.querySelectorAll('#gl td[data-c]').forEach(td=>{ td.classList.remove('over','under'); if(+td.dataset.c===i&&isFinite(ln)){ const v=parseFloat(td.textContent); if(isFinite(v)) td.classList.add(v>ln?'over':'under'); } });
+    const ver=isFinite(ln); $('#ph').style.display=ver?'':'none'; $('#ph').textContent=$('#pc').selectedOptions[0].textContent;
+    document.querySelectorAll('#gl td.pv').forEach((td,k)=>{ td.style.display=ver?'':'none'; const v=S.jugJuegos?.[k]?.stats[i]; td.textContent=v??''; td.className='pv'+(ver&&isFinite(parseFloat(v))?(parseFloat(v)>ln?' over':' under'):''); });
+    if(!isFinite(ln)){ $('#pr').innerHTML=''; return; }
+    const cuenta=js=>{ const v=js.map(j=>parseFloat(j.stats[i])).filter(isFinite); const o=v.filter(x=>x>ln).length; return v.length?'<b>'+o+'/'+v.length+'</b>':'<b>—</b>'; };
+    $('#pr').innerHTML=[['Últimos 5',base.slice(0,5)],['Últimos 10',base.slice(0,10)],['Temporada',base]].map(([t,js])=>'<div>'+cuenta(js)+'<span>'+t+' arriba de '+ln+'</span></div>').join(''); };
+  if($('#pc')){ $('#pc').onchange=calc; $('#pl').oninput=calc; }
+}
+async function vistaPosiciones(){
+  S.ligaP=S.ligaP||'NBA';
+  const ligas=Object.keys(LIGAS);
+  $('#sc').innerHTML='<div class="seg">'+ligas.map(l=>'<button aria-pressed="'+(S.ligaP===l)+'" data-lp="'+esc(l)+'">'+esc(l==='NCAAF'?'Colegial':l)+'</button>').join('')+'</div><div id="pc2"><div class="vacio">Cargando tabla…</div></div>';
+  $('#sc').querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.ligaP=b.dataset.lp;vistaPosiciones();});
+  const liga=S.ligaP, ruta=LIGAS[liga][0];
+  let j; try{ j=await conTiempo(fetch('https://site.api.espn.com/apis/v2/sports/'+ruta+'/standings').then(r=>r.json()),10000); }catch(_){}
+  if(S.ligaP!==liga||!$('#pc2')) return;
+  const tipo=ruta.startsWith('soccer')?'futbol':esAmericano(liga)?'nfl':liga==='NHL'?'nhl':'basket';
+  const grupos=(j?.children?.length?j.children:[j]).filter(g=>g?.standings?.entries?.length);
+  if(!grupos.length){ $('#pc2').innerHTML='<div class="vacio">No hay tabla disponible para esta liga ahorita.</div>'; return; }
+  const val=(e,k)=>{ const z=e.stats.find(x=>x.name===k||x.type===k||x.displayName===k||x.shortDisplayName===k); return z?(z.displayValue??z.summary??''):''; };
+  const numv=(e,k)=>{ const z=e.stats.find(x=>x.name===k); return z?Number(z.value):NaN; };
+  const ordena=(a,b)=>{ for(const k of ['rank','playoffSeed']){ const x=numv(a,k),y=numv(b,k); if(isFinite(x)&&isFinite(y)&&x!==y&&x>0&&y>0) return x-y; }
+    for(const k of ['points','winPercent']){ const x=numv(a,k),y=numv(b,k); if(isFinite(x)&&isFinite(y)&&x!==y) return y-x; } return 0; };
+  const cols=COL_STAND[tipo];
+  $('#pc2').innerHTML=grupos.map(g=>'<div class="cat">'+esc(g.name||g.abbreviation||'')+'</div><div class="tabla"><table><tr><th>Equipo</th>'+cols.map(([,t])=>'<th>'+t+'</th>').join('')+'</tr>'+
+    g.standings.entries.slice().sort(ordena).map((e,i)=>'<tr><td><span class="stand-eq"><small style="margin:0 2px 0 0;color:var(--humo)">'+(i+1)+'</small>'+(e.team.logos?.[0]?.href?'<img src="'+esc(e.team.logos[0].href)+'" alt="" loading="lazy">':'')+esc(e.team.shortDisplayName||e.team.displayName)+'</span></td>'+cols.map(([k])=>'<td>'+esc(val(e,k))+'</td>').join('')+'</tr>').join('')+'</table></div>').join('');
 }
 
 /* ================= CHAT ================= */
