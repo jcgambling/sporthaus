@@ -34,7 +34,9 @@ h2::before{content:"";width:10px;height:22px;background:var(--tiza);transform:sk
 .card.sigo{border-left-color:var(--oro);box-shadow:inset 0 0 0 1px #6b5a2c}.card.gano{border-left-color:var(--pasto);box-shadow:inset 0 0 0 1px #24553a}.card.perdio{border-left-color:var(--rojo);box-shadow:inset 0 0 0 1px #5a2226}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 0;color:var(--humo);font-size:14px}
 .autor{display:flex;align-items:center;gap:8px;color:var(--tiza);font-weight:600;cursor:pointer;background:none;border:0;padding:0}
-.av{width:28px;height:28px;display:grid;place-items:center;background:var(--grafito2);border:1px solid var(--linea);font:800 14px/1 var(--cond);transform:skewX(-10deg)}
+.av{width:28px;height:28px;display:grid;place-items:center;background:var(--grafito2);border:1px solid var(--linea);font:800 14px/1 var(--cond);transform:skewX(-10deg);overflow:hidden;flex:none}
+.av img{width:130%;height:100%;object-fit:cover;transform:skewX(10deg)}
+.av-edit{position:relative;cursor:pointer;background:none;border:0;padding:0}.av-edit::after{content:'📷';position:absolute;right:-6px;bottom:-6px;font-size:16px;background:var(--asfalto);border:1px solid var(--linea);padding:2px 4px}
 .nivel{font:700 13px/1 var(--cond);letter-spacing:.4px;padding:6px 10px;transform:skewX(-14deg);display:inline-block;white-space:nowrap}.nivel span{display:inline-block;transform:skewX(14deg)}
 .n-lock{background:var(--oro);color:#1a1405}.n-ok{background:var(--pasto);color:#06170f}.n-warn{background:var(--grafito2);color:var(--humo);border:1px solid var(--linea)}.n-prop{background:var(--tiza);color:var(--asfalto)}
 .duelo{display:flex;align-items:baseline;gap:8px;padding:6px 14px 0;font:700 26px/1.05 var(--cond);flex-wrap:wrap}.duelo i{font-style:normal;color:var(--acero);font-size:20px}
@@ -88,6 +90,10 @@ h2::before{content:"";width:10px;height:22px;background:var(--tiza);transform:sk
 .hoja h3{font:800 25px/1.1 var(--cond);margin:0}.hoja .sub{color:var(--humo);margin-top:4px}
 label{display:block;font-size:14px;color:var(--humo);margin:12px 0 6px}
 .campo{width:100%;background:var(--asfalto);border:1px solid var(--linea);padding:12px;font-size:16px;color:var(--tiza)}
+.momio-c{display:flex;gap:6px}.momio-c .signo{flex:none;width:52px;background:var(--tiza);color:var(--asfalto);border:0;font:800 24px/1 var(--cond);cursor:pointer}.momio-c[data-dec] .signo{display:none}
+.mercados{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.mercados button{background:var(--grafito2);border:1px solid var(--linea);padding:10px 8px;text-align:left;cursor:pointer;color:var(--tiza)}
+.mercados button b{display:block;font:700 15px/1.2 var(--cond)}.mercados button span{color:var(--humo);font-size:13px}.mercados button[aria-pressed=true]{border-color:var(--tiza);background:var(--asfalto)}
+.mercados .ancho{grid-column:1/-1}.mercados h4{grid-column:1/-1;margin:8px 0 0;font:600 12px/1 var(--cond);color:var(--humo);letter-spacing:.04em}
 .stakes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.stakes button{background:var(--grafito2);border:1px solid var(--linea);padding:11px 0;font:700 17px/1 var(--cond);cursor:pointer}
 .stakes button[aria-pressed=true]{background:var(--tiza);color:var(--asfalto)}
 .btn{width:100%;margin-top:18px;background:var(--tiza);color:var(--asfalto);border:0;padding:14px;font:800 20px/1 var(--cond);cursor:pointer}
@@ -130,12 +136,43 @@ const NIV={'🔒':['Super Lock','lock','n-lock'],'✅':['Recomendado','ok','n-ok
 const ESPN={NBA:'basketball/nba',NFL:'football/nfl'};
 const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fm=a=>a==null||a===''?'—':(a>0?'+'+a:''+a);
+const FOTOS=false; // subir foto de perfil: se activa en la fase de avatares
+const fmt=()=>mem.get('sh_fmt')==='dec'?'dec':'us';
+const aDec=a=>(a>0?1+a/100:1+100/Math.abs(a));
+const decA=d=>d>=2?Math.round((d-1)*100):Math.round(-100/(d-1));
+const fm=a=>a==null||a===''?'—':(fmt()==='dec'?aDec(+a).toFixed(2):(a>0?'+'+a:''+a));
+// campo de momio: acepta americano (-125, +120) o decimal (1.80). En americano trae botón +/− porque el teclado del iPhone no tiene "−".
+function campoMomio(id,a){
+  const dec=fmt()==='dec', neg=a==null||a===''||+a<0;
+  const val=a==null||a===''?'':(dec?aDec(+a).toFixed(2):Math.abs(+a));
+  return '<div class="momio-c"'+(dec?' data-dec':'')+'><button type="button" class="signo" id="'+id+'-s" data-neg="'+neg+'" aria-label="Cambiar signo">'+(neg?'−':'+')+'</button>'+
+    '<input class="campo" id="'+id+'" inputmode="decimal" autocomplete="off" value="'+esc(val)+'" placeholder="'+(dec?'1.90':'110')+'"></div>';
+}
+function engancharMomio(id){ const b=$('#'+id+'-s'); if(b) b.onclick=()=>{ const n=b.dataset.neg!=='true'; b.dataset.neg=n; b.textContent=n?'−':'+'; }; }
+function ponerMomio(id,a){ const i=$('#'+id), b=$('#'+id+'-s'); if(!i||a==null) return;
+  if(fmt()==='dec') i.value=aDec(+a).toFixed(2); else { i.value=Math.abs(+a); b.dataset.neg=+a<0; b.textContent=+a<0?'−':'+'; } }
+function leerMomio(id){
+  const raw=String($('#'+id)?.value||'').trim().replace(',','.'); if(!raw) return null;
+  const firm=/^[+-]/.test(raw), x=parseFloat(raw.replace(/^[+]/,'')); if(!isFinite(x)) return null;
+  if(!firm && (raw.includes('.')||fmt()==='dec') && x>1 && x<100){ const a=decA(x); return Math.abs(a)>=100?a:null; }  // decimal
+  let a=Math.round(Math.abs(x)); if(a<100) return null;
+  if(firm) return x<0?-a:a;
+  return $('#'+id+'-s')?.dataset.neg==='true'?-a:a;
+}
+const MSG_MOMIO=()=>fmt()==='dec'?'Escribe el momio, ej. 1.80 o 2.50.':'Escribe el momio, ej. 150 y elige − o + con el botón.';
 const pct=p=>p==null?'—':Math.round(p*100)+'%';
 const sU=x=>(x>0?'+':'')+Number(x||0).toFixed(2)+'u';
+/* unidades o pesos: el stake siempre se guarda en unidades; si apuestas en pesos se convierte con lo que vale tu unidad */
+const enPesos=()=>S.perfil?.moneda==='mxn';
+const VU=()=>Number(S.perfil?.valor_unidad)||100;
+const pesos=x=>'$'+Number(x).toLocaleString('es-MX',{maximumFractionDigits:0});
+const nU=u=>+Number(u).toFixed(2)+'u';
+const miStake=u=>enPesos()?pesos(u*VU()):nU(u);
+const miGan=u=>enPesos()?(u>0?'+':u<0?'−':'')+pesos(Math.abs(u*VU())):sU(u);
 const hoyMX=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
 const horaMX=t=>new Date(t).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'});
 const inicial=n=>esc((n||'?').trim().charAt(0).toUpperCase());
+const avatar=(n,url,st)=>'<span class="av"'+(st?' style="'+st+'"':'')+'>'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':inicial(n))+'</span>';
 function aviso(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(()=>el.style.display='none',2400);}
 const S={yo:null,perfil:null,vista:'hoy',feed:'todos',mios:'seguidos',sh:[],analisis:[],reac:{},sigoSh:{},sigoPick:{},siguiendo:new Set(),vivo:{},juegosHoy:[]};
 
@@ -265,7 +302,7 @@ function tarjetaSH({a,p}){
     '<div class="duelo">'+corto(vis)+'<i>@</i>'+corto(loc)+'</div>'+badge(v)+
     '<div class="pick"><div class="q">'+(nivel==='⚠️'?'Pa’ las cocas':'')+(nivel==='⚠️'&&!(p&&p.final)?' · ':'')+(p&&p.final?(nivel==='⚠️'?'':'Pick final'):'Pick tentativo · el final sale 40 min antes')+'</div><div class="s">'+esc(x.pick||'Sin pick')+'</div>'+rango+'</div>'+
     (prob!=null?'<div class="barra"><div class="t"><i style="width:'+Math.round(prob*100)+'%"></i></div><b>'+pct(prob)+'</b></div>':'')+
-    (p?'<div class="meta"><span>Stake '+p.stake+'u</span>'+(p.edge!=null?'<span>Edge '+(p.edge>0?'+':'')+(p.edge*100).toFixed(1)+'%</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span>'+(p.clv!=null?'<span>CLV '+(p.clv>0?'+':'')+p.clv+'%</span>':'')+'</div>'+acciones('sh',p.id,yoSigo,p.num_comentarios):'')+
+    (p?'<div class="meta"><span>Stake '+nU(p.stake)+(enPesos()?' ('+pesos(p.stake*VU())+')':'')+'</span>'+(p.edge!=null?'<span>Edge '+(p.edge>0?'+':'')+(p.edge*100).toFixed(1)+'%</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span>'+(p.clv!=null?'<span>CLV '+(p.clv>0?'+':'')+p.clv+'%</span>':'')+'</div>'+acciones('sh',p.id,yoSigo,p.num_comentarios):'')+
     (filas.length?'<button class="mas">Ver análisis completo</button><div class="extra"><dl>'+filas.map(([k,vv])=>'<dt>'+k+'</dt><dd>'+vv+'</dd>').join('')+'</dl></div>':'')+'</article>';
 }
 function acciones(tipo,id,sigo,ncom,esMio){
@@ -295,7 +332,7 @@ async function vistaFeed(){
   const fc=$('#fc');
   if(S.feed==='ranking'){
     const {data}=await sb.from('ranking_v').select('*').order('unidades',{ascending:false}).limit(50);
-    fc.innerHTML=(data||[]).length?data.map((r,i)=>'<button class="fila-r" data-user="'+r.id+'"><span class="n">'+(i+1)+'</span><span><span class="u">'+esc(r.nombre)+'</span><small>@'+esc(r.usuario)+' · '+r.ganados+'–'+r.perdidos+' · '+r.seguidores+' seguidores</small></span><span class="x '+(r.unidades>=0?'pos':'neg')+'">'+sU(r.unidades)+(r.roi!=null?'<small>ROI '+r.roi+'%</small>':'')+'</span></button>').join(''):'<div class="vacio">Todavía no hay nadie en el ranking.</div>';
+    fc.innerHTML=(data||[]).length?data.map((r,i)=>'<button class="fila-r" data-user="'+r.id+'"><span class="n">'+(i+1)+'</span><span style="display:flex;gap:10px;align-items:center">'+avatar(r.nombre,r.avatar_url,'width:38px;height:38px')+'<span><span class="u">'+esc(r.nombre)+'</span><small>@'+esc(r.usuario)+' · '+r.ganados+'–'+r.perdidos+' · '+r.seguidores+(r.seguidores===1?' seguidor':' seguidores')+'</small></span></span><span class="x '+(r.unidades>=0?'pos':'neg')+'">'+sU(r.unidades)+(r.roi!=null?'<small>ROI '+r.roi+'%</small>':'')+'</span></button>').join(''):'<div class="vacio">Todavía no hay nadie en el ranking.</div>';
     return enganchar(fc);
   }
   let q=sb.from('picks_usuario_v').select('*').eq('publico',true).neq('usuario_id',S.yo).order('creado',{ascending:false}).limit(60);
@@ -307,10 +344,10 @@ async function vistaFeed(){
 function tarjetaUsuario(p,mio){
   const res=p.resultado_final, sigo=S.sigoPick[p.id];
   const cls=res==='G'?' gano':res==='P'?' perdio':(sigo||(mio&&p.origen!=='propio'))?' sigo':'';
-  const est=res?'<span class="estado e-'+res+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[res]+' '+sU(p.unidades)+'</span>':(mio&&p.origen!=='propio'?'<span class="estado e-sigo">Lo sigues</span>':'<span class="estado e-pend">Pendiente</span>');
+  const est=res?'<span class="estado e-'+res+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[res]+' '+(mio?miGan(p.unidades):sU(p.unidades))+'</span>':(mio&&p.origen!=='propio'?'<span class="estado e-sigo">Lo sigues</span>':'<span class="estado e-pend">Pendiente</span>');
   const origen=p.origen==='sh'?'Siguió a SportHaus':p.origen==='usuario'?'Siguió un pick':'';
-  return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'"><span class="av">'+inicial(p.nombre)+'</span>'+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
-  '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+p.stake+'u</div></div>'+
+  return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'">'+avatar(p.nombre,p.avatar_url)+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
+  '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div></div>'+
   '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span></div>'+
   (mio&&p.pick_cambio&&!p.resultado_final?'<div class="no" style="padding:8px 14px 8px;color:var(--oro)">SportHaus cambió su pick final después de que lo seguiste. Este califícalo tú.</div><div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'</div>':'')+
   (mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
@@ -326,61 +363,145 @@ async function vistaPerfil(uid){
   const p=pf.data||{}, picks=pk.data||[];
   const cal=picks.filter(x=>x.resultado_final), g=cal.filter(x=>x.resultado_final==='G').length, pe=cal.filter(x=>x.resultado_final==='P').length;
   const un=cal.reduce((s,x)=>s+Number(x.unidades||0),0), st=cal.reduce((s,x)=>s+Number(x.stake||0),0);
-  let h='<div class="perfil"><span class="av">'+inicial(p.nombre)+'</span><div><h1>'+esc(p.nombre)+'</h1><p>@'+esc(p.usuario)+' · '+(r.data?.seguidores||0)+' seguidores</p></div>'+
+  let h='<div class="perfil">'+(mio&&FOTOS?'<button class="av-edit" id="cambiar-foto" aria-label="Cambiar foto de perfil">'+avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px')+'</button><input type="file" id="foto" accept="image/*" hidden>':avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px'))+'<div><h1>'+esc(p.nombre)+'</h1><p>@'+esc(p.usuario)+' · '+(r.data?.seguidores||0)+' seguidores</p></div>'+
     (mio?'':'<button class="btn-s'+(S.siguiendo.has(uid)?' hecho':'')+'" style="margin-left:auto" id="seguir-u"><span>'+(S.siguiendo.has(uid)?'✓ Siguiendo':'Seguir')+'</span></button>')+'</div>'+
-    '<div class="marcador"><div class="g"><span>Récord'+(mio?'':' (públicos)')+'</span><b>'+g+'–'+pe+'</b><span>'+((g+pe)?Math.round(g/(g+pe)*100)+'% de efectividad':'Sin picks calificados')+'</span></div><div><span>Unidades</span><b class="'+(un>=0?'pos':'neg')+'">'+sU(un)+'</b></div><div><span>ROI</span><b class="'+(un>=0?'pos':'neg')+'">'+(st?(un/st*100).toFixed(1)+'%':'—')+'</b></div></div>';
+    '<div class="marcador"><div class="g"><span>Récord'+(mio?'':' (públicos)')+'</span><b>'+g+'–'+pe+'</b><span>'+((g+pe)?Math.round(g/(g+pe)*100)+'% de efectividad':'Sin picks calificados')+'</span></div><div><span>'+(mio&&enPesos()?'Ganancia':'Unidades')+'</span><b class="'+(un>=0?'pos':'neg')+'">'+(mio?miGan(un):sU(un))+'</b></div><div><span>ROI</span><b class="'+(un>=0?'pos':'neg')+'">'+(st?(un/st*100).toFixed(1)+'%':'—')+'</b></div></div>';
   const seg=mio?'<div class="seg" style="margin-top:16px">'+[['seguidos','Seguidos'],['creados','Creados']].map(([k,t])=>'<button aria-pressed="'+(S.mios===k)+'" data-m="'+k+'">'+t+'</button>').join('')+'</div>':'<h2>Sus picks</h2>';
   const lista=mio?picks.filter(x=>S.mios==='creados'?x.origen==='propio':x.origen!=='propio'):picks;
   await cargarReac('pick',lista.filter(x=>x.publico).map(x=>x.id));
   h+=seg+(lista.length?lista.map(x=>tarjetaUsuario(x,mio)).join(''):'<div class="vacio">'+(mio?(S.mios==='creados'?'Aún no creas picks. Toca ＋ Pick.':'Aún no sigues picks. Ve a Hoy o al Feed.'):'Sin picks públicos todavía.')+'</div>');
-  if(mio) h+='<button class="link" onclick="salir()">Cerrar sesión</button>'; else h+='<button class="link" onclick="S.otro=null;pintar()">← Volver a mi perfil</button>';
+  if(mio) h+='<h2>Apuesto en</h2><div class="seg">'+[['u','Unidades'],['mxn','Pesos']].map(([k,t])=>'<button aria-pressed="'+((S.perfil?.moneda||'u')===k)+'" data-mon="'+k+'">'+t+'</button>').join('')+'</div>'+
+    '<label for="vu">¿Cuánto vale tu unidad?</label><div class="momio-c"><span class="signo" style="display:grid;place-items:center">$</span><input class="campo" id="vu" inputmode="decimal" value="'+VU()+'"></div>'+
+    '<div class="sub">'+(enPesos()?'Apuestas en pesos. En el ranking todos se comparan en unidades, así nadie ve cuánto dinero metes.':'Con esto la app te dice cuánto es en pesos cada stake.')+'</div>'+
+    '<h2>Cómo ver los momios</h2><div class="seg">'+[['us','Americano (−125)'],['dec','Decimal (1.80)']].map(([k,t])=>'<button aria-pressed="'+(fmt()===k)+'" data-fmt="'+k+'">'+t+'</button>').join('')+'</div>'+
+    '<button class="link" onclick="salir()">Cerrar sesión</button>'; else h+='<button class="link" onclick="S.otro=null;pintar()">← Volver a mi perfil</button>';
   $('#vista').innerHTML=h; enganchar($('#vista'));
   $('#vista').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mios=b.dataset.m;vistaPerfil(S.yo);});
+  if(mio){ const guardar=async(cambio,msg)=>{ const {error}=await sb.from('perfiles').update(cambio).eq('id',S.yo); if(error) return aviso('No se guardó: '+error.message); Object.assign(S.perfil,cambio); aviso(msg); vistaPerfil(S.yo); };
+    $('#vista').querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>guardar({moneda:b.dataset.mon},b.dataset.mon==='mxn'?'Ahora apuestas en pesos':'Ahora apuestas en unidades'));
+    $('#vu').onchange=()=>{ const v=parseFloat($('#vu').value.replace(/[$,\s]/g,'')); if(!(v>0)) return aviso('Escribe cuánto vale tu unidad, ej. 100'); guardar({valor_unidad:v},'Tu unidad vale '+pesos(v)); };
+    $('#vista').querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{ mem.set('sh_fmt',b.dataset.fmt); aviso(b.dataset.fmt==='dec'?'Momios en decimal':'Momios en americano'); vistaPerfil(S.yo); });
+    if(FOTOS){ $('#cambiar-foto').onclick=()=>$('#foto').click(); $('#foto').onchange=e=>subirFoto(e.target.files[0]); } }
   if(!mio) $('#seguir-u').onclick=async()=>{ if(S.siguiendo.has(uid)){ await sb.from('seguidores').delete().eq('seguidor',S.yo).eq('seguido',uid); S.siguiendo.delete(uid);} else { const {error}=await sb.from('seguidores').insert({seguido:uid}); if(error) return aviso('No se pudo seguir.'); S.siguiendo.add(uid); aviso('Ahora sigues a '+p.nombre);} vistaPerfil(uid); };
+}
+
+/* ================= FOTO DE PERFIL ================= */
+async function subirFoto(f){
+  if(!f) return; aviso('Subiendo foto…');
+  try{
+    const img=await new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=URL.createObjectURL(f);});
+    const L=320, c=document.createElement('canvas'); c.width=L; c.height=L; const x=c.getContext('2d');
+    const lado=Math.min(img.width,img.height); x.drawImage(img,(img.width-lado)/2,(img.height-lado)/2,lado,lado,0,0,L,L);
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.85));
+    const ruta=S.yo+'/avatar.jpg';
+    const up=await sb.storage.from('avatares').upload(ruta,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'60'});
+    if(up.error) throw up.error;
+    const url=sb.storage.from('avatares').getPublicUrl(ruta).data.publicUrl+'?v='+Date.now();
+    const {error}=await sb.from('perfiles').update({avatar_url:url}).eq('id',S.yo); if(error) throw error;
+    S.perfil.avatar_url=url; aviso('Foto actualizada 🔥'); vistaPerfil(S.yo);
+  }catch(e){ aviso('No se pudo subir la foto: '+(e.message||e)); }
 }
 
 /* ================= ACCIONES ================= */
 function hoja(html){ $('#hoja-c').innerHTML=html; $('#hoja').classList.add('ver'); }
 function cerrarHoja(){ $('#hoja').classList.remove('ver'); if(S.subCom){ sb.removeChannel(S.subCom); S.subCom=null; } }
 $('#hoja').onclick=e=>{ if(e.target.id==='hoja') cerrarHoja(); };
-function stakes(sel,vals){ return '<div class="stakes">'+vals.map(v=>'<button type="button" aria-pressed="'+(v===sel)+'" data-st="'+v+'">'+v+'u</button>').join('')+'</div>'; }
-function engancharStakes(cb){ $('#hoja-c').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ $('#hoja-c').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b)); cb(+b.dataset.st); }); }
-const leerMomio=v=>{ const m=parseInt(String(v).replace(/[^0-9+-]/g,''),10); return m&&Math.abs(m)>=100?m:null; };
+// stake: botones rápidos + cantidad libre. u = stake inicial en unidades
+function campoStake(u){
+  const mx=enPesos(), vals=mx?[50,100,200,500,1000,2000]:[0.5,1,2,3,5,10];
+  const ini=u==null?'':(mx?Math.round(u*VU()):+Number(u).toFixed(2));
+  return '<label for="stk">'+(mx?'¿Cuánto le metes? (pesos)':'Stake (unidades)')+'</label><div class="stakes">'+vals.map(v=>'<button type="button" aria-pressed="'+(String(v)===String(ini))+'" data-st="'+v+'">'+(mx?pesos(v):v+'u')+'</button>').join('')+'</div>'+
+    '<input class="campo" id="stk" inputmode="decimal" autocomplete="off" style="margin-top:6px" value="'+ini+'" placeholder="'+(mx?'Otra cantidad, ej. 750':'Otra cantidad, ej. 4')+'"><div class="sub" id="stk-eq"></div>';
+}
+function engancharStake(){
+  const eq=()=>{ const u=leerStake(); $('#stk-eq').textContent=u?(enPesos()?'= '+nU(u)+' (tu unidad vale '+pesos(VU())+')':'= '+pesos(u*VU())+' si tu unidad vale '+pesos(VU())):''; };
+  $('#hoja-c').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ $('#hoja-c').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b)); $('#stk').value=b.dataset.st; eq(); });
+  $('#stk').oninput=()=>{ $('#hoja-c').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===$('#stk').value.trim())); eq(); }; eq();
+}
+function leerStake(){ const v=parseFloat(String($('#stk')?.value||'').replace(/[$,\s]/g,'')); if(!(v>0)) return null;
+  const u=+(enPesos()?v/VU():v).toFixed(2); return u>0&&u<=1000?u:null; }
+const MSG_STAKE=()=>enPesos()?'Escribe cuánto le metes en pesos (máximo el equivalente a 1000 unidades).':'Escribe el stake en unidades, de 0.01 a 1000.';
 
 async function seguirPick(tipo,id){
   const ya=tipo==='sh'?S.sigoSh[id]:S.sigoPick[id];
   if(ya){ if(!confirm('¿Dejar de seguir este pick?')) return; await sb.from('picks_usuario').delete().eq('id',ya.id); aviso('Ya no lo sigues'); return cargar(); }
   let base; if(tipo==='sh') base=S.sh.find(p=>p.id===id); else { const {data}=await sb.from('picks_usuario_v').select('*').eq('id',id).single(); base=data; }
   if(!base) return aviso('No encontré ese pick.');
-  let st=tipo==='sh'?(base.stake>0?Math.min(base.stake,3):1):Math.min(base.stake||1,3), pub=true;
-  hoja('<h3>Seguir: '+esc(base.pick)+'</h3><div class="sub">'+esc(base.juego)+(tipo==='sh'&&base.rango?' · rango '+esc(base.rango):'')+'</div>'+
-    '<label for="sm">Momio que agarraste</label><input class="campo" id="sm" inputmode="numeric" value="'+esc(tipo==='sh'?(base.momio_ref??''):(base.momio??''))+'">'+
-    '<label>Stake</label>'+stakes(st,[0.5,1,1.5,2,2.5,3])+
+  const st0=base.stake>0?base.stake:1;
+  hoja('<h3>Seguir: '+esc(base.pick)+'</h3><div class="sub">'+esc(base.juego)+(tipo==='sh'&&base.momio_ref!=null&&base.limite!=null?' · métela de '+fm(base.momio_ref)+' a '+fm(base.limite):'')+'</div>'+
+    '<label for="sm">Momio que agarraste</label>'+campoMomio('sm',tipo==='sh'?base.momio_ref:base.momio)+
+    campoStake(st0)+
     '<label class="publico"><input type="checkbox" id="pub" checked><span><b>Público</b><small>Así la banda ve que lo seguiste y suma a tu récord en el ranking.</small></span></label>'+
     '<button class="btn" id="ok">Seguir pick</button><button class="link" onclick="cerrarHoja()">Cancelar</button><div class="error" id="er"></div>');
-  engancharStakes(v=>st=v);
-  $('#ok').onclick=async()=>{ const m=leerMomio($('#sm').value); if(!m) return $('#er').textContent='Escribe el momio americano, ej. -150 o +120.';
+  engancharStake(); engancharMomio('sm');
+  $('#ok').onclick=async()=>{ const m=leerMomio('sm'), st=leerStake(); if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const fila={deporte:base.deporte,juego:base.juego,pick:base.pick,momio:m,stake:st,publico:$('#pub').checked,origen:tipo==='sh'?'sh':'usuario'};
     if(tipo==='sh') fila.ref_sh=id; else fila.ref_pick=id;
     const {error}=await sb.from('picks_usuario').insert(fila); if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso('Listo, sigues '+base.pick); cargar(); };
 }
+/* juegos de los próximos días para el creador de picks */
+const LIGAS={NBA:['basketball/nba','🏀'],NFL:['football/nfl','🏈'],'Premier':['soccer/eng.1','⚽'],'LaLiga':['soccer/esp.1','⚽'],'Serie A':['soccer/ita.1','⚽'],'Bundesliga':['soccer/ger.1','⚽'],'Ligue 1':['soccer/fra.1','⚽'],'Champions':['soccer/uefa.champions','⚽']};
+const diaMX=(off)=>{ const d=new Date(Date.now()+off*864e5); return d.toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); };
+const numMomio=x=>{ const n=parseInt(String(x??'').replace('EVEN','100'),10); return isFinite(n)&&Math.abs(n)>=100?n:null; };
+async function juegosProximos(){
+  if(S.prox && Date.now()-S.prox.t<5*60e3) return S.prox.l;
+  const dias=[0,1,2].map(diaMX), l=[];
+  await Promise.all(Object.entries(LIGAS).flatMap(([liga,[ruta,ico]])=>dias.map(async d=>{ try{
+    const j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/scoreboard?dates='+d.replace(/-/g,'')).then(r=>r.json()),8000);
+    for(const e of j.events||[]){ const c=e.competitions[0]; if(c.status.type.state==='post') continue;
+      const h=c.competitors.find(x=>x.homeAway==='home'), a=c.competitors.find(x=>x.homeAway==='away'), o=(c.odds||[])[0]||{};
+      const cl=(z)=>z?.close||z?.open||{};
+      const futbol=ruta.startsWith('soccer');
+      l.push({id:e.id,liga,ico,futbol,dep:futbol?'Fútbol':liga,estado:c.status.type.state,inicio:e.date,
+        local:h.team.displayName,visita:a.team.displayName,
+        mlL:numMomio(cl(o.moneyline?.home).odds), mlV:numMomio(cl(o.moneyline?.away).odds), mlE:numMomio(cl(o.moneyline?.draw).odds??o.drawOdds?.moneyLine),
+        spL:cl(o.pointSpread?.home).line, spLm:numMomio(cl(o.pointSpread?.home).odds), spV:cl(o.pointSpread?.away).line, spVm:numMomio(cl(o.pointSpread?.away).odds),
+        tot:o.total?String(cl(o.total.over).line||'').replace(/^o/,''):(o.overUnder??null), ovm:numMomio(cl(o.total?.over).odds), unm:numMomio(cl(o.total?.under).odds)});
+    } }catch(_){} })));
+  const vistos=new Set(), lista=l.filter(x=>!vistos.has(x.id)&&vistos.add(x.id)).sort((x,y)=>x.inicio.localeCompare(y.inicio));
+  S.prox={t:Date.now(),l:lista}; return lista;
+}
+const etiquetaDia=t=>{ const d=new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
+  return d===diaMX(0)?'Hoy':d===diaMX(1)?'Mañana':new Date(t).toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric'}); };
+function mercadosDe(g){
+  const b=(txt,sub,m)=>'<button type="button" data-pk="'+esc(txt)+'" data-m="'+(m??'')+'"><b>'+esc(txt)+'</b><span>'+(m!=null?fm(m):'sin momio')+(sub?' · '+esc(sub):'')+'</span></button>';
+  const corto=n=>n.split(' ').slice(-1)[0];
+  let h='<h4>Ganador</h4>'+b(g.visita+' ML','',g.mlV)+(g.futbol?b('Empate','',g.mlE):'')+b(g.local+' ML','',g.mlL);
+  if(g.futbol) h=h.replace('<h4>Ganador</h4>','<h4>Resultado</h4>');
+  if(g.spV&&g.spL) h+='<h4>'+(g.futbol?'Hándicap':'Spread')+'</h4>'+b((g.futbol?g.visita:corto(g.visita))+' '+g.spV,'',g.spVm)+b((g.futbol?g.local:corto(g.local))+' '+g.spL,'',g.spLm);
+  if(g.tot) h+='<h4>Total</h4>'+b('Over '+g.tot,'',g.ovm)+b('Under '+g.tot,'',g.unm);
+  return h;
+}
 async function nuevoPick(){
-  let st=1;
-  const ops=[...S.juegosHoy.filter(j=>j.estado!=='post').map(j=>j.visita+' @ '+j.local),...S.analisis.map(a=>a.juego)];
+  let sel=null;
   hoja('<h3>Nuevo pick</h3><div class="sub">Se guarda en tu historial. Tú lo calificas cuando termine el juego.</div>'+
-    '<label for="nd">Deporte</label><select class="campo" id="nd"><option>NBA</option><option>NFL</option><option>Fútbol</option><option>MLB</option><option>Otro</option></select>'+
-    '<label for="nj">Juego</label><input class="campo" id="nj" list="lj" maxlength="80" placeholder="Ej. Lakers @ Celtics"><datalist id="lj">'+[...new Set(ops)].map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>'+
-    '<label for="np">Tu pick</label><input class="campo" id="np" maxlength="60" placeholder="Ej. Celtics -4.5">'+
-    '<label for="nm">Momio</label><input class="campo" id="nm" inputmode="numeric" placeholder="-110">'+
-    '<label>Stake</label>'+stakes(1,[0.5,1,1.5,2,2.5,3])+
+    '<label for="nj">Juego</label><select class="campo" id="nj"><option value="">Cargando juegos…</option></select>'+
+    '<div id="manual" hidden><label for="nd">Deporte</label><select class="campo" id="nd"><option>NBA</option><option>NFL</option><option>Fútbol</option><option>MLB</option><option>Otro</option></select>'+
+    '<label for="njt">Escribe el juego</label><input class="campo" id="njt" maxlength="80" placeholder="Ej. Lakers @ Celtics"></div>'+
+    '<div class="mercados" id="mk"></div>'+
+    '<label for="np">Tu pick</label><input class="campo" id="np" maxlength="60" placeholder="Toca una opción de arriba o escríbelo">'+
+    '<label for="nm">Momio</label>'+campoMomio('nm',null)+
+    campoStake(1)+
     '<label class="publico"><input type="checkbox" id="pub" checked><span><b>Publicarlo</b><small>Los picks públicos suman a tu ranking, la banda los puede seguir y te ganas seguidores. Si lo dejas privado, solo tú lo ves.</small></span></label>'+
     '<button class="btn" id="ok">Guardar pick</button><button class="link" onclick="cerrarHoja()">Cancelar</button><div class="error" id="er"></div>');
-  engancharStakes(v=>st=v);
-  $('#ok').onclick=async()=>{ const j=$('#nj').value.trim(), pk=$('#np').value.trim(), m=leerMomio($('#nm').value);
-    if(!j||!pk) return $('#er').textContent='Escribe el juego y tu pick.'; if(!m) return $('#er').textContent='Escribe el momio americano, ej. -150 o +120.';
+  engancharStake(); engancharMomio('nm');
+  const lista=await juegosProximos(); if(!$('#nj')) return;
+  let ops='<option value="">Elige el juego…</option>', dia='';
+  for(const g of lista){ const d=etiquetaDia(g.inicio); if(d!==dia){ if(dia) ops+='</optgroup>'; ops+='<optgroup label="'+esc(d.charAt(0).toUpperCase()+d.slice(1))+'">'; dia=d; }
+    ops+='<option value="'+g.id+'">'+g.ico+' '+esc(g.visita+' @ '+g.local)+' · '+(g.estado==='in'?'EN VIVO':horaMX(g.inicio))+(g.futbol?' · '+esc(g.liga):'')+'</option>'; }
+  if(dia) ops+='</optgroup>';
+  $('#nj').innerHTML=ops+'<option value="otro">✏️ Otro juego (escribirlo)</option>';
+  if(!lista.length) $('#nj').firstChild.textContent='No encontré juegos, escribe el tuyo abajo';
+  $('#nj').onchange=()=>{ const v=$('#nj').value; $('#manual').hidden=v!=='otro'; sel=lista.find(g=>g.id===v)||null;
+    $('#mk').innerHTML=sel?mercadosDe(sel):''; $('#np').value='';
+    $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{ $('#mk').querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      $('#np').value=b.dataset.pk; if(b.dataset.m) ponerMomio('nm',+b.dataset.m); }); };
+  $('#ok').onclick=async()=>{ const v=$('#nj').value;
+    const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), dep=sel?sel.dep:$('#nd').value, pk=$('#np').value.trim(), m=leerMomio('nm'), st=leerStake();
+    if(!j||!pk) return $('#er').textContent=v?'Elige o escribe tu pick.':'Elige el juego y tu pick.'; if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const pub=$('#pub').checked;
-    const {error}=await sb.from('picks_usuario').insert({deporte:$('#nd').value,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio'});
+    const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio'});
     if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso(pub?'Pick publicado 🔥':'Pick guardado (privado)'); S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); };
 }
@@ -398,8 +519,8 @@ function paleta(tipo,id){ const r=S.reac[tipo+':'+id]||{mia:null};
   $('#hoja-c').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>reaccionar(tipo,id,b.dataset.e)); }
 async function comentarios(tipo,id){
   hoja('<h3>Comentarios</h3><div id="cl"><div class="sub">Cargando…</div></div><form id="cf" style="display:flex;gap:8px;margin-top:12px"><input class="campo" id="ci" maxlength="500" placeholder="Escribe un comentario" autocomplete="off"><button class="btn-s"><span>Enviar</span></button></form>');
-  const pinta=async()=>{ const {data}=await sb.from('comentarios').select('id,texto,creado,usuario_id,perfiles(nombre,usuario)').eq('objetivo_tipo',tipo).eq('objetivo_id',id).order('creado');
-    $('#cl').innerHTML=(data||[]).length?data.map(c=>'<div class="coment"><b>'+esc(c.perfiles?.nombre)+'</b><small>'+horaMX(c.creado)+'</small><div>'+esc(c.texto)+'</div></div>').join(''):'<div class="sub">Sé el primero en comentar.</div>'; };
+  const pinta=async()=>{ const {data}=await sb.from('comentarios').select('id,texto,creado,usuario_id,perfiles(nombre,usuario,avatar_url)').eq('objetivo_tipo',tipo).eq('objetivo_id',id).order('creado');
+    $('#cl').innerHTML=(data||[]).length?data.map(c=>'<div class="coment" style="display:flex;gap:10px">'+avatar(c.perfiles?.nombre,c.perfiles?.avatar_url)+'<div style="flex:1"><b>'+esc(c.perfiles?.nombre)+'</b><small>'+horaMX(c.creado)+'</small><div>'+esc(c.texto)+'</div></div></div>').join(''):'<div class="sub">Sé el primero en comentar.</div>'; };
   await pinta();
   S.subCom=sb.channel('com-'+tipo+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'comentarios',filter:'objetivo_id=eq.'+id},pinta).subscribe();
   $('#cf').onsubmit=async ev=>{ev.preventDefault(); const t=$('#ci').value.trim(); if(!t) return; $('#ci').value='';
@@ -428,17 +549,17 @@ function vistaChat(){
 }
 async function abrirChat(sala){
   S.sala=sala; $('#chat').classList.add('ver'); $('#msgs').innerHTML='<div class="sub" style="color:var(--humo)">Cargando…</div>'; subChat();
-  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,perfiles(nombre)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
+  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,perfiles(nombre,avatar_url)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
   $('#msgs').innerHTML=''; (data||[]).reverse().forEach(ponerMsg); if(!(data||[]).length) $('#msgs').innerHTML='<div class="sub" style="color:var(--humo);text-align:center">Nadie ha escrito. Rompe el hielo.</div>';
   if(S.subChat) sb.removeChannel(S.subChat);
   S.subChat=sb.channel('sala-'+sala).on('postgres_changes',{event:'INSERT',schema:'public',table:'mensajes',filter:'sala=eq.'+sala},async ({new:m})=>{
-    if(m.usuario_id===S.yo) return; const {data:pf}=await sb.from('perfiles').select('nombre').eq('id',m.usuario_id).single(); ponerMsg({...m,perfiles:pf}); }).subscribe();
+    if(m.usuario_id===S.yo) return; const {data:pf}=await sb.from('perfiles').select('nombre,avatar_url').eq('id',m.usuario_id).single(); ponerMsg({...m,perfiles:pf}); }).subscribe();
 }
 function subChat(){ const s=S.sala; if(!s) return;
   if(s==='general'){ $('#chat-t').textContent='Chat general'; $('#chat-s').textContent='La sesión de la banda'; return; }
   const v=S.vivo[s.split(':')[1]]; if(v){ $('#chat-t').textContent=v.va+' '+v.vs+' – '+v.ls+' '+v.la; $('#chat-s').textContent=v.estado==='in'?'🔴 EN VIVO · '+v.det:v.fin?'Final':'Empieza '+horaMX(v.inicio); } }
 function ponerMsg(m){ const el=document.createElement('div'); el.className='msg'+(m.usuario_id===S.yo?' yo':'');
-  el.innerHTML=(m.usuario_id===S.yo?'':'<div class="q">'+esc(m.perfiles?.nombre||'Alguien')+'</div>')+'<div class="t">'+esc(m.texto)+'</div><div class="h">'+horaMX(m.creado)+'</div>';
+  el.innerHTML=(m.usuario_id===S.yo?'':'<div class="q" style="display:flex;gap:6px;align-items:center">'+avatar(m.perfiles?.nombre,m.perfiles?.avatar_url,'width:20px;height:20px;font-size:11px')+esc(m.perfiles?.nombre||'Alguien')+'</div>')+'<div class="t">'+esc(m.texto)+'</div><div class="h">'+horaMX(m.creado)+'</div>';
   const c=$('#msgs'); if(c.firstChild&&c.firstChild.classList&&c.firstChild.classList.contains('sub')) c.innerHTML=''; c.appendChild(el); c.scrollTop=c.scrollHeight; }
 function cerrarChat(){ $('#chat').classList.remove('ver'); if(S.subChat) sb.removeChannel(S.subChat); S.subChat=null; S.sala=null; }
 $('#chat-f').onsubmit=async ev=>{ ev.preventDefault(); const t=$('#chat-i').value.trim(); if(!t||!S.sala) return; $('#chat-i').value='';
