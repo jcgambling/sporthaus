@@ -82,7 +82,7 @@ h2::before{content:"";width:10px;height:22px;background:var(--tiza);transform:sk
 .msg{max-width:84%;background:var(--grafito);border:1px solid var(--linea);padding:7px 11px}.msg.yo{align-self:flex-end;background:#1f1d1c;border-color:#34302d}
 .msg .q{font-size:12px;color:var(--oro);font-weight:600}.msg .t{white-space:pre-wrap;word-wrap:break-word}.msg .h{font-size:11px;color:var(--humo);text-align:right}
 .escribir{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);max-width:760px;width:100%;margin:0 auto}
-.escribir input{flex:1;background:var(--grafito);border:1px solid var(--linea);padding:12px;font-size:16px;color:var(--tiza)}
+.escribir input{flex:1;min-width:0;background:var(--grafito);border:1px solid var(--linea);padding:12px;font-size:16px;color:var(--tiza)}
 .escribir button{background:var(--tiza);color:var(--asfalto);border:0;padding:0 16px;font:800 17px/1 var(--cond);cursor:pointer}
 /* hojas */
 .hoja{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}.hoja.ver{display:flex}
@@ -151,13 +151,22 @@ nav button[aria-selected=true]{color:var(--tiza)}nav button[aria-selected=true]:
 .eventos{border:1px solid var(--linea);margin-bottom:14px}.eventos div{display:grid;grid-template-columns:58px 22px 1fr;gap:6px;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:14px}
 .eventos div:last-child{border-bottom:0}.eventos b{font:700 15px/1.3 var(--cond);color:var(--humo)}
 .box-acc{display:flex;gap:8px;margin:4px 0 16px}.box-acc button{flex:1}
+.patas{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.pata{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 10px;background:var(--asfalto);border:1px solid var(--linea);font-size:14px}
+.pata b{display:block;font:700 16px/1.15 var(--cond)}.pata small{color:var(--humo)}.pata .ic{font-size:15px;text-align:center}
+.pata .der{display:flex;gap:4px;align-items:center}.pata button{background:var(--grafito2);border:1px solid var(--linea);color:var(--tiza);padding:5px 8px;font:700 13px/1 var(--cond);cursor:pointer}
+.pata.con-botones{grid-template-columns:22px 1fr}.pata.con-botones .der{grid-column:2}.pata.G{border-color:#24553a}.pata.P{border-color:#5a2226}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:10px 12px;border:1px solid var(--tiza)}
+.total b{font:800 26px/1 var(--cond)}.total span{color:var(--humo);font-size:14px}
+.msg.con-pick .t{font:700 17px/1.3 var(--cond);border-left:3px solid var(--oro);padding-left:8px}
+.escribir .mipick{background:var(--grafito2);color:var(--tiza);border:1px solid var(--linea);padding:0 12px;font-size:18px}
 @media (max-width:420px){.duelo{font-size:23px}.portada h1{font-size:31px}.marcador .g b{font-size:46px}.stakes{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.vivo::before{animation:none}}
 </style></head><body>
 <div id="raiz"></div>
 <div class="hoja" id="hoja"><div id="hoja-c"></div></div>
 <div class="chat" id="chat"><header><button class="ico" onclick="cerrarChat()" aria-label="Regresar">←</button><div><b id="chat-t"></b><small id="chat-s"></small></div><button class="ico" id="chat-box" style="margin-left:auto" hidden>📊 Box score</button></header>
-<div class="msgs" id="msgs"></div><form class="escribir" id="chat-f"><input id="chat-i" maxlength="300" placeholder="Escribe algo…" autocomplete="off"><button>Enviar</button></form></div>
+<div class="msgs" id="msgs"></div><form class="escribir" id="chat-f"><button type="button" class="mipick" id="chat-pick" hidden aria-label="Compartir mi pick">🎯</button><input id="chat-i" maxlength="300" placeholder="Escribe algo…" autocomplete="off"><button>Enviar</button></form></div>
 <div class="box" id="box"><header><button class="ico" onclick="cerrarBox()" aria-label="Regresar">←</button><div><b id="box-t">Box score</b><small id="box-s"></small></div></header><div class="box-c" id="box-c"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -391,6 +400,7 @@ function enganchar(el){
   el.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const [id,r]=b.dataset.cal.split(':');calificar(+id,r);});
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>borrar(+b.dataset.del));
   el.querySelectorAll('.duelo[data-box]').forEach(b=>b.onclick=()=>abrirBox(b.dataset.box));
+  el.querySelectorAll('[data-pata]').forEach(b=>b.onclick=()=>{ const [id,i,r]=b.dataset.pata.split(':'); calificarPata(+id,+i,r); });
   el.querySelectorAll('[data-verjuego]').forEach(b=>b.onclick=()=>{ const [id,liga]=b.dataset.verjuego.split('|'); abrirBox(id,liga||null); });
 }
 
@@ -417,10 +427,12 @@ function tarjetaUsuario(p,mio){
   const est=res?'<span class="estado e-'+res+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[res]+' '+(mio?miGan(p.unidades):sU(p.unidades))+'</span>':(mio&&p.origen!=='propio'?'<span class="estado e-sigo">Lo sigues</span>':'<span class="estado e-pend">Pendiente</span>');
   const origen=p.origen==='sh'?'Siguió a SportHaus':p.origen==='usuario'?'Siguió un pick':'';
   return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'">'+avatar(p.nombre,p.avatar_url)+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
-  '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div></div>'+
+  (p.patas?'<div class="pick"><div class="q">🎟️ Parlay'+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div>'+htmlPatas(p,mio)+'</div>':
+  '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div></div>')+
   '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span>'+(p.espn_id?'<button class="chip" style="margin-left:auto" data-verjuego="'+esc(p.espn_id)+'|'+esc(p.liga||'')+'">📊 Ver juego</button>':'')+'</div>'+
   (mio&&p.pick_cambio&&!p.resultado_final?'<div class="no" style="padding:8px 14px 8px;color:var(--oro)">SportHaus cambió su pick final después de que lo seguiste. Este califícalo tú.</div><div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'</div>':'')+
-  (mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
+  (mio&&p.origen==='propio'&&!p.resultado&&p.patas?'<div class="calif"><span style="flex:1;color:var(--humo);font-size:13px;align-self:center">Califica cada pata con G, P o E</span><button class="del" data-del="'+p.id+'">Borrar</button></div>':
+   mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
    mio?'<div class="calif">'+(p.origen==='propio'&&p.resultado?'<button data-cal="'+p.id+':">Corregir resultado</button>':'')+'<button class="del" data-del="'+p.id+'">'+(p.origen==='propio'?'Borrar':'Dejar de seguir')+'</button></div>':'')+
   (p.publico?acciones('pick',p.id,sigo,p.num_comentarios,mio||p.usuario_id===S.yo):'')+'</article>';
 }
@@ -507,10 +519,34 @@ async function seguirPick(tipo,id){
   $('#ok').onclick=async()=>{ const m=leerMomio('sm'), st=leerStake(); if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const fila={deporte:base.deporte,juego:base.juego,pick:base.pick,momio:m,stake:st,publico:$('#pub').checked,origen:tipo==='sh'?'sh':'usuario'};
     if(tipo==='sh') fila.ref_sh=id; else fila.ref_pick=id;
-    const gid=base.espn_id||(tipo==='sh'?idJuegoSH(base):null); if(gid){ fila.espn_id=String(gid); fila.liga=base.liga||S.vivo[gid]?.liga||S.juegoX[gid]?.liga||null; }
+    if(base.patas){ fila.patas=base.patas.map(({resultado,...x})=>x); fila.deporte=base.deporte||'Parlay'; }
+    const gid=base.patas?null:base.espn_id||(tipo==='sh'?idJuegoSH(base):null); if(gid){ fila.espn_id=String(gid); fila.liga=base.liga||S.vivo[gid]?.liga||S.juegoX[gid]?.liga||null; }
     const {error}=await sb.from('picks_usuario').insert(fila); if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso('Listo, sigues '+base.pick); cargar(); };
 }
+/* ---------- parlays ---------- */
+const momioParlay=ms=>{ const d=ms.reduce((x,m)=>x*aDec(m),1); return d>1?decA(d):null; };
+const ICO_RES={G:'✅',P:'❌',E:'➖'};
+function resParlay(patas){ // resultado y momio efectivo (los empates se quitan)
+  if(patas.some(x=>x.resultado==='P')) return {r:'P'};
+  if(patas.some(x=>!x.resultado)) return {r:null};
+  const vivas=patas.filter(x=>x.resultado==='G'); if(!vivas.length) return {r:'E'};
+  return {r:'G',momio:vivas.length===1?vivas[0].momio:momioParlay(vivas.map(x=>x.momio))};
+}
+function htmlPatas(p,mio){
+  return '<div class="patas">'+p.patas.map((x,i)=>'<div class="pata '+(x.resultado||'')+(mio&&p.origen==='propio'&&!p.resultado?' con-botones':'')+'"><span class="ic">'+(ICO_RES[x.resultado]||'·')+'</span><span><b>'+esc(x.pick)+'</b><small>'+esc(x.juego)+' · '+fm(x.momio)+'</small></span><span class="der">'+
+    (x.espn_id?'<button data-verjuego="'+esc(x.espn_id)+'|'+esc(x.liga||'')+'" aria-label="Ver juego">📊</button>':'')+
+    (mio&&p.origen==='propio'&&!p.resultado?['G','P','E'].map(r=>'<button data-pata="'+p.id+':'+i+':'+r+'" aria-pressed="'+(x.resultado===r)+'" style="'+(x.resultado===r?'background:var(--tiza);color:var(--asfalto)':'')+'">'+({G:'G',P:'P',E:'E'})[r]+'</button>').join(''):'')+
+    '</span></div>').join('')+'</div>';
+}
+async function calificarPata(id,i,r){
+  const {data:p}=await sb.from('picks_usuario').select('patas,momio').eq('id',id).single(); if(!p?.patas) return;
+  const patas=p.patas.map((x,k)=>k===i?{...x,resultado:x.resultado===r?null:r}:x); const t=resParlay(patas);
+  const cambio={patas,resultado:t.r}; if(t.r==='G'&&t.momio&&patas.some(x=>x.resultado==='E')) cambio.momio=t.momio;
+  const {error}=await sb.from('picks_usuario').update(cambio).eq('id',id); if(error) return aviso('No se guardó: '+error.message);
+  aviso(t.r?'Parlay calificado: '+({G:'ganó 🔥',P:'perdió',E:'empate'})[t.r]:'Pata guardada'); pintar();
+}
+
 /* juegos de los próximos días para el creador de picks */
 const diaMX=(off)=>{ const d=new Date(Date.now()+off*864e5); return d.toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}); };
 const numMomio=x=>{ const n=parseInt(String(x??'').replace('EVEN','100'),10); return isFinite(n)&&Math.abs(n)>=100?n:null; };
@@ -551,18 +587,34 @@ function mercadosDe(g){
   return h;
 }
 async function nuevoPick(pre){
-  let sel=null; if(typeof pre!=='string') pre=null;
+  let sel=null, modo='simple', patas=[]; if(typeof pre!=='string') pre=null;
   hoja('<h3>Nuevo pick</h3><div class="sub">Se guarda en tu historial. Tú lo calificas cuando termine el juego.</div>'+
+    '<div class="seg" style="margin-top:12px"><button aria-pressed="true" data-modo="simple">Pick sencillo</button><button aria-pressed="false" data-modo="parlay">Parlay</button></div>'+
+    '<div id="parlay-box" hidden><div class="sub" id="parlay-ayuda">Arma tu parlay: elige juego y jugada, y dale <b>＋ Agregar pata</b>. Repite con cada pata.</div><div class="patas" id="pl"></div><div id="pt"></div></div>'+
     '<label for="nj">Juego</label><select class="campo" id="nj"><option value="">Cargando juegos…</option></select>'+
     '<div id="manual" hidden><label for="nd">Deporte</label><select class="campo" id="nd"><option>NBA</option><option>NFL</option><option>Fútbol</option><option>MLB</option><option>Otro</option></select>'+
     '<label for="njt">Escribe el juego</label><input class="campo" id="njt" maxlength="80" placeholder="Ej. Lakers @ Celtics"></div>'+
     '<div class="mercados" id="mk"></div>'+
     '<label for="np">Tu pick</label><input class="campo" id="np" maxlength="60" placeholder="Toca una opción de arriba o escríbelo">'+
     '<label for="nm">Momio</label>'+campoMomio('nm',null)+
+    '<button type="button" class="btn-s" id="add-pata" hidden style="margin-top:10px;width:100%"><span>＋ Agregar pata</span></button>'+
+    '<div id="total-box" hidden><label for="nt">Momio total del parlay</label>'+campoMomio('nt',null)+'<div class="sub">Lo calculamos con tus patas. Si tu casa te dio otro, cámbialo.</div></div>'+
     campoStake(1)+
     '<label class="publico"><input type="checkbox" id="pub" checked><span><b>Publicarlo</b><small>Los picks públicos suman a tu ranking, la banda los puede seguir y te ganas seguidores. Si lo dejas privado, solo tú lo ves.</small></span></label>'+
     '<button class="btn" id="ok">Guardar pick</button><button class="link" onclick="cerrarHoja()">Cancelar</button><div class="error" id="er"></div>');
-  engancharStake(); engancharMomio('nm');
+  engancharStake(); engancharMomio('nm'); engancharMomio('nt');
+  const pintarPatas=()=>{ $('#pl').innerHTML=patas.map((x,i)=>'<div class="pata"><span class="ic">'+(i+1)+'</span><span><b>'+esc(x.pick)+'</b><small>'+esc(x.juego)+' · '+fm(x.momio)+'</small></span><span class="der"><button type="button" data-quitar="'+i+'" aria-label="Quitar pata">✕</button></span></div>').join('');
+    $('#pl').querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>{ patas.splice(+b.dataset.quitar,1); pintarPatas(); });
+    const mt=patas.length>=2?momioParlay(patas.map(x=>x.momio)):null; if(mt) ponerMomio('nt',mt);
+    $('#pt').innerHTML=patas.length?'<div class="total"><span>'+patas.length+(patas.length===1?' pata · agrega otra':' patas')+'</span><b>'+(mt?fm(mt):'—')+'</b></div>':'';
+    $('#ok').textContent=modo==='parlay'?'Guardar parlay'+(patas.length>=2?' de '+patas.length:''):'Guardar pick'; };
+  $('#hoja-c').querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{ modo=b.dataset.modo; $('#hoja-c').querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const par=modo==='parlay'; $('#parlay-box').hidden=!par; $('#add-pata').hidden=!par; $('#total-box').hidden=!par; $('label[for=np]').textContent=par?'Jugada de esta pata':'Tu pick'; pintarPatas(); });
+  const leerPata=()=>{ const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), pk=$('#np').value.trim(), m=leerMomio('nm');
+    if(!j||!pk||!m) return null; return {juego:j,pick:pk,momio:m,deporte:sel?sel.dep:$('#nd').value,espn_id:sel?.id||null,liga:sel?.liga||null}; };
+  $('#add-pata').onclick=()=>{ const x=leerPata(); if(!x) return $('#er').textContent='Elige el juego, la jugada y el momio de esta pata.';
+    if(patas.length>=20) return $('#er').textContent='Máximo 20 patas.'; patas.push(x); $('#er').textContent='';
+    $('#np').value=''; $('#nm').value=''; $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed','false')); pintarPatas(); aviso('Pata '+patas.length+' agregada'); };
   const lista=await juegosProximos(); if(!$('#nj')) return;
   let ops='<option value="">Elige el juego…</option>', dia='';
   for(const g of lista){ const d=etiquetaDia(g.inicio); if(d!==dia){ if(dia) ops+='</optgroup>'; ops+='<optgroup label="'+esc(d.charAt(0).toUpperCase()+d.slice(1))+'">'; dia=d; }
@@ -576,12 +628,20 @@ async function nuevoPick(pre){
     $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{ $('#mk').querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',x===b));
       $('#np').value=b.dataset.pk; if(b.dataset.m) ponerMomio('nm',+b.dataset.m); }); };
   $('#ok').onclick=async()=>{ const v=$('#nj').value;
+    if(modo==='parlay'){ const x=leerPata(); if(x&&!patas.some(y=>y.juego===x.juego&&y.pick===x.pick)) patas.push(x);
+      if(patas.length<2){ pintarPatas(); return $('#er').textContent='Un parlay necesita al menos 2 patas.'; }
+      const m=leerMomio('nt')||momioParlay(patas.map(x=>x.momio)), st=leerStake(); if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
+      const deps=[...new Set(patas.map(x=>x.deporte))], pub=$('#pub').checked;
+      let juego=patas.map(x=>x.juego.split(' @ ').map(n=>n.split(' ').slice(-1)[0]).join('-')).join(' + '); if(juego.length>80) juego=juego.slice(0,77)+'…';
+      const {error}=await sb.from('picks_usuario').insert({deporte:deps.length===1?deps[0]:'Parlay',juego,pick:'Parlay de '+patas.length,momio:m,stake:st,publico:pub,origen:'propio',patas});
+      if(error) return $('#er').textContent='No se guardó: '+error.message;
+      cerrarHoja(); aviso(pub?'Parlay publicado 🔥':'Parlay guardado (privado)'); if(!$('#chat').classList.contains('ver')){ S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); } return; }
     const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), dep=sel?sel.dep:$('#nd').value, pk=$('#np').value.trim(), m=leerMomio('nm'), st=leerStake();
     if(!j||!pk) return $('#er').textContent=v?'Elige o escribe tu pick.':'Elige el juego y tu pick.'; if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const pub=$('#pub').checked;
     const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio',espn_id:sel?.id||null,liga:sel?.liga||null});
     if(error) return $('#er').textContent='No se guardó: '+error.message;
-    cerrarHoja(); aviso(pub?'Pick publicado 🔥':'Pick guardado (privado)'); S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); };
+    cerrarHoja(); aviso(pub?'Pick publicado 🔥':'Pick guardado (privado)'); if($('#chat').classList.contains('ver')) return; S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); };
 }
 async function calificar(id,r){ const {error}=await sb.from('picks_usuario').update({resultado:r||null}).eq('id',id); if(error) return aviso('No se guardó.'); aviso(r?'Resultado guardado':'Listo, corrígelo'); pintar(); }
 async function borrar(id){ if(!confirm('¿Seguro?')) return; const {error}=await sb.from('picks_usuario').delete().eq('id',id); if(error) return aviso('No se pudo.'); aviso('Listo'); await cargar(); }
@@ -723,7 +783,7 @@ function vistaChat(){
 }
 async function abrirChat(sala){
   S.sala=sala; $('#chat').classList.add('ver'); $('#msgs').innerHTML='<div class="sub" style="color:var(--humo)">Cargando…</div>'; subChat();
-  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,perfiles(nombre,avatar_url)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
+  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,pick_id,perfiles(nombre,avatar_url)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
   $('#msgs').innerHTML=''; (data||[]).reverse().forEach(ponerMsg); if(!(data||[]).length) $('#msgs').innerHTML='<div class="sub" style="color:var(--humo);text-align:center">Nadie ha escrito. Rompe el hielo.</div>';
   if(S.subChat) sb.removeChannel(S.subChat);
   S.subChat=sb.channel('sala-'+sala).on('postgres_changes',{event:'INSERT',schema:'public',table:'mensajes',filter:'sala=eq.'+sala},async ({new:m})=>{
@@ -731,9 +791,23 @@ async function abrirChat(sala){
 }
 function subChat(){ const s=S.sala; if(!s) return;
   const bx=$('#chat-box'); bx.hidden=s==='general'; bx.onclick=()=>abrirBox(s.split(':')[1]);
+  const mp=$('#chat-pick'); mp.hidden=s==='general'; mp.onclick=()=>miPickChat(s.split(':')[1]);
   if(s==='general'){ $('#chat-t').textContent='Chat general'; $('#chat-s').textContent='La sesión de la banda'; return; }
   const v=S.vivo[s.split(':')[1]]; if(v){ $('#chat-t').textContent=v.va+' '+v.vs+' – '+v.ls+' '+v.la; $('#chat-s').textContent=v.estado==='in'?'🔴 EN VIVO · '+v.det:v.fin?'Final':'Empieza '+horaMX(v.inicio); } }
-function ponerMsg(m){ const el=document.createElement('div'); el.className='msg'+(m.usuario_id===S.yo?' yo':'');
+async function miPickChat(gid){
+  const g=S.vivo[gid]||S.juegoX[gid]; const nom=g?g.visita+' @ '+g.local:'';
+  const {data}=await sb.from('picks_usuario_v').select('*').eq('usuario_id',S.yo).order('creado',{ascending:false}).limit(80);
+  const mios=(data||[]).filter(p=>p.espn_id===gid||(nom&&p.juego===nom)||(p.patas||[]).some(x=>x.espn_id===gid||(nom&&x.juego===nom)));
+  if(!mios.length){ hoja('<h3>No traes pick en este juego</h3><div class="sub">Crea uno y luego lo presumes aquí en el chat.</div><button class="btn" id="crear-aqui">＋ Crear pick de '+esc(nom||'este juego')+'</button><button class="link" onclick="cerrarHoja()">Cancelar</button>');
+    $('#crear-aqui').onclick=()=>nuevoPick(gid); return; }
+  hoja('<h3>¿Qué pick traes?</h3><div class="sub">Se manda al chat para que la banda lo vea.</div><div class="patas" style="margin-top:12px">'+mios.map(p=>'<button class="pata" style="text-align:left;cursor:pointer;color:var(--tiza)" data-mandar="'+p.id+'"><span class="ic">🎯</span><span><b>'+esc(p.pick)+'</b><small>'+(p.patas?p.patas.map(x=>esc(x.pick)).join(' · '):esc(p.juego))+' · '+fm(p.momio)+'</small></span><span></span></button>').join('')+'</div><button class="link" onclick="cerrarHoja()">Cancelar</button>');
+  $('#hoja-c').querySelectorAll('[data-mandar]').forEach(b=>b.onclick=async()=>{ const p=mios.find(x=>x.id===+b.dataset.mandar);
+    const am=p.momio>0?'+'+p.momio:''+p.momio;
+    let t='🎯 Traigo: '+p.pick+' ('+am+')'+(p.patas?' → '+p.patas.map(x=>x.pick).join(' + '):''); if(t.length>300) t=t.slice(0,297)+'…';
+    cerrarHoja(); ponerMsg({texto:t,pick_id:p.id,creado:new Date().toISOString(),usuario_id:S.yo});
+    const {error}=await sb.from('mensajes').insert({sala:S.sala,texto:t,pick_id:p.id}); if(error) aviso('No se envió: '+error.message); });
+}
+function ponerMsg(m){ const el=document.createElement('div'); el.className='msg'+(m.usuario_id===S.yo?' yo':'')+(m.pick_id?' con-pick':'');
   el.innerHTML=(m.usuario_id===S.yo?'':'<div class="q" style="display:flex;gap:6px;align-items:center">'+avatar(m.perfiles?.nombre,m.perfiles?.avatar_url,'width:20px;height:20px;font-size:11px')+esc(m.perfiles?.nombre||'Alguien')+'</div>')+'<div class="t">'+esc(m.texto)+'</div><div class="h">'+horaMX(m.creado)+'</div>';
   const c=$('#msgs'); if(c.firstChild&&c.firstChild.classList&&c.firstChild.classList.contains('sub')) c.innerHTML=''; c.appendChild(el); c.scrollTop=c.scrollHeight; }
 function cerrarChat(){ $('#chat').classList.remove('ver'); if(S.subChat) sb.removeChannel(S.subChat); S.subChat=null; S.sala=null; }
