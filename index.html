@@ -246,7 +246,7 @@ async function vistaHoy(){
   const buenos=items.filter(i=>(i.p||i.a).nivel!=='⚠️'), malos=items.filter(i=>(i.p||i.a).nivel==='⚠️');
   h+='<h2>Picks de SportHaus</h2>'+(buenos.length?buenos.map(tarjetaSH).join(''):'<div class="vacio">Hoy ningún juego pasa el filtro. No apostar también es jugada.</div>');
   if(malos.length) h+='<h2>Métele nomás pa’ las cocas</h2>'+malos.map(tarjetaSH).join('');
-  const ayer=S.sh.filter(p=>p.fecha!==hoy&&p.resultado); if(ayer.length){ await cargarReac('sh',ayer.map(p=>p.id)); h+='<h2>Resultados de ayer</h2>'+ayer.map(p=>tarjetaSH({a:null,p})).join(''); }
+  const ayer=S.sh.filter(p=>p.fecha!==hoy&&p.resultado&&p.final); if(ayer.length){ await cargarReac('sh',ayer.map(p=>p.id)); h+='<h2>Resultados de ayer</h2>'+ayer.map(p=>tarjetaSH({a:null,p})).join(''); }
   $('#vista').innerHTML=h; enganchar($('#vista'));
 }
 function tarjetaSH({a,p}){
@@ -263,7 +263,7 @@ function tarjetaSH({a,p}){
   const filas=a?[['Línea',(d.movs||[]).length?d.movs.map(esc).join('<br>'):'Sin movimiento'],['Dinero sharp',d.sharp?'Hacia '+esc(d.sharp):'Sin movimiento fuerte'],['Lesiones',les.length?les.join('<br>'):'Sin reportes'],d.clima?['Clima',esc(d.clima)]:null,(d.h2h||[]).length?['Head to head',d.h2h.map(esc).join('<br>')]:null,['Por qué',esc(d.porque)],['Riesgo',(d.riesgos||[]).map(esc).join('<br>')]].filter(Boolean):[];
   return '<article class="card '+cls+estadoCls+'"><div class="cab"><span>'+esc(x.hora||'')+' · '+esc(x.deporte)+'</span>'+res+'</div>'+
     '<div class="duelo">'+corto(vis)+'<i>@</i>'+corto(loc)+'</div>'+badge(v)+
-    '<div class="pick"><div class="q">'+(p?(nivel==='⚠️'?'Pa’ las cocas':'Pick final'):'Pick tentativo · el final sale 40 min antes')+'</div><div class="s">'+esc(x.pick||'Sin pick')+'</div>'+rango+'</div>'+
+    '<div class="pick"><div class="q">'+(nivel==='⚠️'?'Pa’ las cocas':'')+(nivel==='⚠️'&&!(p&&p.final)?' · ':'')+(p&&p.final?(nivel==='⚠️'?'':'Pick final'):'Pick tentativo · el final sale 40 min antes')+'</div><div class="s">'+esc(x.pick||'Sin pick')+'</div>'+rango+'</div>'+
     (prob!=null?'<div class="barra"><div class="t"><i style="width:'+Math.round(prob*100)+'%"></i></div><b>'+pct(prob)+'</b></div>':'')+
     (p?'<div class="meta"><span>Stake '+p.stake+'u</span>'+(p.edge!=null?'<span>Edge '+(p.edge>0?'+':'')+(p.edge*100).toFixed(1)+'%</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span>'+(p.clv!=null?'<span>CLV '+(p.clv>0?'+':'')+p.clv+'%</span>':'')+'</div>'+acciones('sh',p.id,yoSigo,p.num_comentarios):'')+
     (filas.length?'<button class="mas">Ver análisis completo</button><div class="extra"><dl>'+filas.map(([k,vv])=>'<dt>'+k+'</dt><dd>'+vv+'</dd>').join('')+'</dl></div>':'')+'</article>';
@@ -312,6 +312,7 @@ function tarjetaUsuario(p,mio){
   return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'"><span class="av">'+inicial(p.nombre)+'</span>'+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
   '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+p.stake+'u</div></div>'+
   '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span></div>'+
+  (mio&&p.pick_cambio&&!p.resultado_final?'<div class="no" style="padding:8px 14px 8px;color:var(--oro)">SportHaus cambió su pick final después de que lo seguiste. Este califícalo tú.</div><div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'</div>':'')+
   (mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
    mio?'<div class="calif">'+(p.origen==='propio'&&p.resultado?'<button data-cal="'+p.id+':">Corregir resultado</button>':'')+'<button class="del" data-del="'+p.id+'">'+(p.origen==='propio'?'Borrar':'Dejar de seguir')+'</button></div>':'')+
   (p.publico?acciones('pick',p.id,sigo,p.num_comentarios,mio||p.usuario_id===S.yo):'')+'</article>';
