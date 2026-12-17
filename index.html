@@ -270,6 +270,67 @@ button.eqb:hover{text-decoration:underline;text-underline-offset:3px;text-decora
 @media (max-width:420px){.conteo{gap:12px}.conteo b{font-size:28px}.duelo{font-size:23px}.portada h1{font-size:31px}.marcador .g b{font-size:46px}.stakes{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.vivo::before{animation:none}}
 
+/* ===== niveles, misiones, favs ===== */
+.nv{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border-radius:99px;font:600 10.5px/1.3 var(--body);background:var(--sup2);color:var(--humo);vertical-align:middle;letter-spacing:0}
+.nv-2{color:#cfd8dc}.nv-3{color:#9be7c4;background:#14261d}.nv-4{color:#dfe6ee;background:#22262b}.nv-5{color:#f1d27a;background:#2a2312}.nv-6{color:#1a1206;background:linear-gradient(90deg,#f6d365,#fda085)}
+.av.marco-4{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #c7ced6}.av.marco-5{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #e2b94b}
+.av.marco-6{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #f6d365;animation:cabra 3s linear infinite}
+@keyframes cabra{0%{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #f6d365}50%{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #fda085,0 0 18px #fda08566}100%{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #f6d365}}
+@media (prefers-reduced-motion:reduce){.av.marco-6{animation:none}}
+.perfil-tema{margin:16px 0 0;padding:16px;border-radius:20px;border:1px solid var(--borde);background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--tema,#1b1b1e) 38%,transparent),var(--sup) 70%)}
+.perfil-tema .perfil{margin:0}
+.perfil-favs{display:flex;gap:6px;margin:12px 0 0}.perfil-favs img{width:26px;height:26px;object-fit:contain;background:var(--sup2);border-radius:50%;padding:3px}
+.nivel-b{margin-top:14px}.nb-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.nb-cab .nv{margin:0;font-size:12px;padding:4px 10px}.nb-cab b{font:700 15px/1 var(--cond)}
+.mi-barra{height:6px;border-radius:99px;background:var(--sup2);overflow:hidden}.mi-barra i{display:block;height:100%;border-radius:99px;background:var(--tiza)}
+.nivel-b small,.mision small{display:block;margin-top:6px;color:var(--humo);font-size:12px}
+.insignias{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.insignia{font:600 11.5px/1 var(--body);padding:5px 9px;border-radius:99px;background:#2a2312;color:#f1d27a}
+.mi-g{font:700 16px/1.2 var(--cond);margin:22px 0 10px}
+.misiones{display:grid;gap:8px}@media (min-width:760px){.misiones{grid-template-columns:1fr 1fr}}
+.mision{background:var(--sup);border:1px solid var(--borde);border-radius:var(--r,16px);padding:12px 14px}.mision p{margin:3px 0 10px;color:var(--humo);font-size:13px}
+.mi-cab{display:flex;justify-content:space-between;align-items:center}.mi-cab b{font:700 16px/1.2 var(--cond)}.mi-xp{font:600 12px/1 var(--body);color:var(--humo)}
+.mision.ok{border-color:#3d3418}.mision.ok .mi-xp{color:var(--oro)}.mision.ok .mi-barra i{background:var(--oro)}
+.favs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.fav-t{flex:none;width:168px;scroll-snap-align:start;text-align:left;background:var(--sup);border:1px solid var(--borde);border-radius:var(--r,16px);padding:12px;color:var(--tiza);cursor:pointer;position:relative;overflow:hidden}
+.fav-t::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c,var(--borde))}
+.fav-t img{width:34px;height:34px;object-fit:contain;display:block;margin-bottom:8px}.fav-t.fj img{object-fit:cover;border-radius:50%;background:var(--sup2)}
+.fav-t b{display:block;font:700 15px/1.15 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fav-t span{display:block;font:600 13px/1.3 var(--body);margin-top:4px}.fav-t small{display:block;color:var(--humo);font-size:12px;margin-top:2px}
+.fav-t.vivo{border-color:#4a1c1f}
+.fav-vacio{width:100%;text-align:left;background:var(--sup);border:1px dashed #333;border-radius:var(--r,16px);padding:14px;color:var(--tiza);cursor:pointer}.fav-vacio b{display:block;font:700 16px/1.2 var(--cond)}.fav-vacio span{color:var(--humo);font-size:13px}
+.fav-btn{margin-top:8px;background:var(--sup2);border:1px solid var(--borde);color:var(--tiza);border-radius:99px;padding:6px 12px;font:600 12.5px/1 var(--body);cursor:pointer}.fav-btn.si{background:#2a2312;color:#f1d27a;border-color:#3d3418}
+.favs-ed{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fav-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sup);border:1px solid var(--borde);border-radius:99px;padding:4px 4px 4px 6px;font-size:13px}
+.fav-chip img{width:20px;height:20px;object-fit:contain}.fav-chip button{background:var(--sup2);border:0;color:var(--humo);width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}
+.temas{display:flex;flex-wrap:wrap;gap:8px}.temas button{display:flex;align-items:center;gap:8px;background:var(--sup);border:1px solid var(--borde);border-radius:99px;padding:6px 12px 6px 6px;color:var(--tiza);cursor:pointer;font-size:13px}
+.temas button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c)}.temas button[aria-pressed=true]{border-color:var(--tiza)}
+.bloq{display:flex;align-items:center;gap:8px;color:var(--humo);font-size:13px;background:var(--sup);border:1px dashed #333;border-radius:var(--r2,12px);padding:10px 12px}.bloq::before{content:"🔒"}
+.marcos{display:flex;gap:16px}.marcos>div{text-align:center}.marcos .av{margin:0 auto 6px}.marcos small{color:var(--humo);font-size:11.5px}.marcos .off{opacity:.45}
+.plantel button.si{border-color:#3d3418;background:#17140b}
+.verif{color:var(--pasto)}
+/* ===== rangos dobles, clanes, récord SH, POD ===== */
+.nivel-b{display:grid;gap:12px}.nb .nb-cab{display:flex;align-items:center;gap:8px;margin-bottom:6px}.nb .nb-cab small{color:var(--humo);font-size:12px;margin:0;min-width:58px}.nb .nb-cab .nv{margin:0}.nb .nb-cab b{margin-left:auto}
+.nb>small{display:block;margin-top:5px;color:var(--humo);font-size:12px}
+.clan-mini{width:16px;height:16px;object-fit:contain;margin-left:6px;vertical-align:-3px}
+.apoya{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}.apoya>span{color:var(--humo);font-size:12.5px;margin-right:2px}
+.clan-chip,.eq-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sup2);border:1px solid var(--borde);color:var(--tiza);border-radius:99px;padding:4px 10px 4px 5px;font:600 12.5px/1 var(--body);cursor:pointer}
+.clan-chip{background:color-mix(in srgb,var(--tema,#2a2a2d) 35%,var(--sup2));border-color:color-mix(in srgb,var(--tema,#444) 60%,var(--borde))}
+.clan-chip img,.eq-chip img{width:20px;height:20px;object-fit:contain}
+.rec-per{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rec-per>span{background:color-mix(in srgb,var(--sup2) 80%,transparent);border-radius:var(--r2,12px);padding:9px 12px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.rec-per small{grid-column:1/-1;color:var(--humo);font-size:11.5px;margin-bottom:2px}.rec-per b{font:700 18px/1 var(--cond)}.rec-per em{font-style:normal;font:600 13px/1 var(--body)}
+.clan-btn{margin-left:6px}
+.clan-h{display:flex;align-items:center;gap:12px;padding:4px 0 14px;border-bottom:3px solid var(--c);margin-bottom:12px}.clan-h img{width:52px;height:52px;object-fit:contain}.clan-h h3{margin:0}.clan-h small{color:var(--humo)}
+.btn-s.gris{background:var(--sup2);color:var(--tiza);border:1px solid var(--borde)}
+.sala-clan{border-left:3px solid var(--c)!important}
+.seg-s{margin-top:10px}
+.sh-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media (min-width:760px){.sh-g{grid-template-columns:repeat(4,1fr)}}
+.sh-t{background:var(--sup);border:1px solid var(--borde);border-radius:var(--r,16px);padding:12px 14px;display:grid;gap:2px}
+.sh-t span{color:var(--humo);font-size:12.5px}.sh-t b{font:800 26px/1.05 var(--cond);letter-spacing:-.01em}.sh-t em{font-style:normal;font:700 15px/1.2 var(--body)}.sh-t small{color:var(--humo);font-size:12px}
+.sh-l{display:grid;gap:6px}.sh-f{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:var(--sup);border:1px solid var(--borde);border-radius:var(--r2,12px);padding:9px 12px}
+.sh-f>span:first-child{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--body);background:var(--sup2)}
+.sh-f .e-G{background:#14261d;color:var(--pasto)}.sh-f .e-P{background:#2a1416;color:var(--rojo)}
+.sh-f b{display:block;font:600 14px/1.25 var(--body)}.sh-f small{color:var(--humo);font-size:12px}.sh-f em{font-style:normal;font:600 13px/1 var(--body)}
+.pos{color:var(--pasto)}.neg{color:var(--rojo)}
+.pod-h{display:flex;align-items:center;gap:10px}.pod-h span{font:800 12px/1 var(--body);letter-spacing:.04em;padding:5px 9px;border-radius:99px;background:linear-gradient(90deg,#f6d365,#e2b94b);color:#1a1206}
+.pod-w .card{border-color:#5a4a1c;box-shadow:0 0 0 1px #3d3418,0 10px 40px -18px #e2b94b55}
+.msg.fallo{opacity:.45}
 /* ===== capa premium ===== */
 :root{--r:16px;--r2:12px;--r3:10px;--sup:#0f0f10;--sup2:#18181a;--borde:#202022;--humo:#8d8d93;--tiza:#f4f0ef}
 body{font-family:var(--body);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
@@ -376,14 +437,14 @@ const DIAS_SESION=14; // después de 14 días te vuelve a pedir el PIN
 const mem={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
 const EMOJIS=['💩','🍑','🍆','❤️','💸','💰','🤑','💵','✅','🍀','🖕','🔥','🤮'];
 const NIV={'🔒':['Super Lock','lock','n-lock'],'✅':['Recomendado','ok','n-ok'],'⚠️':['Pa’ las cocas','warn','n-warn'],'🎯':['Pick propio','','n-prop']};
-const LIGAS={NBA:['basketball/nba','🏀'],NFL:['football/nfl','🏈'],NHL:['hockey/nhl','🏒'],NCAAF:['football/college-football','🏈','groups=80&limit=300'],'Premier':['soccer/eng.1','⚽'],'LaLiga':['soccer/esp.1','⚽'],'Serie A':['soccer/ita.1','⚽'],'Bundesliga':['soccer/ger.1','⚽'],'Ligue 1':['soccer/fra.1','⚽'],'Champions':['soccer/uefa.champions','⚽']};
+const LIGAS={NBA:['basketball/nba','🏀'],NFL:['football/nfl','🏈'],NHL:['hockey/nhl','🏒'],NCAAF:['football/college-football','🏈','groups=80&limit=300'],'Premier':['soccer/eng.1','⚽'],'LaLiga':['soccer/esp.1','⚽'],'Serie A':['soccer/ita.1','⚽'],'Bundesliga':['soccer/ger.1','⚽'],'Ligue 1':['soccer/fra.1','⚽'],'Champions':['soccer/uefa.champions','⚽'],'Liga MX':['soccer/mex.1','⚽']};
 const normEq=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|ssc|as|rc|cd|ud|sl)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const logoDe=n=>S.logos[normEq(n)]||null;
 const imgLogo=(n,cls)=>{ const u=logoDe(n); return u?'<img class="'+(cls||'logo')+'" src="'+esc(u)+'" alt="" loading="lazy">':''; };
 function guardarLogo(t){ if(!t) return; const u=t.logo||t.logos?.[0]?.href; if(!u) return; for(const n of [t.displayName,t.shortDisplayName,t.name,t.location]) if(n) S.logos[normEq(n)]=u; }
 const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FOTOS=false; // subir foto de perfil: se activa en la fase de avatares
+const fotosOK=()=>nivelDe(S.yo)>=3; // subir tu propia foto: nivel 3 (Apostador)
 const fmt=()=>mem.get('sh_fmt')==='dec'?'dec':'us';
 const aDec=a=>(a>0?1+a/100:1+100/Math.abs(a));
 const decA=d=>d>=2?Math.round((d-1)*100):Math.round(-100/(d-1));
@@ -416,10 +477,17 @@ const pesos=x=>'$'+Number(x).toLocaleString('es-MX',{maximumFractionDigits:0});
 const nU=u=>+Number(u).toFixed(2)+'u';
 const miStake=u=>enPesos()?pesos(u*VU()):nU(u);
 const miGan=u=>enPesos()?(u>0?'+':u<0?'−':'')+pesos(Math.abs(u*VU())):sU(u);
+function periodo(k){ const f=d=>d.toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}), hoy=hoyMX(), [y,m]=hoy.split('-').map(Number);
+  const nomMes=(yy,mm)=>new Date(Date.UTC(yy,mm-1,15)).toLocaleDateString('es-MX',{month:'long',timeZone:'UTC'});
+  if(k==='semana') return {desde:f(new Date(Date.now()-6*86400000)),hasta:null,txt:'Últimos 7 días'};
+  if(k==='mes') return {desde:hoy.slice(0,8)+'01',hasta:null,txt:'Todo '+nomMes(y,m)};
+  if(k==='pasado'){ const py=m===1?y-1:y, pm=m===1?12:m-1, ult=new Date(Date.UTC(py,pm,0)).getUTCDate(); return {desde:py+'-'+String(pm).padStart(2,'0')+'-01',hasta:py+'-'+String(pm).padStart(2,'0')+'-'+ult,txt:'Todo '+nomMes(py,pm)}; }
+  return {desde:null,hasta:null,txt:'Desde siempre'}; }
+const ligaDe=r=>Object.keys(LIGAS).find(k=>LIGAS[k][0]===r)||null;
 const hoyMX=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
 const horaMX=t=>new Date(t).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'});
 const inicial=n=>esc((n||'?').trim().charAt(0).toUpperCase());
-const avatar=(n,url,st)=>'<span class="av"'+(st?' style="'+st+'"':'')+'>'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':inicial(n))+'</span>';
+const avatar=(n,url,st,uid)=>{ const nv=uid?nivelDe(uid):0; return '<span class="av'+(nv>=4?' marco-'+nv:'')+'"'+(st?' style="'+st+'"':'')+'>'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy">':inicial(n))+'</span>'; };
 function aviso(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(()=>el.style.display='none',2400);}
 const S={yo:null,perfil:null,vista:'hoy',feed:'todos',mios:'seguidos',sh:[],analisis:[],reac:{},sigoSh:{},sigoPick:{},siguiendo:new Set(),vivo:{},juegosHoy:[],logos:{},hoyTab:'picks',diaJ:0,juegoX:{}};
 
@@ -482,7 +550,7 @@ async function cargar(){
   const ult={}; for(const r of b.data||[]){ const k=r.deporte+'|'+r.juego; if(!ult[k]) ult[k]=r; } S.analisis=Object.values(ult);
   S.sigoSh={}; S.sigoPick={}; for(const p of c.data||[]){ if(p.ref_sh) S.sigoSh[p.ref_sh]=p; if(p.ref_pick) S.sigoPick[p.ref_pick]=p; }
   S.siguiendo=new Set((d.data||[]).map(x=>x.seguido));
-  await marcadores(true);
+  delete S.prog[S.yo]; await Promise.all([marcadores(true),cargarProgreso([S.yo])]);
   pintar();
 }
 async function cargarReac(tipo,ids){
@@ -535,8 +603,11 @@ async function vistaHoy(){
   const hmx=+new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City',hour:'numeric',hour12:false})%24, mmx=+new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City',minute:'numeric'});
   const antes=hmx*60+mmx<8*60+20, sinNada=!items.length&&!parlaysHoy.length;
   let h='<div class="portada"><h1>'+esc(f.charAt(0).toUpperCase()+f.slice(1))+'</h1><p>'+(items.length?items.length+' juegos analizados. El pick final sale 40 min antes de cada uno.':antes?'El Analista arranca a las 8:20 a.m.':'El Analista está trabajando en los picks de hoy…')+'</p><div class="conteo"><div class="c-oro"><b>'+locks+'</b><span>Super locks</span></div><div class="c-pasto"><b>'+recs+'</b><span>Recomendados</span></div><div><b>'+(items.length-locks-recs)+'</b><span>Cocas</span></div></div></div>';
-  const buenos=items.filter(i=>(i.p||i.a).nivel!=='⚠️'), malos=items.filter(i=>(i.p||i.a).nivel==='⚠️');
-  h+='<h2>Picks de SportHaus</h2>'+(buenos.length?buenos.map(tarjetaSH).join(''):sinNada?'<div class="vacio">'+(antes?'Los picks de hoy salen a las 8:20 a.m. Mientras, abajo tienes hacia dónde se inclina el mercado.':'Analizando los juegos de hoy… En cuanto salgan los picks aparecen aquí. Mientras, abajo tienes hacia dónde se inclina el mercado.')+'</div>':'<div class="vacio">Hoy ningún juego pasa el filtro. No apostar también es jugada.</div>');
+  const podI=items.find(i=>i.p?.pod);
+  const buenos=items.filter(i=>i!==podI&&(i.p||i.a).nivel!=='⚠️'), malos=items.filter(i=>i!==podI&&(i.p||i.a).nivel==='⚠️');
+  if(podI) h+='<h2 class="pod-h"><span>POD</span>La jugada del día</h2><div class="pod-w">'+tarjetaSH(podI)+'</div>';
+  h+='<div id="favs"></div>';
+  h+='<h2>'+(podI?'Más picks de SportHaus':'Picks de SportHaus')+'</h2>'+(buenos.length?buenos.map(tarjetaSH).join(''):sinNada?'<div class="vacio">'+(antes?'Los picks de hoy salen a las 8:20 a.m. Mientras, abajo tienes hacia dónde se inclina el mercado.':'Analizando los juegos de hoy… En cuanto salgan los picks aparecen aquí. Mientras, abajo tienes hacia dónde se inclina el mercado.')+'</div>':'<div class="vacio">Hoy ningún juego pasa el filtro. No apostar también es jugada.</div>');
   if(parlaysHoy.length) h+='<h2>Parlays del día</h2>'+parlaysHoy.map(p=>tarjetaSH({a:null,p})).join('');
   // juegos de hoy que el modelo no analizó: la inclinación del mercado
   const cubiertos=new Set(items.map(i=>(i.p||i.a).juego));
@@ -544,7 +615,7 @@ async function vistaHoy(){
   const mostrar=sinNada?extra:extra.filter(([g])=>!['NCAAF'].includes(g.liga));
   if(malos.length||mostrar.length) h+='<h2>Métele nomás pa’ las cocas</h2>'+malos.map(tarjetaSH).join('')+mostrar.map(([g,l])=>tarjetaCocas(g,l)).join('');
   const ayer=S.sh.filter(p=>p.fecha!==hoy&&p.resultado&&p.final); if(ayer.length){ await cargarReac('sh',ayer.map(p=>p.id)); h+='<h2>Resultados de ayer</h2>'+ayer.map(p=>tarjetaSH({a:null,p})).join(''); }
-  $('#vista').innerHTML=h; enganchar($('#vista'));
+  $('#vista').innerHTML=h; enganchar($('#vista')); pintarFavs();
 }
 function vistaJuegos(){
   const dias=[-2,-1,0,1,2,3,4,5,6,7].map(o=>{ const t=new Date(diaMX(o)+'T12:00:00'); const n=o===0?'Hoy':o===1?'Mañana':o===-1?'Ayer':t.toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}); return '<button aria-pressed="'+(S.diaJ===o)+'" data-dj="'+o+'">'+esc(n.charAt(0).toUpperCase()+n.slice(1))+'</button>'; }).join('');
@@ -583,7 +654,7 @@ function tarjetaParlaySH(p){
   const estadoCls=p.resultado==='G'?' gano':p.resultado==='P'?' perdio':yoSigo?' sigo':'';
   const res=p.resultado?'<span class="estado e-'+p.resultado+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[p.resultado]+' '+sU(p.unidades)+'</span>':'<span class="nivel '+chip+'"><span>'+(p.nivel==='⚠️'?'Pa’ las cocas':'Con valor')+'</span></span>';
   return '<article class="card '+cls+estadoCls+'"><div class="cab"><span>🎟️ '+esc(p.juego)+'</span>'+res+'</div>'+
-    '<div class="pick"><div class="q">'+(p.nivel==='⚠️'?'Las inclinaciones del modelo en cada juego · pega poco, paga mucho':'Los mejores picks del día juntos')+'</div><div class="s">'+esc(p.pick)+' · '+fm(p.momio_ref)+'</div>'+htmlPatas(p,false)+'</div>'+
+    '<div class="pick"><div class="q">'+(p.nivel==='⚠️'?'El Mamaley: la inclinación del modelo en cada juego · pega poco, paga mucho':'Los mejores picks del día juntos')+'</div><div class="s">'+esc(p.pick)+' · '+fm(p.momio_ref)+'</div>'+htmlPatas(p,false)+'</div>'+
     (p.prob!=null?'<div class="barra"><div class="t"><i style="width:'+Math.max(2,Math.round(p.prob*100))+'%"></i></div><b>'+pct(p.prob)+'</b></div>':'')+
     '<div class="meta"><span>Stake '+nU(p.stake)+(enPesos()?' ('+pesos(p.stake*VU())+')':'')+'</span>'+(p.edge!=null?'<span>Valor '+(p.edge>0?'+':'')+(p.edge*100).toFixed(1)+'%</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span></div>'+
     acciones('sh',p.id,yoSigo,p.num_comentarios)+'</article>';
@@ -639,59 +710,76 @@ async function vistaFeed(){
   $('#vista').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.feed=b.dataset.f;vistaFeed();});
   const fc=$('#fc');
   if(S.feed==='ranking'){
-    const {data}=await sb.from('ranking_v').select('*').order('unidades',{ascending:false}).limit(50);
-    fc.innerHTML=(data||[]).length?data.map((r,i)=>'<button class="fila-r" data-user="'+r.id+'"><span class="n">'+(i+1)+'</span><span style="display:flex;gap:10px;align-items:center">'+avatar(r.nombre,r.avatar_url,'width:38px;height:38px')+'<span><span class="u">'+esc(r.nombre)+'</span><small>@'+esc(r.usuario)+' · '+r.ganados+'–'+r.perdidos+' · '+r.seguidores+(r.seguidores===1?' seguidor':' seguidores')+'</small></span></span><span class="x '+(r.unidades>=0?'pos':'neg')+'">'+sU(r.unidades)+(r.roi!=null?'<small>ROI '+r.roi+'%</small>':'')+'</span></button>').join(''):'<div class="vacio">Todavía no hay nadie en el ranking.</div>';
-    return enganchar(fc);
+    S.rk=S.rk||'semana'; const per=periodo(S.rk);
+    fc.innerHTML='<div class="seg seg-s">'+[['semana','Semana'],['mes','Este mes'],['pasado','Mes pasado'],['siempre','Siempre']].map(([k,t])=>'<button aria-pressed="'+(S.rk===k)+'" data-rk="'+k+'">'+t+'</button>').join('')+'</div><div class="sub" style="margin:2px 0 10px">'+esc(per.txt)+' · solo picks verificados</div><div id="rk"><div class="vacio">Cargando…</div></div>';
+    fc.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{S.rk=b.dataset.rk;vistaFeed();});
+    let data;
+    if(S.rk==='siempre') data=((await sb.from('ranking_v').select('*').order('unidades',{ascending:false}).limit(100)).data||[]).filter(r=>r.ganados+r.perdidos>0);
+    else data=(await sb.rpc('ranking_periodo',{desde:per.desde,hasta:per.hasta})).data||[];
+    await cargarProgreso(data.map(r=>r.id)); if(!$('#rk')) return;
+    $('#rk').innerHTML=data.length?data.map((r,i)=>'<button class="fila-r" data-user="'+r.id+'"><span class="n">'+(i+1)+'</span><span style="display:flex;gap:10px;align-items:center">'+avatar(r.nombre,r.avatar_url,'width:38px;height:38px',r.id)+'<span><span class="u">'+esc(r.nombre)+logoClan(r.clan)+chipNivel(r.id)+'</span><small>@'+esc(r.usuario)+' · '+r.ganados+'–'+r.perdidos+(Number(r.empates)?'–'+r.empates:'')+'</small></span></span><span class="x '+(r.unidades>=0?'pos':'neg')+'">'+sU(r.unidades)+(r.roi!=null?'<small>ROI '+r.roi+'%</small>':'')+'</span></button>').join(''):'<div class="vacio">Nadie tiene picks verificados calificados en este periodo.</div>';
+    return enganchar($('#rk'));
   }
   let q=sb.from('picks_usuario_v').select('*').eq('publico',true).neq('usuario_id',S.yo).order('creado',{ascending:false}).limit(60);
   if(S.feed==='siguiendo'){ if(!S.siguiendo.size){ fc.innerHTML='<div class="vacio">Todavía no sigues a nadie. Entra a Ranking o al perfil de alguien y dale Seguir.</div>'; return; } q=q.in('usuario_id',[...S.siguiendo]); }
-  const {data}=await q; await cargarReac('pick',(data||[]).map(p=>p.id));
+  const {data}=await q; await Promise.all([cargarReac('pick',(data||[]).map(p=>p.id)),cargarProgreso((data||[]).map(p=>p.usuario_id))]);
   fc.innerHTML=(data||[]).length?data.map(p=>tarjetaUsuario(p)).join(''):'<div class="vacio">Todavía no hay picks públicos. Sé el primero: toca ＋ Pick.</div>';
   enganchar(fc);
 }
+const puedeBorrar=p=>p.inicio_juego?Date.now()<new Date(p.inicio_juego).getTime():(!p.resultado&&Date.now()-new Date(p.creado).getTime()<15*60e3);
+const btnBorrar=(p,txt)=>puedeBorrar(p)?'<button class="del" data-del="'+p.id+'">'+(txt||'Borrar')+'</button>':'';
 function tarjetaUsuario(p,mio){
   const res=p.resultado_final, sigo=S.sigoPick[p.id];
   const cls=res==='G'?' gano':res==='P'?' perdio':(sigo||(mio&&p.origen!=='propio'))?' sigo':'';
   const est=res?'<span class="estado e-'+res+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[res]+' '+(mio?miGan(p.unidades):sU(p.unidades))+'</span>':(mio&&p.origen!=='propio'?'<span class="estado e-sigo">Lo sigues</span>':'<span class="estado e-pend">Pendiente</span>');
   const origen=p.origen==='sh'?'Siguió a SportHaus':p.origen==='usuario'?'Siguió un pick':'';
-  return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'">'+avatar(p.nombre,p.avatar_url)+esc(p.nombre)+' <small style="color:var(--humo);font-weight:400">@'+esc(p.usuario)+'</small></button>'+est+'</div>'+
+  return '<article class="card'+cls+'"><div class="cab"><button class="autor" data-user="'+p.usuario_id+'">'+avatar(p.nombre,p.avatar_url,null,p.usuario_id)+esc(p.nombre)+logoClan(p.clan)+chipNivel(p.usuario_id)+'</button>'+est+'</div>'+
   (p.patas?'<div class="pick"><div class="q">🎟️ Parlay'+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div>'+htmlPatas(p,mio)+'</div>':
   '<div class="pick"><div class="q">'+esc(p.deporte)+' · '+esc(p.juego)+(origen?' · '+origen:'')+(p.publico?'':' · 🔒 privado')+'</div><div class="s">'+esc(p.pick)+'</div><div class="r">'+fm(p.momio)+' · '+(mio?miStake(p.stake):nU(p.stake))+'</div></div>')+
-  '<div class="meta"><span>'+esc(p.fecha)+'</span><span>'+p.seguidores_pick+' lo siguen</span>'+(p.espn_id?'<button class="chip" style="margin-left:auto" data-verjuego="'+esc(p.espn_id)+'|'+esc(p.liga||'')+'">📊 Ver juego</button>':'')+'</div>'+
+  '<div class="meta"><span>'+esc(p.fecha)+'</span>'+(p.cuenta?'<span class="verif">Verificado</span>':p.origen==='propio'&&!esAuto(p)?'<span title="No cuenta para el ranking">Sin verificar</span>':'')+'<span>'+p.seguidores_pick+' lo siguen</span>'+(p.espn_id?'<button class="chip" style="margin-left:auto" data-verjuego="'+esc(p.espn_id)+'|'+esc(p.liga||'')+'">📊 Ver juego</button>':'')+'</div>'+
   (mio&&p.pick_cambio&&!p.resultado_final?'<div class="no" style="padding:8px 14px 8px;color:var(--oro)">SportHaus cambió su pick final después de que lo seguiste. Este califícalo tú.</div><div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'</div>':'')+
-  (mio&&p.origen==='propio'&&!p.resultado&&p.patas?'<div class="calif"><span style="flex:1;color:var(--humo);font-size:13px;align-self:center">Califica cada pata con G, P o E</span><button class="del" data-del="'+p.id+'">Borrar</button></div>':
-   mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+'<button class="del" data-del="'+p.id+'">Borrar</button></div>':
-   mio?'<div class="calif">'+(p.origen==='propio'&&p.resultado?'<button data-cal="'+p.id+':">Corregir resultado</button>':'')+'<button class="del" data-del="'+p.id+'">'+(p.origen==='propio'?'Borrar':'Dejar de seguir')+'</button></div>':'')+
+  (mio&&p.origen==='propio'&&!p.resultado&&esAuto(p)?'<div class="calif"><span style="flex:1;color:var(--humo);font-size:13px;align-self:center">Se califica solo con el marcador final · cuenta para tu XP</span>'+btnBorrar(p)+'</div>':
+   mio&&p.origen==='propio'&&!p.resultado&&p.patas?'<div class="calif"><span style="flex:1;color:var(--humo);font-size:13px;align-self:center">Califica cada pata con G, P o E</span>'+btnBorrar(p)+'</div>':
+   mio&&p.origen==='propio'&&!p.resultado?'<div class="calif">'+['G','P','E'].map(r=>'<button data-cal="'+p.id+':'+r+'">'+({G:'Ganó',P:'Perdió',E:'Empate'})[r]+'</button>').join('')+btnBorrar(p)+'</div>':
+   mio&&(p.origen==='propio'&&p.resultado&&!p.verificado||puedeBorrar(p))?'<div class="calif">'+(p.origen==='propio'&&p.resultado&&!p.verificado?'<button data-cal="'+p.id+':">Corregir resultado</button>':'')+btnBorrar(p,p.origen==='propio'?'Borrar':'Dejar de seguir')+'</div>':'')+
   (p.publico?acciones('pick',p.id,sigo,p.num_comentarios,mio||p.usuario_id===S.yo):'')+'</article>';
 }
 
 /* ================= PERFIL ================= */
 async function vistaPerfil(uid){
-  const mio=uid===S.yo;
+  const mio=uid===S.yo; if(mio) delete S.prog[uid]; await cargarProgreso([uid]);
   const [r,pf,pk]=await Promise.all([sb.from('ranking_v').select('*').eq('id',uid).maybeSingle(), sb.from('perfiles').select('*').eq('id',uid).single(),
     sb.from('picks_usuario_v').select('*').eq('usuario_id',uid).order('creado',{ascending:false}).limit(200)]);
   const p=pf.data||{}, picks=pk.data||[];
-  const cal=picks.filter(x=>x.resultado_final), g=cal.filter(x=>x.resultado_final==='G').length, pe=cal.filter(x=>x.resultado_final==='P').length;
+  const cal=picks.filter(x=>x.resultado_final&&x.cuenta), g=cal.filter(x=>x.resultado_final==='G').length, pe=cal.filter(x=>x.resultado_final==='P').length;
   const un=cal.reduce((s,x)=>s+Number(x.unidades||0),0), st=cal.reduce((s,x)=>s+Number(x.stake||0),0);
-  let h='<div class="perfil">'+(mio&&FOTOS?'<button class="av-edit" id="cambiar-foto" aria-label="Cambiar foto de perfil">'+avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px')+'</button><input type="file" id="foto" accept="image/*" hidden>':avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px'))+'<div><h1>'+esc(p.nombre)+'</h1><p>@'+esc(p.usuario)+' · '+(r.data?.seguidores||0)+' seguidores</p></div>'+
+  const tema=p.tema||null, fv=p.favs||{equipos:[],jugadores:[]};
+  let h='<div class="perfil-tema"'+(tema?' style="--tema:'+tema+'"':'')+'><div class="perfil">'+(mio&&fotosOK()?'<button class="av-edit" id="cambiar-foto" aria-label="Cambiar foto de perfil">'+avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px',uid)+'</button><input type="file" id="foto" accept="image/*" hidden>':avatar(p.nombre,p.avatar_url,'width:58px;height:58px;font-size:28px',uid))+'<div><h1>'+esc(p.nombre)+'</h1><p>@'+esc(p.usuario)+' · '+(r.data?.seguidores||0)+((r.data?.seguidores||0)===1?' seguidor':' seguidores')+'</p></div>'+
     (mio?'':'<button class="btn-s'+(S.siguiendo.has(uid)?' hecho':'')+'" style="margin-left:auto" id="seguir-u"><span>'+(S.siguiendo.has(uid)?'✓ Siguiendo':'Seguir')+'</span></button>')+'</div>'+
-    '<div class="marcador"><div class="g"><span>Récord'+(mio?'':' (públicos)')+'</span><b>'+g+'–'+pe+'</b><span>'+((g+pe)?Math.round(g/(g+pe)*100)+'% de efectividad':'Sin picks calificados')+'</span></div><div><span>'+(mio&&enPesos()?'Ganancia':'Unidades')+'</span><b class="'+(un>=0?'pos':'neg')+'">'+(mio?miGan(un):sU(un))+'</b></div><div><span>ROI</span><b class="'+(un>=0?'pos':'neg')+'">'+(st?(un/st*100).toFixed(1)+'%':'—')+'</b></div></div>';
-  const seg=mio?'<div class="seg" style="margin-top:16px">'+[['seguidos','Seguidos'],['creados','Creados']].map(([k,t])=>'<button aria-pressed="'+(S.mios===k)+'" data-m="'+k+'">'+t+'</button>').join('')+'</div>':'<h2>Sus picks</h2>';
+    ((fv.equipos||[]).length||p.clan?'<div class="apoya"><span>Apoya a</span>'+(p.clan?'<button class="clan-chip" data-ver-clan="'+esc(claveClan(p.clan))+'"><img src="'+esc(p.clan.logo||'')+'" alt="">Clan '+esc(p.clan.nombre)+'</button>':'')+(fv.equipos||[]).filter(e=>claveClan(e)!==claveClan(p.clan)).map(e=>'<button class="eq-chip" data-eq="'+esc(e.ruta)+'|'+esc(e.id)+'"><img src="'+esc(e.logo||'')+'" alt="">'+esc(e.nombre)+'</button>').join('')+'</div>':'')+bloqueNivel(uid,mio)+'<div class="rec-per" id="rec-per"></div></div>'+
+    '<div class="marcador"><div class="g"><span>Récord verificado</span><b>'+g+'–'+pe+'</b><span>'+((g+pe)?Math.round(g/(g+pe)*100)+'% de efectividad':'Sin picks calificados')+'</span></div><div><span>'+(mio&&enPesos()?'Ganancia':'Unidades')+'</span><b class="'+(un>=0?'pos':'neg')+'">'+(mio?miGan(un):sU(un))+'</b></div><div><span>ROI</span><b class="'+(un>=0?'pos':'neg')+'">'+(st?(un/st*100).toFixed(1)+'%':'—')+'</b></div></div>';
+  const seg=mio?'<div class="seg" style="margin-top:16px">'+[['seguidos','Seguidos'],['creados','Creados'],['misiones','Misiones'],['personalizar','Personalizar']].map(([k,t])=>'<button aria-pressed="'+(S.mios===k)+'" data-m="'+k+'">'+t+'</button>').join('')+'</div>':'<h2>Sus picks</h2>';
   const lista=mio?picks.filter(x=>S.mios==='creados'?x.origen==='propio':x.origen!=='propio'):picks;
   await cargarReac('pick',lista.filter(x=>x.publico).map(x=>x.id));
-  h+=seg+(lista.length?lista.map(x=>tarjetaUsuario(x,mio)).join(''):'<div class="vacio">'+(mio?(S.mios==='creados'?'Aún no creas picks. Toca ＋ Pick.':'Aún no sigues picks. Ve a Hoy o al Feed.'):'Sin picks públicos todavía.')+'</div>');
-  if(mio) h+='<h2>Apuesto en</h2><div class="seg">'+[['u','Unidades'],['mxn','Pesos']].map(([k,t])=>'<button aria-pressed="'+((S.perfil?.moneda||'u')===k)+'" data-mon="'+k+'">'+t+'</button>').join('')+'</div>'+
+  if(mio&&S.mios==='misiones') h+=seg+htmlMisiones(S.prog[uid]);
+  else if(mio&&S.mios==='personalizar') h+=seg+htmlPersonalizar();
+  else h+=seg+(lista.length?lista.map(x=>tarjetaUsuario(x,mio)).join(''):'<div class="vacio">'+(mio?(S.mios==='creados'?'Aún no creas picks. Toca ＋ Pick.':'Aún no sigues picks. Ve a Hoy o al Feed.'):'Sin picks públicos todavía.')+'</div>');
+  if(mio&&S.mios==='personalizar') h+='<h2>Apuesto en</h2><div class="seg">'+[['u','Unidades'],['mxn','Pesos']].map(([k,t])=>'<button aria-pressed="'+((S.perfil?.moneda||'u')===k)+'" data-mon="'+k+'">'+t+'</button>').join('')+'</div>'+
     '<label for="vu">¿Cuánto vale tu unidad?</label><div class="momio-c"><span class="signo" style="display:grid;place-items:center">$</span><input class="campo" id="vu" inputmode="decimal" value="'+VU()+'"></div>'+
     '<div class="sub">'+(enPesos()?'Apuestas en pesos. En el ranking todos se comparan en unidades, así nadie ve cuánto dinero metes.':'Con esto la app te dice cuánto es en pesos cada stake.')+'</div>'+
     '<h2>Cómo ver los momios</h2><div class="seg">'+[['us','Americano (−125)'],['dec','Decimal (1.80)']].map(([k,t])=>'<button aria-pressed="'+(fmt()===k)+'" data-fmt="'+k+'">'+t+'</button>').join('')+'</div>'+
-    '<button class="link" onclick="salir()">Cerrar sesión</button>'; else h+='<button class="link" onclick="S.otro=null;pintar()">← Volver a mi perfil</button>';
-  $('#vista').innerHTML=h; enganchar($('#vista'));
+    '<button class="link" onclick="salir()">Cerrar sesión</button>'; else if(!mio) h+='<button class="link" onclick="S.otro=null;pintar()">← Volver a mi perfil</button>';
+  $('#vista').innerHTML=h; enganchar($('#vista')); enganchaClan($('#vista')); enganchaEq($('#vista'));
   $('#vista').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mios=b.dataset.m;vistaPerfil(S.yo);});
+  Promise.all(['semana','mes'].map(k=>sb.rpc('ranking_periodo',{desde:periodo(k).desde,uid}))).then(([w,m])=>{ if(!$('#rec-per')) return;
+    const t=(nom,r)=>{ r=r?.data?.[0]; return '<span><small>'+nom+'</small><b>'+(r?r.ganados+'–'+r.perdidos:'0–0')+'</b><em class="'+(Number(r?.unidades||0)>=0?'pos':'neg')+'">'+sU(r?.unidades||0)+'</em></span>'; };
+    $('#rec-per').innerHTML=t('Últimos 7 días',w)+t('Este mes',m); });
   if(mio){ const guardar=async(cambio,msg)=>{ const {error}=await sb.from('perfiles').update(cambio).eq('id',S.yo); if(error) return aviso('No se guardó: '+error.message); Object.assign(S.perfil,cambio); aviso(msg); vistaPerfil(S.yo); };
     $('#vista').querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>guardar({moneda:b.dataset.mon},b.dataset.mon==='mxn'?'Ahora apuestas en pesos':'Ahora apuestas en unidades'));
-    $('#vu').onchange=()=>{ const v=parseFloat($('#vu').value.replace(/[$,\s]/g,'')); if(!(v>0)) return aviso('Escribe cuánto vale tu unidad, ej. 100'); guardar({valor_unidad:v},'Tu unidad vale '+pesos(v)); };
+    enganchaPersonalizar();
+    if($('#vu')) $('#vu').onchange=()=>{ const v=parseFloat($('#vu').value.replace(/[$,\s]/g,'')); if(!(v>0)) return aviso('Escribe cuánto vale tu unidad, ej. 100'); guardar({valor_unidad:v},'Tu unidad vale '+pesos(v)); };
     $('#vista').querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{ mem.set('sh_fmt',b.dataset.fmt); aviso(b.dataset.fmt==='dec'?'Momios en decimal':'Momios en americano'); vistaPerfil(S.yo); });
-    if(FOTOS){ $('#cambiar-foto').onclick=()=>$('#foto').click(); $('#foto').onchange=e=>subirFoto(e.target.files[0]); } }
+    if(fotosOK()){ $('#cambiar-foto').onclick=()=>$('#foto').click(); $('#foto').onchange=e=>subirFoto(e.target.files[0]); } }
   if(!mio) $('#seguir-u').onclick=async()=>{ if(S.siguiendo.has(uid)){ await sb.from('seguidores').delete().eq('seguidor',S.yo).eq('seguido',uid); S.siguiendo.delete(uid);} else { const {error}=await sb.from('seguidores').insert({seguido:uid}); if(error) return aviso('No se pudo seguir.'); S.siguiendo.add(uid); aviso('Ahora sigues a '+p.nombre);} vistaPerfil(uid); };
 }
 
@@ -734,9 +822,10 @@ const MSG_STAKE=()=>enPesos()?'Escribe cuánto le metes en pesos (máximo el equ
 
 async function seguirPick(tipo,id){
   const ya=tipo==='sh'?S.sigoSh[id]:S.sigoPick[id];
-  if(ya){ if(!confirm('¿Dejar de seguir este pick?')) return; await sb.from('picks_usuario').delete().eq('id',ya.id); aviso('Ya no lo sigues'); return cargar(); }
+  if(ya){ if(!confirm('¿Dejar de seguir este pick?')) return; const {error}=await sb.from('picks_usuario').delete().eq('id',ya.id); if(error) return aviso(error.message); aviso('Ya no lo sigues'); return cargar(); }
   let base; if(tipo==='sh') base=S.sh.find(p=>p.id===id); else { const {data}=await sb.from('picks_usuario_v').select('*').eq('id',id).single(); base=data; }
   if(!base) return aviso('No encontré ese pick.');
+  const ini=tipo==='sh'?base.inicio:base.inicio_juego; if(ini&&Date.now()>=new Date(ini).getTime()) return aviso('Ese juego ya empezó: ya no se puede seguir.');
   const st0=base.stake>0?base.stake:1;
   hoja('<h3>Seguir: '+esc(base.pick)+'</h3><div class="sub">'+esc(base.juego)+(tipo==='sh'&&base.momio_ref!=null&&base.limite!=null?' · métela de '+fm(base.momio_ref)+' a '+fm(base.limite):'')+'</div>'+
     (base.patas?'<div class="patas">'+base.patas.map(x=>'<div class="pata"><span class="ic">·</span><span><b>'+esc(x.pick)+'</b><small>'+esc(x.juego)+' · '+fm(x.momio)+'</small></span><span></span></div>').join('')+'</div>':'')+
@@ -796,6 +885,7 @@ const IC={
   chat:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
   mas:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'};
 const esAmericano=l=>l==='NFL'||l==='NCAAF';
+const esAuto=p=>p.patas?.length?p.patas.every(x=>x.mercado&&x.espn_id):!!(p.mercado&&p.espn_id);
 const ICO_RES={G:'✅',P:'❌',E:'➖'};
 function resParlay(patas){ // resultado y momio efectivo (los empates se quitan)
   if(patas.some(x=>x.resultado==='P')) return {r:'P'};
@@ -806,7 +896,7 @@ function resParlay(patas){ // resultado y momio efectivo (los empates se quitan)
 function htmlPatas(p,mio){
   return '<div class="patas">'+p.patas.map((x,i)=>'<div class="pata '+(x.resultado||'')+(mio&&p.origen==='propio'&&!p.resultado?' con-botones':'')+'"><span class="ic">'+(ICO_RES[x.resultado]||'·')+'</span><span><b>'+esc(x.pick)+'</b><small>'+esc(x.juego)+' · '+fm(x.momio)+'</small></span><span class="der">'+
     (x.espn_id?'<button data-verjuego="'+esc(x.espn_id)+'|'+esc(x.liga||'')+'" aria-label="Ver juego">📊</button>':'')+
-    (mio&&p.origen==='propio'&&!p.resultado?['G','P','E'].map(r=>'<button data-pata="'+p.id+':'+i+':'+r+'" aria-pressed="'+(x.resultado===r)+'" style="'+(x.resultado===r?'background:var(--tiza);color:var(--asfalto)':'')+'">'+({G:'G',P:'P',E:'E'})[r]+'</button>').join(''):'')+
+    (mio&&p.origen==='propio'&&!p.resultado&&!esAuto(p)?['G','P','E'].map(r=>'<button data-pata="'+p.id+':'+i+':'+r+'" aria-pressed="'+(x.resultado===r)+'" style="'+(x.resultado===r?'background:var(--tiza);color:var(--asfalto)':'')+'">'+({G:'G',P:'P',E:'E'})[r]+'</button>').join(''):'')+
     '</span></div>').join('')+'</div>';
 }
 async function calificarPata(id,i,r){
@@ -848,16 +938,18 @@ async function juegosProximos(){
 const etiquetaDia=t=>{ const d=new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
   return d===diaMX(0)?'Hoy':d===diaMX(1)?'Mañana':new Date(t).toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric'}); };
 function mercadosDe(g){
-  const b=(txt,sub,m)=>'<button type="button" data-pk="'+esc(txt)+'" data-m="'+(m??'')+'"><b>'+esc(txt)+'</b><span>'+(m!=null?fm(m):'sin momio')+(sub?' · '+esc(sub):'')+'</span></button>';
+  const b=(txt,sub,m,mk)=>'<button type="button" data-pk="'+esc(txt)+'" data-m="'+(m??'')+'" data-mk="'+esc(JSON.stringify(mk||{}))+'"><b>'+esc(txt)+'</b><span>'+(m!=null?fm(m):'sin momio')+(sub?' · '+esc(sub):'')+'</span></button>';
+  const ML=g.futbol?'1X2':'ML', lnL=parseFloat(g.spL);
   const corto=n=>n.split(' ').slice(-1)[0];
-  let h='<h4>Ganador</h4>'+b(g.visita+' ML','',g.mlV)+(g.futbol?b('Empate','',g.mlE):'')+b(g.local+' ML','',g.mlL);
+  let h='<h4>Ganador</h4>'+b(g.visita+' ML','',g.mlV,{mercado:ML,lado:'visita'})+(g.futbol?b('Empate','',g.mlE,{mercado:'1X2',lado:'empate'}):'')+b(g.local+' ML','',g.mlL,{mercado:ML,lado:'local'});
   if(g.futbol) h=h.replace('<h4>Ganador</h4>','<h4>Resultado</h4>');
-  if(g.spV&&g.spL) h+='<h4>'+(g.futbol?'Hándicap':'Spread')+'</h4>'+b((g.futbol?g.visita:corto(g.visita))+' '+g.spV,'',g.spVm)+b((g.futbol?g.local:corto(g.local))+' '+g.spL,'',g.spLm);
-  if(g.tot) h+='<h4>Total</h4>'+b('Over '+g.tot,'',g.ovm)+b('Under '+g.tot,'',g.unm);
+  if(g.spV&&g.spL) h+='<h4>'+(g.futbol?'Hándicap':'Spread')+'</h4>'+b((g.futbol?g.visita:corto(g.visita))+' '+g.spV,'',g.spVm,isFinite(lnL)?{mercado:'Spread',lado:'visita',linea:lnL}:null)+b((g.futbol?g.local:corto(g.local))+' '+g.spL,'',g.spLm,isFinite(lnL)?{mercado:'Spread',lado:'local',linea:lnL}:null);
+  if(g.tot) h+='<h4>Total</h4>'+b('Over '+g.tot,'',g.ovm,{mercado:'Total',lado:'over',linea:parseFloat(g.tot)})+b('Under '+g.tot,'',g.unm,{mercado:'Total',lado:'under',linea:parseFloat(g.tot)});
   return h;
 }
 async function nuevoPick(pre){
-  let sel=null, modo='simple', patas=[]; if(typeof pre!=='string') pre=null;
+  let sel=null, modo='simple', patas=[], mkSel=null; if(typeof pre!=='string') pre=null;
+  const jugada=pk=>sel&&mkSel?.mercado&&mkSel.pick===pk?{mercado:mkSel.mercado,lado:mkSel.lado,linea:mkSel.linea??null,inicio:sel.inicio}:{};
   hoja('<h3>Nuevo pick</h3><div class="sub">Se guarda en tu historial. Tú lo calificas cuando termine el juego.</div>'+
     '<div class="seg" style="margin-top:12px"><button aria-pressed="true" data-modo="simple">Pick sencillo</button><button aria-pressed="false" data-modo="parlay">Parlay</button></div>'+
     '<div id="parlay-box" hidden><div class="sub" id="parlay-ayuda">Arma tu parlay: elige juego y jugada, y dale <b>＋ Agregar pata</b>. Repite con cada pata.</div><div class="patas" id="pl"></div><div id="pt"></div></div>'+
@@ -881,10 +973,10 @@ async function nuevoPick(pre){
   $('#hoja-c').querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>{ modo=b.dataset.modo; $('#hoja-c').querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const par=modo==='parlay'; $('#parlay-box').hidden=!par; $('#add-pata').hidden=!par; $('#total-box').hidden=!par; $('label[for=np]').textContent=par?'Jugada de esta pata':'Tu pick'; pintarPatas(); });
   const leerPata=()=>{ const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), pk=$('#np').value.trim(), m=leerMomio('nm');
-    if(!j||!pk||!m) return null; return {juego:j,pick:pk,momio:m,deporte:sel?sel.dep:$('#nd').value,espn_id:sel?.id||null,liga:sel?.liga||null}; };
+    if(!j||!pk||!m) return null; return {juego:j,pick:pk,momio:m,deporte:sel?sel.dep:$('#nd').value,espn_id:sel?.id||null,liga:sel?.liga||null,...jugada(pk)}; };
   $('#add-pata').onclick=()=>{ const x=leerPata(); if(!x) return $('#er').textContent='Elige el juego, la jugada y el momio de esta pata.';
     if(patas.length>=20) return $('#er').textContent='Máximo 20 patas.'; patas.push(x); $('#er').textContent='';
-    $('#np').value=''; $('#nm').value=''; $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed','false')); pintarPatas(); aviso('Pata '+patas.length+' agregada'); };
+    $('#np').value=''; $('#nm').value=''; mkSel=null; $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.setAttribute('aria-pressed','false')); pintarPatas(); aviso('Pata '+patas.length+' agregada'); };
   const lista=await juegosProximos(); if(!$('#nj')) return;
   let ops='<option value="">Elige el juego…</option>', dia='';
   for(const g of lista){ const d=etiquetaDia(g.inicio); if(d!==dia){ if(dia) ops+='</optgroup>'; ops+='<optgroup label="'+esc(d.charAt(0).toUpperCase()+d.slice(1))+'">'; dia=d; }
@@ -893,28 +985,29 @@ async function nuevoPick(pre){
   $('#nj').innerHTML=ops+'<option value="otro">✏️ Otro juego (escribirlo)</option>';
   if(!lista.length) $('#nj').firstChild.textContent='No encontré juegos, escribe el tuyo abajo';
   setTimeout(()=>{ if(pre&&lista.some(g=>g.id===pre)){ $('#nj').value=pre; $('#nj').onchange(); } },0);
-  $('#nj').onchange=()=>{ const v=$('#nj').value; $('#manual').hidden=v!=='otro'; sel=lista.find(g=>g.id===v)||null;
+  $('#nj').onchange=()=>{ const v=$('#nj').value; $('#manual').hidden=v!=='otro'; sel=lista.find(g=>g.id===v)||null; mkSel=null;
     $('#mk').innerHTML=sel?mercadosDe(sel):''; $('#np').value='';
     $('#mk').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{ $('#mk').querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      $('#np').value=b.dataset.pk; if(b.dataset.m) ponerMomio('nm',+b.dataset.m); }); };
+      $('#np').value=b.dataset.pk; if(b.dataset.m) ponerMomio('nm',+b.dataset.m); try{ mkSel={...JSON.parse(b.dataset.mk||'{}'),pick:b.dataset.pk}; }catch(_){ mkSel=null; } }); };
   $('#ok').onclick=async()=>{ const v=$('#nj').value;
     if(modo==='parlay'){ const x=leerPata(); if(x&&!patas.some(y=>y.juego===x.juego&&y.pick===x.pick)) patas.push(x);
       if(patas.length<2){ pintarPatas(); return $('#er').textContent='Un parlay necesita al menos 2 patas.'; }
       const m=leerMomio('nt')||momioParlay(patas.map(x=>x.momio)), st=leerStake(); if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
       const deps=[...new Set(patas.map(x=>x.deporte))], pub=$('#pub').checked;
       let juego=patas.map(x=>x.juego.split(' @ ').map(n=>n.split(' ').slice(-1)[0]).join('-')).join(' + '); if(juego.length>80) juego=juego.slice(0,77)+'…';
-      const {error}=await sb.from('picks_usuario').insert({deporte:deps.length===1?deps[0]:'Parlay',juego,pick:'Parlay de '+patas.length,momio:m,stake:st,publico:pub,origen:'propio',patas});
+      const ini=patas.every(x=>x.mercado&&x.inicio)?patas.map(x=>x.inicio).sort()[0]:null;
+      const {error}=await sb.from('picks_usuario').insert({deporte:deps.length===1?deps[0]:'Parlay',juego,pick:'Parlay de '+patas.length,momio:m,stake:st,publico:pub,origen:'propio',patas,inicio:ini});
       if(error) return $('#er').textContent='No se guardó: '+error.message;
       cerrarHoja(); aviso(pub?'Parlay publicado 🔥':'Parlay guardado (privado)'); if(!$('#chat').classList.contains('ver')){ S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); } return; }
     const j=sel?sel.visita+' @ '+sel.local:$('#njt').value.trim(), dep=sel?sel.dep:$('#nd').value, pk=$('#np').value.trim(), m=leerMomio('nm'), st=leerStake();
     if(!j||!pk) return $('#er').textContent=v?'Elige o escribe tu pick.':'Elige el juego y tu pick.'; if(!m) return $('#er').textContent=MSG_MOMIO(); if(!st) return $('#er').textContent=MSG_STAKE();
     const pub=$('#pub').checked;
-    const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio',espn_id:sel?.id||null,liga:sel?.liga||null});
+    const {error}=await sb.from('picks_usuario').insert({deporte:dep,juego:j,pick:pk,momio:m,stake:st,publico:pub,origen:'propio',espn_id:sel?.id||null,liga:sel?.liga||null,...jugada(pk)});
     if(error) return $('#er').textContent='No se guardó: '+error.message;
     cerrarHoja(); aviso(pub?'Pick publicado 🔥':'Pick guardado (privado)'); if($('#chat').classList.contains('ver')) return; S.vista='yo'; S.otro=null; S.mios='creados'; pintar(); };
 }
 async function calificar(id,r){ const {error}=await sb.from('picks_usuario').update({resultado:r||null}).eq('id',id); if(error) return aviso('No se guardó.'); aviso(r?'Resultado guardado':'Listo, corrígelo'); pintar(); }
-async function borrar(id){ if(!confirm('¿Seguro?')) return; const {error}=await sb.from('picks_usuario').delete().eq('id',id); if(error) return aviso('No se pudo.'); aviso('Listo'); await cargar(); }
+async function borrar(id){ if(!confirm('¿Seguro? Solo se puede antes de que empiece el juego.')) return; const {error}=await sb.from('picks_usuario').delete().eq('id',id); if(error) return aviso(error.message||'No se pudo.'); aviso('Listo'); await cargar(); }
 async function reaccionar(tipo,id,e){
   const r=S.reac[tipo+':'+id]||(S.reac[tipo+':'+id]={c:{},mia:null});
   if(r.mia===e){ await sb.from('reacciones').delete().eq('usuario_id',S.yo).eq('objetivo_tipo',tipo).eq('objetivo_id',id); r.c[e]--; r.mia=null; }
@@ -932,7 +1025,7 @@ async function comentarios(tipo,id){
   await pinta();
   S.subCom=sb.channel('com-'+tipo+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'comentarios',filter:'objetivo_id=eq.'+id},pinta).subscribe();
   $('#cf').onsubmit=async ev=>{ev.preventDefault(); const t=$('#ci').value.trim(); if(!t) return; $('#ci').value='';
-    const {error}=await sb.from('comentarios').insert({objetivo_tipo:tipo,objetivo_id:id,texto:t}); if(error) aviso('No se envió.'); else pinta(); };
+    const {error}=await sb.from('comentarios').insert({objetivo_tipo:tipo,objetivo_id:id,texto:t}); if(error) aviso(error.message||'No se envió.'); else pinta(); };
 }
 async function compartir(tipo,id){
   const url=location.origin+location.pathname+'?p='+tipo+':'+id;
@@ -946,6 +1039,190 @@ async function abrirPick(tipo,id){
   else { const {data}=await sb.from('picks_usuario_v').select('*').eq('id',id).maybeSingle(); if(!data) return aviso('Ese pick es privado o ya no existe.');
     await cargarReac('pick',[id]); hoja(tarjetaUsuario(data,data.usuario_id===S.yo)+'<button class="link" onclick="cerrarHoja()">Cerrar</button>'); }
   enganchar($('#hoja-c'));
+}
+
+/* ================= RANGOS, XP Y MISIONES ================= */
+// Dos rangos: de apostador (picks ganados) y de fan (platicar de deportes). Para desbloquear cosas vale el más alto.
+const RANGOS={ap:[[1,'Novato',0],[2,'Aficionado',50],[3,'Apostador',150],[4,'Sharp',500],[5,'Pro',1500],[6,'Cabra',3000]],
+  fan:[[1,'Villamelón',0],[2,'De la porra',40],[3,'Fan de hueso',150],[4,'Ultra',400],[5,'Barra brava',1000],[6,'Leyenda de la tribuna',2500]]};
+const rangoInfo=(xp,t)=>{ const R=RANGOS[t]; let i=R.length-1; while(i>0&&xp<R[i][2]) i--; const [n,nom,base]=R[i], sig=R[i+1]; return {n,nom,base,sig:sig?.[2]??null,sigNom:sig?.[1]??null,pct:sig?Math.min(1,(xp-base)/(sig[2]-base)):1}; };
+const tierTxt=n=>[RANGOS.ap[n-1][1],RANGOS.fan[n-1][1]].join(' o ');
+// [grupo, nombre, descripción, contador, meta, XP]  (misma lista que el SQL 08)
+const MISIONES=[
+  ['apuestas','Primera sangre','Gana tu primer pick verificado','ganados',1,10],
+  ['apuestas','En racha','Gana 10 picks verificados','ganados',10,50],
+  ['apuestas','Sharp de verdad','Gana 50 picks verificados','ganados',50,150],
+  ['apuestas','Parlay Lover','Pega 5 parlays','parlays_ganados',5,50],
+  ['apuestas','Rey del Mamaley','Pega 10 parlays de +1000 o más','mamaleys',10,300],
+  ['apuestas','Rey de las cocas','Gana 5 picks de “pa’ las cocas” de SportHaus','cocas_ganadas',5,75],
+  ['apuestas','Fiel a la POD','Gana 5 POD de SportHaus siguiéndolas','pods_ganadas',5,50],
+  ['fan','Ponte la camiseta','Elige 3 favs entre equipos y jugadores','n_favs',3,20],
+  ['fan','Únete a la banda','Entra al clan de tu equipo','en_clan',1,20],
+  ['fan','Alma del clan','Platica en el chat de tu clan 15 días distintos','dias_clan',15,60],
+  ['fan','De la banda','Sigue a 5 personas','siguiendo',5,20],
+  ['fan','Comentarista','Comenta 20 picks','comentarios',20,30],
+  ['fan','Al tiro en el chat','Platica en el chat 10 días distintos','dias_chat',10,40],
+  ['fan','Arrastra banda','Llega a 10 seguidores','seguidores',10,50]];
+S.prog=S.prog||{};
+async function cargarProgreso(ids){ ids=[...new Set((ids||[]).filter(id=>id&&!S.prog[id]))]; if(!ids.length) return;
+  try{ const {data}=await conTiempo(sb.from('progreso_v').select('*').in('usuario_id',ids),8000); for(const r of data||[]) S.prog[r.usuario_id]=r; }catch(_){} }
+const nivelDe=id=>Math.max(S.prog[id]?.nivel||1,S.prog[id]?.nivel_fan||1);
+const chipNivel=(id,t)=>{ t=t||'ap'; const n=t==='fan'?(S.prog[id]?.nivel_fan||1):(S.prog[id]?.nivel||1); return '<span class="nv nv-'+n+'">'+RANGOS[t][n-1][1]+'</span>'; };
+const claveClan=c=>c&&c.ruta&&c.id?c.ruta+'|'+c.id:null;
+const logoClan=c=>c?.logo?'<img class="clan-mini" src="'+esc(c.logo)+'" alt="" title="Clan '+esc(c.nombre||'')+'">':'';
+function htmlMisiones(pr){
+  const fila=([g,nom,desc,k,meta,xp])=>{ const v=Math.min(meta,Number(pr?.[k]||0)), ok=v>=meta;
+    return '<div class="mision'+(ok?' ok':'')+'"><div class="mi-cab"><b>'+esc(nom)+'</b><span class="mi-xp">'+(ok?'Completada':'+'+xp+' XP')+'</span></div><p>'+esc(desc)+'</p><div class="mi-barra"><i style="width:'+Math.round(v/meta*100)+'%"></i></div><small>'+v+' / '+meta+'</small></div>'; };
+  return '<h3 class="mi-g">Apostador</h3><div class="sub" style="margin:-4px 0 10px">Cada pick ganado y verificado te da <b>+10 XP</b> (un parlay, +10 por pata).</div><div class="misiones">'+MISIONES.filter(m=>m[0]==='apuestas').map(fila).join('')+'</div>'+
+    '<h3 class="mi-g">Fan</h3><div class="sub" style="margin:-4px 0 10px">Ganas XP de fan platicando en el chat de tu clan y de los juegos: <b>+2 por mensaje, máximo 20 al día</b>, y comentando picks (máximo 10 al día). Mensajes cortos, repetidos o en ráfaga no cuentan.</div><div class="misiones">'+MISIONES.filter(m=>m[0]==='fan').map(fila).join('')+'</div>'+
+    '<div class="sub" style="margin-top:14px">Para que nadie haga trampa: solo cuentan los picks que califica el sistema (los que creas eligiendo el juego de la lista, o los que sigues antes de que empiece el juego) y solo uno por juego.</div>';
+}
+function bloqueNivel(uid,mio){
+  const pr=S.prog[uid];
+  const barra=(t,xp,tit)=>{ const ri=rangoInfo(xp,t); return '<div class="nb"><div class="nb-cab"><small>'+tit+'</small><span class="nv nv-'+ri.n+'">'+esc(ri.nom)+'</span><b>'+xp+' XP</b></div><div class="mi-barra"><i style="width:'+Math.round(ri.pct*100)+'%"></i></div><small>'+(ri.sig?(ri.sig-xp)+' XP para '+ri.sigNom:'Rango máximo')+'</small></div>'; };
+  const ins=MISIONES.filter(m=>Number(pr?.[m[3]]||0)>=m[4]).map(m=>'<span class="insignia">'+esc(m[1])+'</span>').join('');
+  return '<div class="nivel-b">'+barra('ap',Number(pr?.xp||0),'Apuestas')+barra('fan',Number(pr?.xp_fan||0),'Fan')+(ins?'<div class="insignias">'+ins+'</div>':'')+'</div>';
+}
+/* ================= FAVS ================= */
+const favs=()=>{ const f=S.perfil?.favs||{}; return {equipos:f.equipos||[],jugadores:f.jugadores||[]}; };
+const esFav=(tipo,ruta,id)=>favs()[tipo].some(x=>x.ruta===ruta&&String(x.id)===String(id));
+async function toggleFav(tipo,obj){
+  const f=favs(); const ya=esFav(tipo,obj.ruta,obj.id);
+  if(ya) f[tipo]=f[tipo].filter(x=>!(x.ruta===obj.ruta&&String(x.id)===String(obj.id)));
+  else { if(f[tipo].length>=12) return aviso('Máximo 12 '+(tipo==='equipos'?'equipos':'jugadores')+' favoritos.'); f[tipo].push(obj); }
+  const {error}=await sb.from('perfiles').update({favs:f}).eq('id',S.yo); if(error) return aviso('No se guardó: '+error.message);
+  S.perfil.favs=f; delete S.prog[S.yo]; cargarProgreso([S.yo]); aviso(ya?'Quitado de tus favs':'Agregado a tus favs ★'); return !ya;
+}
+const btnFav=(tipo,obj)=>'<button class="fav-btn'+(esFav(tipo,obj.ruta,obj.id)?' si':'')+'" data-fav="'+esc(JSON.stringify({tipo,...obj}))+'">'+(esFav(tipo,obj.ruta,obj.id)?'★ En tus favs':'☆ Agregar a favs')+'</button>';
+function enganchaFav(el){ el.querySelectorAll('[data-fav]').forEach(b=>b.onclick=async()=>{ const {tipo,...o}=JSON.parse(b.dataset.fav); const si=await toggleFav(tipo,o); if(si==null) return; b.classList.toggle('si',si); b.textContent=si?'★ En tus favs':'☆ Agregar a favs'; }); }
+S.cacheSch={};
+async function schedEquipo(ruta,id){ const k=ruta+'|'+id; if(S.cacheSch[k]&&Date.now()-S.cacheSch[k].t<10*60e3) return S.cacheSch[k].j;
+  let j=null; try{ j=await conTiempo(fetch('https://site.api.espn.com/apis/site/v2/sports/'+ruta+'/teams/'+id+'/schedule').then(r=>r.ok?r.json():null),9000); }catch(_){} S.cacheSch[k]={t:Date.now(),j}; return j; }
+async function tileEquipo(e){
+  const enJuego=S.juegosHoy.find(j=>[j.local,j.visita].some(n=>normEq(n)===normEq(e.nombre)));
+  let l2='', l3='', vivo=false;
+  if(enJuego){ const casa=normEq(enJuego.local)===normEq(e.nombre), rival=casa?enJuego.va:enJuego.la;
+    if(enJuego.estado==='in'){ vivo=true; l2=(casa?enJuego.ls+'-'+enJuego.vs:enJuego.vs+'-'+enJuego.ls)+' vs '+rival; l3=enJuego.det; }
+    else if(enJuego.estado==='post'){ const a=+(casa?enJuego.ls:enJuego.vs), b=+(casa?enJuego.vs:enJuego.ls); l2=(a>b?'G ':a<b?'P ':'E ')+a+'-'+b+' vs '+rival; l3='Hoy'; }
+    else { l2='Hoy '+horaMX(enJuego.inicio); l3=(casa?'vs ':'@ ')+rival+(shDeJuego(enJuego)?' · hay pick':''); } }
+  else { const j=await schedEquipo(e.ruta,e.id); const evs=(j?.events||[]).map(ev=>{ const c=ev.competitions?.[0]; const yo=c?.competitors?.find(x=>String(x.team?.id)===String(e.id)), op=c?.competitors?.find(x=>String(x.team?.id)!==String(e.id)); return yo&&op?{f:ev.date,fin:c.status?.type?.completed,a:+(yo.score?.value??yo.score?.displayValue??yo.score),b:+(op.score?.value??op.score?.displayValue??op.score),op:op.team?.abbreviation,casa:yo.homeAway==='home'}:null; }).filter(Boolean);
+    const ult=evs.filter(x=>x.fin).sort((x,y)=>y.f.localeCompare(x.f))[0], sig=evs.filter(x=>!x.fin).sort((x,y)=>x.f.localeCompare(y.f))[0];
+    if(ult) l2=(ult.a>ult.b?'G ':ult.a<ult.b?'P ':'E ')+ult.a+'-'+ult.b+' vs '+ult.op;
+    if(sig) l3='Sig: '+new Date(sig.f).toLocaleDateString('es-MX',{timeZone:'America/Mexico_City',weekday:'short',day:'numeric'})+' '+(sig.casa?'vs ':'@ ')+sig.op; }
+  return '<button class="fav-t'+(vivo?' vivo':'')+'" data-eq="'+esc(e.ruta)+'|'+esc(e.id)+'" style="--c:'+(e.color?'#'+e.color:'var(--borde)')+'"><img src="'+esc(e.logo||'')+'" alt=""><b>'+esc(e.nombre)+'</b><span>'+(vivo?'<span class="en-vivo">EN VIVO</span> ':'')+esc(l2||'Sin juegos recientes')+'</span><small>'+esc(l3)+'</small></button>';
+}
+S.cacheGl={};
+async function tileJugador(p){
+  const k=p.ruta+'|'+p.id; let gl=S.cacheGl[k]?.j;
+  if(!gl||Date.now()-S.cacheGl[k].t>10*60e3){ try{ gl=await conTiempo(fetch(ESPN_W+p.ruta+'/athletes/'+p.id+'/gamelog').then(r=>r.ok?r.json():null),9000); }catch(_){ gl=null; } S.cacheGl[k]={t:Date.now(),j:gl}; }
+  let l2='', l3='';
+  if(gl?.labels){ const ev=[]; for(const t of gl.seasonTypes||[]) for(const c of t.categories||[]) for(const e of c.events||[]) if(gl.events?.[e.eventId]) ev.push({...gl.events[e.eventId],stats:e.stats});
+    ev.sort((a,b)=>String(b.gameDate).localeCompare(String(a.gameDate))); const u=ev[0];
+    if(u){ const clave={'basketball/nba':['PTS','REB','AST'],'hockey/nhl':['G','A','PTS'],'football/nfl':['YDS','TD','REC'],'football/college-football':['YDS','TD','REC']}[p.ruta]||gl.labels.slice(0,3);
+      l2=clave.map(l=>[l,gl.labels.indexOf(l)]).filter(([,i])=>i>=0).slice(0,3).map(([l,i])=>u.stats[i]+' '+l).join(' · ');
+      l3=(u.gameResult||'')+' '+(u.score||'')+' '+(u.atVs||'')+' '+(u.opponent?.abbreviation||''); } }
+  return '<button class="fav-t fj" data-ab="'+esc(p.ruta)+'|'+esc(p.id)+'"><img src="'+esc(p.foto||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><b>'+esc(p.nombre)+'</b><span>'+esc(l2||'Sin juegos recientes')+'</span><small>'+esc(l3.trim()?'Último: '+l3.trim():'')+'</small></button>';
+}
+async function pintarFavs(){
+  const el=$('#favs'); if(!el) return; const f=favs();
+  if(!f.equipos.length&&!f.jugadores.length){ el.innerHTML='<h2>Tus favs</h2><button class="fav-vacio" id="ir-favs"><b>Elige tus equipos y jugadores</b><span>Aquí te salen sus resultados, cuándo juegan y cómo les fue.</span></button>'; $('#ir-favs').onclick=()=>{S.vista='yo';S.otro=null;S.mios='personalizar';pintar();}; return; }
+  el.innerHTML='<h2>Tus favs</h2><div class="favs"><div class="vacio" style="margin:0">Cargando…</div></div>';
+  const tiles=await Promise.all([...f.equipos.map(tileEquipo),...f.jugadores.map(tileJugador)]);
+  if(!$('#favs')) return; el.innerHTML='<h2>Tus favs</h2><div class="favs">'+tiles.join('')+'</div>'; enganchaEq(el); enganchaJug(el);
+}
+async function hojaAgregarEquipo(modo){
+  let liga=S.ligaFav||'NBA'; const clan=modo==='clan';
+  const pinta=async()=>{ $('#hoja-c').innerHTML='<h3>'+(clan?'Elige el clan de tu equipo':'Agrega un equipo')+'</h3>'+(clan?'<div class="sub">Solo puedes estar en un clan y cambiarte una vez cada 30 días.</div>':'')+'<div class="seg" style="margin:10px 0">'+Object.keys(LIGAS).map(l=>'<button aria-pressed="'+(l===liga)+'" data-lf="'+esc(l)+'">'+esc(l==='NCAAF'?'Colegial':l)+'</button>').join('')+'</div><div id="lt" class="plantel"><div class="vacio">Cargando equipos…</div></div><button class="link" onclick="cerrarHoja()">Listo</button>';
+    $('#hoja-c').querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{ liga=S.ligaFav=b.dataset.lf; pinta(); });
+    const ruta=LIGAS[liga][0]; let j; try{ j=await conTiempo(fetch('https://site.api.espn.com/apis/v2/sports/'+ruta+'/standings').then(r=>r.json()),10000); }catch(_){}
+    const eqs=[], vistos=new Set(); const rec=g=>{ for(const e of g?.standings?.entries||[]) if(e.team?.id&&!vistos.has(e.team.id)){ vistos.add(e.team.id); eqs.push(e.team); } for(const c of g?.children||[]) rec(c); }; rec(j);
+    eqs.sort((a,b)=>a.displayName.localeCompare(b.displayName));
+    if(!$('#lt')) return; $('#lt').innerHTML=eqs.length?eqs.map(t=>'<button data-addeq="'+esc(JSON.stringify({ruta,id:String(t.id),nombre:t.displayName,logo:t.logos?.[0]?.href||'',liga}))+'" class="'+(esFav('equipos',ruta,t.id)?'si':'')+'"><img src="'+esc(t.logos?.[0]?.href||'')+'" alt="" style="object-fit:contain;border-radius:0"><span><b>'+esc(t.shortDisplayName||t.displayName)+'</b><small>'+(esFav('equipos',ruta,t.id)?'★ En tus favs':'Toca para agregar')+'</small></span></button>').join(''):'<div class="vacio">No pude cargar los equipos de esta liga.</div>';
+    $('#lt').querySelectorAll('[data-addeq]').forEach(b=>b.onclick=async()=>{ const o=JSON.parse(b.dataset.addeq);
+      if(clan){ const sc=await schedEquipo(o.ruta,o.id); if(sc?.team?.color) o.color=sc.team.color; return hojaClan(o); }
+      if(!esFav('equipos',o.ruta,o.id)){ const sc=await schedEquipo(o.ruta,o.id); if(sc?.team?.color) o.color=sc.team.color; }
+      const si=await toggleFav('equipos',o); if(si==null) return; b.classList.toggle('si',si); b.querySelector('small').textContent=si?'★ En tus favs':'Toca para agregar'; }); };
+  hoja('<div></div>'); await pinta();
+}
+function hojaAgregarJugador(){
+  hoja('<h3>Agrega un jugador</h3><div class="buscar" style="margin-top:10px"><input class="campo" id="bqf" placeholder="Busca: Tatum, Mahomes, Chucky Lozano…" autocomplete="off" autocapitalize="none"></div><div id="brf" style="margin-top:10px"></div><button class="link" onclick="cerrarHoja()">Listo</button>');
+  let t; $('#bqf').oninput=()=>{ clearTimeout(t); const q=$('#bqf').value.trim(); t=setTimeout(async()=>{ if(q.length<2) return; let j; try{ j=await conTiempo(fetch('https://site.web.api.espn.com/apis/search/v2?limit=12&query='+encodeURIComponent(q)).then(r=>r.json()),8000); }catch(_){}
+    const l=((j?.results||[]).find(r=>r.type==='player')?.contents||[]).map(c=>({id:(c.uid||'').match(/a:(\d+)/)?.[1],nombre:c.displayName,equipo:c.subtitle,foto:c.image?.default,ruta:rutaDe(c.sport,c.defaultLeagueSlug)})).filter(x=>x.id&&x.ruta);
+    if(!$('#brf')) return; $('#brf').innerHTML=l.map(x=>'<button class="res-j" data-addj="'+esc(JSON.stringify(x))+'"><img src="'+esc(x.foto||'')+'" alt=""><span><b>'+esc(x.nombre)+'</b><small>'+esc(x.equipo||'')+' · '+(esFav('jugadores',x.ruta,x.id)?'★ En tus favs':'Toca para agregar')+'</small></span></button>').join('')||'<div class="vacio">Sin resultados.</div>';
+    $('#brf').querySelectorAll('[data-addj]').forEach(b=>b.onclick=async()=>{ const o=JSON.parse(b.dataset.addj); const si=await toggleFav('jugadores',o); if(si==null) return; b.querySelector('small').textContent=(o.equipo||'')+' · '+(si?'★ En tus favs':'Toca para agregar'); }); },350); };
+}
+function htmlPersonalizar(){
+  const f=favs(), n=nivelDe(S.yo), cl=S.perfil?.clan;
+  const colores=[...new Set(f.equipos.map(e=>e.color).filter(Boolean))];
+  let h='<h3 class="mi-g">Tus favs</h3><div class="sub">Tus equipos y jugadores salen arriba en Hoy con sus resultados y próximos juegos.</div>'+
+    '<div class="favs-ed">'+f.equipos.map(e=>'<span class="fav-chip"><img src="'+esc(e.logo||'')+'" alt="">'+esc(e.nombre)+'<button data-quitar-eq="'+esc(e.ruta)+'|'+esc(e.id)+'" aria-label="Quitar">×</button></span>').join('')+
+    f.jugadores.map(j=>'<span class="fav-chip"><img src="'+esc(j.foto||'')+'" alt="" style="border-radius:50%">'+esc(j.nombre)+'<button data-quitar-j="'+esc(j.ruta)+'|'+esc(j.id)+'" aria-label="Quitar">×</button></span>').join('')+'</div>'+
+    '<div class="box-acc"><button class="btn-s" id="add-eq"><span>+ Equipo</span></button><button class="btn-s" id="add-j" style="background:var(--sup2);color:var(--tiza);border:1px solid var(--borde)"><span>+ Jugador</span></button></div>';
+  h+='<h3 class="mi-g">Tu clan</h3>'+(cl?'<button class="sala" data-ver-clan="'+esc(claveClan(cl))+'"><span class="sala-l sala-g"><img src="'+esc(cl.logo||'')+'" alt=""></span><span class="sala-t"><b>Clan '+esc(cl.nombre)+'</b><small>Ver la banda y su chat</small></span>'+IC.ir+'</button>':'<div class="sub">Únete al clan de tu equipo: chat propio con la banda y XP de fan por platicar.</div><div class="box-acc"><button class="btn-s" data-clanes><span>Buscar mi clan</span></button></div>');
+  h+='<h3 class="mi-g">Colores de tu perfil</h3>'+(n>=2?(colores.length?'<div class="temas"><button data-tema="" aria-pressed="'+(!S.perfil?.tema)+'" style="--c:#2a2a2d">Sin color</button>'+colores.map(c=>'<button data-tema="#'+c+'" aria-pressed="'+(S.perfil?.tema==='#'+c)+'" style="--c:#'+c+'">'+esc(f.equipos.find(e=>e.color===c)?.nombre||'')+'</button>').join('')+'</div>':'<div class="sub">Agrega un equipo favorito para usar sus colores.</div>'):'<div class="bloq">Se desbloquea en el 2º rango: '+tierTxt(2)+'</div>');
+  h+='<h3 class="mi-g">Foto de perfil</h3>'+(n>=3?'<div class="sub">Toca tu foto arriba para cambiarla.</div>':'<div class="bloq">Subir tu propia foto se desbloquea en el 3er rango: '+tierTxt(3)+'</div>')+'<div class="sub" style="margin-top:6px">Avatares de SportHaus: muy pronto.</div>';
+  h+='<h3 class="mi-g">Marcos</h3><div class="marcos">'+[[4,'Plata'],[5,'Oro'],[6,'Leyenda']].map(([k,nom])=>'<div class="'+(n>=k?'':'off')+'"><span class="av marco-'+k+'" style="width:44px;height:44px">'+inicial(S.perfil?.nombre)+'</span><small>'+nom+'<br>'+(n>=k?'Activo':esc(tierTxt(k)))+'</small></div>').join('')+'</div>';
+  return h;
+}
+function enganchaPersonalizar(){
+  $('#add-eq')?.addEventListener('click',()=>hojaAgregarEquipo()); enganchaClan($('#vista')); $('#add-j')?.addEventListener('click',hojaAgregarJugador);
+  const quitar=async(tipo,k)=>{ const [ruta,id]=k.split('|'); await toggleFav(tipo,{ruta,id}); vistaPerfil(S.yo); };
+  $('#vista').querySelectorAll('[data-quitar-eq]').forEach(b=>b.onclick=()=>quitar('equipos',b.dataset.quitarEq));
+  $('#vista').querySelectorAll('[data-quitar-j]').forEach(b=>b.onclick=()=>quitar('jugadores',b.dataset.quitarJ));
+  $('#vista').querySelectorAll('[data-tema]').forEach(b=>b.onclick=async()=>{ const t=b.dataset.tema||null; const {error}=await sb.from('perfiles').update({tema:t}).eq('id',S.yo); if(error) return aviso(error.message); S.perfil.tema=t; aviso('Listo'); vistaPerfil(S.yo); });
+}
+
+/* ================= CLANES ================= */
+const btnClan=o=>{ const mio=claveClan(S.perfil?.clan)===claveClan(o); return '<button class="fav-btn clan-btn'+(mio?' si':'')+'" data-clan="'+esc(JSON.stringify(o))+'">'+(mio?'Tu clan':'Clan '+esc(o.nombre))+'</button>'; };
+function enganchaClan(el){ if(!el) return;
+  el.querySelectorAll('[data-clan]').forEach(b=>b.onclick=()=>hojaClan(JSON.parse(b.dataset.clan)));
+  el.querySelectorAll('[data-ver-clan]').forEach(b=>b.onclick=()=>hojaClan(b.dataset.verClan));
+  el.querySelectorAll('[data-clanes]').forEach(b=>b.onclick=()=>hojaClanes()); }
+async function hojaClanes(){
+  hoja('<h3>Clanes</h3><div class="sub">La banda de cada equipo. Ordenados por XP de todos sus miembros.</div><div id="cl-l" style="margin-top:12px"><div class="vacio">Cargando…</div></div><div class="box-acc"><button class="btn-s" id="cl-nuevo"><span>Buscar el clan de mi equipo</span></button></div><button class="link" onclick="cerrarHoja()">Cerrar</button>');
+  $('#cl-nuevo').onclick=()=>hojaAgregarEquipo('clan');
+  const {data}=await sb.from('clanes_v').select('*').order('xp',{ascending:false}).limit(60);
+  if(!$('#cl-l')) return;
+  $('#cl-l').innerHTML=(data||[]).length?data.map((c,i)=>'<button class="fila-r" data-ver-clan="'+esc(c.clave)+'"><span class="n">'+(i+1)+'</span><span style="display:flex;gap:10px;align-items:center"><img src="'+esc(c.logo||'')+'" alt="" style="width:34px;height:34px;object-fit:contain"><span><span class="u">'+esc(c.nombre)+'</span><small>'+esc(c.liga||'')+' · '+c.miembros+(c.miembros==1?' miembro':' miembros')+'</small></span></span><span class="x">'+Number(c.xp||0).toLocaleString('es-MX')+'<small>XP</small></span></button>').join(''):'<div class="vacio">Todavía no hay clanes. Arma el primero con tu equipo.</div>';
+  enganchaClan($('#cl-l'));
+}
+async function hojaClan(c){
+  if(typeof c==='string'){ const [ruta,id]=c.split('|'); const {data}=await sb.from('clanes_v').select('*').eq('clave',c).maybeSingle(); c=data?{ruta,id,nombre:data.nombre,logo:data.logo,color:data.color,liga:data.liga}:{ruta,id,nombre:'Clan',logo:''}; }
+  const k=claveClan(c), mio=claveClan(S.perfil?.clan)===k;
+  hoja('<div class="clan-h" style="--c:'+(c.color?'#'+esc(c.color):'var(--borde)')+'"><img src="'+esc(c.logo||'')+'" alt=""><div><h3>Clan '+esc(c.nombre)+'</h3><small id="cl-n">'+esc(c.liga||'')+'</small></div></div>'+
+    '<div class="box-acc">'+(mio?'<button class="btn-s" id="cl-chat"><span>Chat del clan</span></button><button class="btn-s gris" id="cl-salir"><span>Salir</span></button>':'<button class="btn-s" id="cl-unir"><span>Unirme a este clan</span></button>')+'<button class="btn-s gris" id="cl-eq"><span>Ver equipo</span></button></div>'+
+    '<h4 class="mi-g" style="font-size:15px">La banda</h4><div id="cl-m"><div class="vacio">Cargando…</div></div><button class="link" onclick="cerrarHoja()">Cerrar</button>');
+  $('#cl-eq').onclick=()=>{ cerrarHoja(); abrirEquipo(c.ruta,c.id); };
+  if(mio){ $('#cl-chat').onclick=()=>{ cerrarHoja(); abrirChat('clan:'+k); };
+    $('#cl-salir').onclick=async()=>{ if(!confirm('¿Salirte del clan '+c.nombre+'? Para volver a unirte a uno tendrás que esperar 30 días desde que entraste.')) return;
+      const {error}=await sb.from('perfiles').update({clan:null}).eq('id',S.yo); if(error) return aviso(error.message); S.perfil.clan=null; delete S.prog[S.yo]; aviso('Saliste del clan'); cerrarHoja(); pintar(); }; }
+  else $('#cl-unir').onclick=async()=>{ const ya=S.perfil?.clan; if(!confirm((ya?'Te sales del clan '+ya.nombre+' y entras a '+c.nombre+'. ':'¿Entrar al clan '+c.nombre+'? ')+'Solo puedes cambiarte de clan una vez cada 30 días.')) return;
+      const o={ruta:c.ruta,id:String(c.id),nombre:c.nombre,logo:c.logo||'',color:c.color||null,liga:c.liga||ligaDe(c.ruta)||null};
+      const {error}=await sb.from('perfiles').update({clan:o}).eq('id',S.yo); if(error) return aviso(error.message);
+      S.perfil.clan=o; delete S.prog[S.yo]; cargarProgreso([S.yo]); aviso('Ya eres del clan '+c.nombre); hojaClan(o); };
+  const {data}=await sb.from('perfiles').select('id,nombre,usuario,avatar_url,clan').eq('clan->>ruta',c.ruta).eq('clan->>id',String(c.id)).limit(200);
+  const ms=data||[]; await cargarProgreso(ms.map(m=>m.id)); if(!$('#cl-m')) return;
+  ms.sort((a,b)=>(Number(S.prog[b.id]?.xp_fan||0)+Number(S.prog[b.id]?.xp||0))-(Number(S.prog[a.id]?.xp_fan||0)+Number(S.prog[a.id]?.xp||0)));
+  $('#cl-n').textContent=(c.liga?c.liga+' · ':'')+ms.length+(ms.length===1?' miembro':' miembros');
+  $('#cl-m').innerHTML=ms.length?ms.map(m=>'<button class="fila-r" data-user="'+m.id+'"><span style="display:flex;gap:10px;align-items:center">'+avatar(m.nombre,m.avatar_url,'width:34px;height:34px',m.id)+'<span><span class="u">'+esc(m.nombre)+chipNivel(m.id,'fan')+'</span><small>@'+esc(m.usuario)+'</small></span></span><span class="x">'+(Number(S.prog[m.id]?.xp_fan||0)+Number(S.prog[m.id]?.xp||0))+'<small>XP</small></span></button>').join(''):'<div class="vacio">Nadie todavía. Sé el primero.</div>';
+  $('#cl-m').querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>{ cerrarHoja(); S.vista='yo'; S.otro=b.dataset.user; pintar(); window.scrollTo(0,0); });
+}
+
+/* ================= RÉCORD DE SPORTHAUS ================= */
+async function vistaSH(){
+  const sc=$('#sc'); sc.innerHTML='<div class="vacio">Cargando récord…</div>';
+  const {data}=await sb.from('picks_sh_v').select('id,fecha,deporte,juego,pick,nivel,resultado,unidades,stake,momio_ref,pod,patas').eq('final',true).in('nivel',['🔒','✅']).not('resultado','is',null).order('fecha',{ascending:false}).limit(2000);
+  const ps=data||[]; if(!$('#sc')) return;
+  const hoy=hoyMX(), hace=d=>new Date(Date.now()-d*86400000).toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'}), mes=hoy.slice(0,8)+'01';
+  const res=l=>{ const g=l.filter(x=>x.resultado==='G').length, pe=l.filter(x=>x.resultado==='P').length, e=l.filter(x=>x.resultado==='E').length, u=l.reduce((s,x)=>s+Number(x.unidades||0),0), st=l.reduce((s,x)=>s+Number(x.stake||0),0);
+    return {g,pe,e,u,roi:st?u/st*100:null,n:l.length}; };
+  const tile=(t,l)=>{ const r=res(l); return '<div class="sh-t"><span>'+t+'</span><b>'+r.g+'–'+r.pe+(r.e?'–'+r.e:'')+'</b><em class="'+(r.u>=0?'pos':'neg')+'">'+sU(r.u)+'</em><small>'+(r.n?(r.roi!=null?'ROI '+r.roi.toFixed(1)+'% · ':'')+Math.round(r.g/Math.max(1,r.g+r.pe)*100)+'%':'Sin picks')+'</small></div>'; };
+  const deps=[...new Set(ps.map(x=>x.deporte))];
+  sc.innerHTML='<div class="sub" style="margin:0 0 12px">Solo cuentan los picks finales que SportHaus <b>recomienda</b> (Super Lock 🔒, Recomendado ✅ y la POD). Lo de “pa’ las cocas” y El Mamaley no entra.</div>'+
+    '<div class="sh-g">'+tile('Últimos 7 días',ps.filter(x=>x.fecha>=hace(6)))+tile('Este mes',ps.filter(x=>x.fecha>=mes))+tile('Siempre',ps)+'</div>'+
+    '<h3 class="mi-g">Por tipo</h3><div class="sh-g">'+tile('⭐ POD',ps.filter(x=>x.pod))+tile('🔒 Super Lock',ps.filter(x=>x.nivel==='🔒'))+tile('✅ Recomendado',ps.filter(x=>x.nivel==='✅'&&!x.patas))+tile('🎟️ Parlays',ps.filter(x=>x.patas))+'</div>'+
+    (deps.length?'<h3 class="mi-g">Por deporte</h3><div class="sh-g">'+deps.map(d=>tile(esc(d),ps.filter(x=>x.deporte===d))).join('')+'</div>':'')+
+    '<h3 class="mi-g">Últimos resultados</h3>'+(ps.length?'<div class="sh-l">'+ps.slice(0,25).map(x=>'<div class="sh-f"><span class="e-'+x.resultado+'">'+x.resultado+'</span><span><b>'+(x.pod?'⭐ ':'')+esc(x.pick)+'</b><small>'+esc(x.fecha)+' · '+esc(x.juego)+' · '+fm(x.momio_ref)+'</small></span><em class="'+(Number(x.unidades)>=0?'pos':'neg')+'">'+sU(x.unidades)+'</em></div>').join('')+'</div>':'<div class="vacio">Todavía no hay picks recomendados calificados.</div>');
 }
 
 /* ================= TOP PERFORMERS ================= */
@@ -1013,7 +1290,7 @@ async function abrirEquipo(ruta,id){
   const rec=e.record?.items?.[0]?.summary||'';
   const recs=(e.record?.items||[]).filter(r=>r.type==='home'||r.type==='road').map(r=>(r.type==='home'?'Casa ':'Visita ')+r.summary);
   if(e.color) $('#equipo').style.setProperty('--eqc','#'+e.color);
-  let h='<div class="equipo-h" style="border-bottom:3px solid var(--eqc,var(--tiza));padding-bottom:16px">'+(e.logos?.[0]?.href?'<img src="'+esc(e.logos[0].href)+'" alt="">':'')+'<div><h1>'+esc(e.displayName)+'</h1><p>'+esc([rec,String(e.standingSummary||'').replace(/^(\d+)(st|nd|rd|th) in (.+)$/,'$1.º en $3').replace(/Division$/,'(división)').replace(/Conference$/,'(conferencia)')].filter(Boolean).join(' · '))+'</p>'+(recs.length?'<p>'+esc(recs.join(' · '))+'</p>':'')+'</div></div>';
+  let h='<div class="equipo-h" style="border-bottom:3px solid var(--eqc,var(--tiza));padding-bottom:16px">'+(e.logos?.[0]?.href?'<img src="'+esc(e.logos[0].href)+'" alt="">':'')+'<div><h1>'+esc(e.displayName)+'</h1><p>'+esc([rec,String(e.standingSummary||'').replace(/^(\d+)(st|nd|rd|th) in (.+)$/,'$1.º en $3').replace(/Division$/,'(división)').replace(/Conference$/,'(conferencia)')].filter(Boolean).join(' · '))+'</p>'+(recs.length?'<p>'+esc(recs.join(' · '))+'</p>':'')+btnFav('equipos',{ruta,id:String(id),nombre:e.displayName,logo:e.logo||e.logos?.[0]?.href||'',color:e.color||null,liga:ligaDe(ruta)})+btnClan({ruta,id:String(id),nombre:e.displayName,logo:e.logo||e.logos?.[0]?.href||'',color:e.color||null,liga:ligaDe(ruta)})+'</div></div>';
   // resultados y próximos
   const val=sc=>sc==null?'':typeof sc==='object'?(sc.displayValue??sc.value):sc;
   const evs=(sch?.events||[]).map(ev=>{ const c=ev.competitions?.[0]; if(!c) return null; const yo=c.competitors.find(x=>String(x.team?.id)===String(id)), op=c.competitors.find(x=>String(x.team?.id)!==String(id)); if(!yo||!op) return null;
@@ -1030,7 +1307,7 @@ async function abrirEquipo(ruta,id){
   const atl=(ros?.athletes||[]).flatMap(x=>x.items?x.items:[x]);
   if(atl.length) h+='<h2>Plantel <small style="font:500 14px var(--body);color:var(--humo)">'+atl.length+' jugadores</small></h2><div class="plantel">'+atl.map(a=>'<button data-ab="'+esc(ruta)+'|'+esc(a.id)+'">'+(a.headshot?.href?'<img src="'+esc(a.headshot.href)+'" alt="" loading="lazy">':'<img alt="" src="'+esc(e.logos?.[0]?.href||'')+'" style="object-fit:contain;padding:4px">')+'<span><b>'+esc(a.displayName||a.fullName||'')+'</b><small>'+esc([a.position?.abbreviation,a.jersey?'#'+a.jersey:''].filter(Boolean).join(' · '))+'</small></span></button>').join('')+'</div>';
   $('#eq-c').innerHTML=h;
-  enganchaJug($('#eq-c'));
+  enganchaJug($('#eq-c')); enganchaFav($('#eq-c')); enganchaClan($('#eq-c'));
   $('#eq-c').querySelectorAll('[data-box2]').forEach(b=>b.onclick=()=>abrirBox(b.dataset.box2,liga));
 }
 const btnEquipo=(ruta,team,html)=>team?.id?'<button class="eqb" data-eq="'+esc(ruta)+'|'+esc(team.id)+'">'+html+'</button>':html;
@@ -1235,9 +1512,10 @@ const COL_STAND={
   futbol:[['gamesPlayed','PJ'],['wins','G'],['ties','E'],['losses','P'],['pointDifferential','DIF'],['points','PTS']]};
 function vistaStats(){
   S.statsTab=S.statsTab||'jug';
-  $('#vista').innerHTML='<h2>Stats</h2><div class="seg">'+[['jug','Jugadores'],['pos','Posiciones']].map(([k,t])=>'<button aria-pressed="'+(S.statsTab===k)+'" data-st2="'+k+'">'+t+'</button>').join('')+'</div><div id="sc"></div>';
+  $('#vista').innerHTML='<h2>Stats</h2><div class="seg">'+[['jug','Jugadores'],['pos','Posiciones'],['sh','Récord SportHaus']].map(([k,t])=>'<button aria-pressed="'+(S.statsTab===k)+'" data-st2="'+k+'">'+t+'</button>').join('')+'</div><div id="sc"></div>';
   $('#vista').querySelectorAll('[data-st2]').forEach(b=>b.onclick=()=>{S.statsTab=b.dataset.st2;vistaStats();});
   if(S.statsTab==='pos') return vistaPosiciones();
+  if(S.statsTab==='sh') return vistaSH();
   $('#sc').innerHTML='<div class="buscar"><input class="campo" id="bq" placeholder="Busca un jugador: Jokic, Mahomes, McDavid…" autocomplete="off" autocapitalize="none" value="'+esc(S.bq||'')+'"></div><div id="br" style="margin-top:10px"></div>';
   const recientes=()=>{ let r=[]; try{ r=JSON.parse(mem.get('sh_recientes')||'[]'); }catch(_){}
     $('#br').innerHTML=r.length?'<div class="liga">VISTOS RECIENTEMENTE</div>'+r.map(filaJugador).join(''):'<div class="vacio">Busca cualquier jugador de NBA, NFL, NHL, colegial o futbol para ver sus promedios, su game log y sus stats por año.</div>'; enganchaJug($('#br')); };
@@ -1268,7 +1546,7 @@ async function abrirJugador(ruta,id,temporada){
   // recientes
   try{ let r=JSON.parse(mem.get('sh_recientes')||'[]').filter(x=>x.id!==id); r.unshift({id,ruta,nombre:a.displayName,equipo:a.team?.displayName,liga,foto:a.headshot?.href}); mem.set('sh_recientes',JSON.stringify(r.slice(0,8))); }catch(_){}
   let h='<div class="ficha">'+(a.headshot?.href?'<img src="'+esc(a.headshot.href)+'" alt="">':'')+'<div><h1>'+esc(a.displayName)+'</h1><p>'+(a.team?.id?btnEquipo(ruta,a.team,esc(a.team.displayName))+' · ':'')+esc([a.position?.displayName||a.position?.abbreviation,a.displayJersey||(a.jersey?'#'+a.jersey:'')].filter(Boolean).join(' · '))+'</p>'+
-    '<p>'+esc([a.age?a.age+' años':'',a.displayHeight,a.displayWeight].filter(Boolean).join(' · '))+'</p>'+(a.injuries?.[0]?.status?'<p style="color:var(--rojo)">'+esc(a.injuries[0].status)+'</p>':'')+'</div></div>';
+    '<p>'+esc([a.age?a.age+' años':'',a.displayHeight,a.displayWeight].filter(Boolean).join(' · '))+'</p>'+(a.injuries?.[0]?.status?'<p style="color:var(--rojo)">'+esc(a.injuries[0].status)+'</p>':'')+btnFav('jugadores',{ruta,id:String(id),nombre:a.displayName,foto:a.headshot?.href||'',equipo:a.team?.displayName||''})+'</div></div>';
   // ---- game log ----
   const temps=(gl?.filters||[]).find(f=>f.name==='season'); const tAct=temps?.value;
   if(temps?.options?.length>1) h+='<label for="temp">Temporada</label><select class="campo" id="temp">'+temps.options.map(o=>'<option value="'+esc(o.value)+'"'+(o.value===tAct?' selected':'')+'>'+esc(o.displayValue)+'</option>').join('')+'</select>';
@@ -1306,7 +1584,7 @@ async function abrirJugador(ruta,id,temporada){
       (c.totals?'<tr class="tot"><td>Carrera</td>'+c.totals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>':'')+'</table></div>';
   }
   const y=$('#jug-c').scrollTop; $('#jug-c').innerHTML=h; if(temporada) $('#jug-c').scrollTop=y;
-  $('#temp')?.addEventListener('change',e=>abrirJugador(ruta,id,e.target.value)); enganchaEq($('#jug-c'));
+  $('#temp')?.addEventListener('change',e=>abrirJugador(ruta,id,e.target.value)); enganchaEq($('#jug-c')); enganchaFav($('#jug-c'));
   const calc=()=>{ const i=+$('#pc').value, ln=parseFloat(($('#pl').value||'').replace(',','.')), base=S.jugBase||[];
     document.querySelectorAll('#gl td[data-c]').forEach(td=>{ td.classList.remove('over','under'); if(+td.dataset.c===i&&isFinite(ln)){ const v=parseFloat(td.textContent); if(isFinite(v)) td.classList.add(v>ln?'over':'under'); } });
     const ver=isFinite(ln); $('#ph').style.display=ver?'':'none'; $('#ph').textContent=$('#pc').selectedOptions[0].textContent;
@@ -1341,21 +1619,28 @@ async function vistaPosiciones(){
 function vistaChat(){
   const vivos=S.juegosHoy.filter(j=>j.estado!=='post'||Date.now()-new Date(j.inicio)<5*3600000);
   const logos=j=>'<span class="sala-l">'+(j.logoV?'<img src="'+esc(j.logoV)+'" alt="">':'<i></i>')+(j.logoL?'<img src="'+esc(j.logoL)+'" alt="">':'<i></i>')+'</span>';
-  $('#vista').innerHTML='<h2>Chat</h2><div class="salas"><button class="sala" data-sala="general"><span class="sala-l sala-g"><img src="'+LOGO+'" alt=""></span><span class="sala-t"><b>Chat general</b><small>La sesión de la banda</small></span>'+IC.ir+'</button></div>'+
+  const cl=S.perfil?.clan;
+  $('#vista').innerHTML='<h2>Chat</h2><div class="salas"><button class="sala" data-sala="general"><span class="sala-l sala-g"><img src="'+LOGO+'" alt=""></span><span class="sala-t"><b>Chat general</b><small>La sesión de la banda</small></span>'+IC.ir+'</button>'+
+    (cl?'<button class="sala sala-clan" data-sala="clan:'+esc(claveClan(cl))+'" style="--c:'+(cl.color?'#'+esc(cl.color):'var(--borde)')+'"><span class="sala-l sala-g"><img src="'+esc(cl.logo||'')+'" alt=""></span><span class="sala-t"><b>Clan '+esc(cl.nombre)+'</b><small>Tu banda · platicar aquí te da XP de fan</small></span>'+IC.ir+'</button>':
+     '<button class="sala" data-clanes><span class="sala-l sala-g"><i></i></span><span class="sala-t"><b>Únete a un clan</b><small>El chat de la banda de tu equipo · Chivas, Cruz Azul, Lakers…</small></span>'+IC.ir+'</button>')+
+    '<button class="link" data-clanes style="margin:2px 0 0;text-align:left">Ver todos los clanes</button></div>'+
     '<h2>Juegos de hoy</h2><div class="salas">'+(vivos.length?vivos.map(j=>'<button class="sala" data-sala="juego:'+j.id+'">'+logos(j)+'<span class="sala-t"><b>'+esc(j.futbol?j.visita+' vs '+j.local:j.va+' @ '+j.la)+'</b><small>'+esc(j.liga)+' · '+(j.estado==='in'?'<span class="en-vivo">EN VIVO</span> · '+esc(j.vs)+'–'+esc(j.ls)+' · '+esc(j.det):j.estado==='post'?'Final · '+esc(j.vs)+'–'+esc(j.ls):horaMX(j.inicio))+'</small></span>'+IC.ir+'</button>').join(''):'<div class="vacio">Hoy no hay juegos.</div>')+'</div>';
-  $('#vista').querySelectorAll('[data-sala]').forEach(b=>b.onclick=()=>abrirChat(b.dataset.sala));
+  $('#vista').querySelectorAll('[data-sala]').forEach(b=>b.onclick=()=>abrirChat(b.dataset.sala)); enganchaClan($('#vista'));
 }
 async function abrirChat(sala){
   S.sala=sala; $('#chat').classList.add('ver'); $('#msgs').innerHTML='<div class="sub" style="color:var(--humo)">Cargando…</div>'; subChat();
-  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,pick_id,perfiles(nombre,avatar_url)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
-  $('#msgs').innerHTML=''; (data||[]).reverse().forEach(ponerMsg); if(!(data||[]).length) $('#msgs').innerHTML='<div class="sub" style="color:var(--humo);text-align:center">Nadie ha escrito. Rompe el hielo.</div>';
+  const {data}=await sb.from('mensajes').select('id,texto,creado,usuario_id,pick_id,perfiles(nombre,avatar_url,clan)').eq('sala',sala).order('creado',{ascending:false}).limit(80);
+  await cargarProgreso((data||[]).map(m=>m.usuario_id)); $('#msgs').innerHTML=''; (data||[]).reverse().forEach(ponerMsg); if(!(data||[]).length) $('#msgs').innerHTML='<div class="sub" style="color:var(--humo);text-align:center">Nadie ha escrito. Rompe el hielo.</div>';
   if(S.subChat) sb.removeChannel(S.subChat);
   S.subChat=sb.channel('sala-'+sala).on('postgres_changes',{event:'INSERT',schema:'public',table:'mensajes',filter:'sala=eq.'+sala},async ({new:m})=>{
-    if(m.usuario_id===S.yo) return; const {data:pf}=await sb.from('perfiles').select('nombre,avatar_url').eq('id',m.usuario_id).single(); ponerMsg({...m,perfiles:pf}); }).subscribe();
+    if(m.usuario_id===S.yo) return; const {data:pf}=await sb.from('perfiles').select('nombre,avatar_url,clan').eq('id',m.usuario_id).single(); await cargarProgreso([m.usuario_id]); ponerMsg({...m,perfiles:pf}); }).subscribe();
 }
-function subChat(){ const s=S.sala; if(!s) return;
-  const bx=$('#chat-box'); bx.hidden=s==='general'; bx.onclick=()=>abrirBox(s.split(':')[1]);
-  const mp=$('#chat-pick'); mp.hidden=s==='general'; mp.onclick=()=>miPickChat(s.split(':')[1]);
+function subChat(){ const s=S.sala; if(!s) return; const esJuego=s.startsWith('juego:');
+  $('#chat-box').style.display=esJuego?'':'none'; $('#chat-pick').style.display=esJuego?'':'none';
+  if(s.startsWith('clan:')){ const c=S.perfil?.clan;
+    $('#chat-t').innerHTML='<span class="chat-eq">'+(c?.logo?'<img src="'+esc(c.logo)+'" alt="">':'')+'Clan '+esc(c?.nombre||'')+'</span>'; $('#chat-s').textContent='Solo los del clan escriben aquí'; return; }
+  const bx=$('#chat-box'); bx.hidden=!esJuego; bx.onclick=()=>abrirBox(s.split(':')[1]);
+  const mp=$('#chat-pick'); mp.hidden=!esJuego; mp.onclick=()=>miPickChat(s.split(':')[1]);
   if(s==='general'){ $('#chat-t').innerHTML='<span class="chat-eq"><img src="'+LOGO+'" alt="" style="width:26px">Chat general</span>'; $('#chat-s').textContent='La sesión de la banda'; return; }
   const v=S.vivo[s.split(':')[1]]||S.juegoX[s.split(':')[1]]; if(v){ const pre=v.estado==='pre';
     $('#chat-t').innerHTML='<span class="chat-eq">'+(v.logoV?'<img src="'+esc(v.logoV)+'" alt="">':'')+esc(v.va)+(pre?'':' <em>'+esc(v.vs)+'</em>')+'<i>'+(pre?'@':'–')+'</i>'+(pre?'':'<em>'+esc(v.ls)+'</em> ')+esc(v.la)+(v.logoL?'<img src="'+esc(v.logoL)+'" alt="">':'')+'</span>';
@@ -1374,12 +1659,12 @@ async function miPickChat(gid){
     const {error}=await sb.from('mensajes').insert({sala:S.sala,texto:t,pick_id:p.id}); if(error) aviso('No se envió: '+error.message); });
 }
 function ponerMsg(m){ const el=document.createElement('div'); el.className='msg'+(m.usuario_id===S.yo?' yo':'')+(m.pick_id?' con-pick':'');
-  el.innerHTML=(m.usuario_id===S.yo?'':'<div class="q" style="display:flex;gap:6px;align-items:center">'+avatar(m.perfiles?.nombre,m.perfiles?.avatar_url,'width:20px;height:20px;font-size:11px')+esc(m.perfiles?.nombre||'Alguien')+'</div>')+'<div class="t">'+esc(m.texto)+'</div><div class="h">'+horaMX(m.creado)+'</div>';
+  el.innerHTML=(m.usuario_id===S.yo?'':'<div class="q" style="display:flex;gap:6px;align-items:center">'+avatar(m.perfiles?.nombre,m.perfiles?.avatar_url,'width:20px;height:20px;font-size:11px',m.usuario_id)+esc(m.perfiles?.nombre||'Alguien')+logoClan(m.perfiles?.clan)+(S.prog[m.usuario_id]?chipNivel(m.usuario_id,'fan'):'')+'</div>')+'<div class="t">'+esc(m.texto)+'</div><div class="h">'+horaMX(m.creado)+'</div>';
   const c=$('#msgs'); if(c.firstChild&&c.firstChild.classList&&c.firstChild.classList.contains('sub')) c.innerHTML=''; c.appendChild(el); c.scrollTop=c.scrollHeight; }
 function cerrarChat(){ $('#chat').classList.remove('ver'); if(S.subChat) sb.removeChannel(S.subChat); S.subChat=null; S.sala=null; }
 $('#chat-f').onsubmit=async ev=>{ ev.preventDefault(); const t=$('#chat-i').value.trim(); if(!t||!S.sala) return; $('#chat-i').value='';
   ponerMsg({texto:t,creado:new Date().toISOString(),usuario_id:S.yo});
-  const {error}=await sb.from('mensajes').insert({sala:S.sala,texto:t}); if(error) aviso('No se envió el mensaje.'); };
+  const {error}=await sb.from('mensajes').insert({sala:S.sala,texto:t}); if(error){ aviso(/clan|row-level/i.test(error.message)?'Solo los del clan pueden escribir aquí.':error.message||'No se envió el mensaje.'); const ul=$('#msgs').lastChild; if(ul?.classList?.contains('yo')) ul.classList.add('fallo'); } };
 
 iniciar();
 </script></body></html>
